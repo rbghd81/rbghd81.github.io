@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈랩 donlab.kr — 돈 되는 정보와 도구</title>
+<meta name="description" content="돈랩(donlab.kr)은 매일 아침 3분 뉴스레터 「돈 되는 3분」, 셀러용 마진 계산기 「마진랩」, AI·SaaS 툴 비교 블로그를 한곳에 모은 허브입니다.">
+<meta name="keywords" content="돈랩, donlab, 돈 되는 3분, 마진랩, 공모주, 청약, 정부지원금, 마진 계산기, AI 툴 비교">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://donlab.kr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="돈랩 donlab.kr — 돈 되는 정보와 도구">
+<meta property="og:description" content="매일 아침 3분 뉴스레터, 셀러용 마진 계산기, AI·SaaS 툴 비교 블로그를 한곳에.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://donlab.kr/">
+<meta property="og:site_name" content="돈랩">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1220'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='17' font-weight='700' fill='%23f5c542' text-anchor='middle'%3E%EC%9B%90%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "돈랩",
+      "alternateName": "donlab.kr",
+      "url": "https://donlab.kr/",
+      "inLanguage": "ko",
+      "description": "돈 되는 정보와 도구를 한곳에 모은 허브"
+    },
+    {
+      "@type": "Organization",
+      "name": "돈랩",
+      "url": "https://donlab.kr/",
+      "email": "contact@donlab.kr"
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#0b1220; --ink-soft:#3c4858; --line:#e6e9ef;
+    --bg:#ffffff; --bg-soft:#f7f8fb; --gold:#f5c542; --teal:#0f766e;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.6; letter-spacing:-.01em;
+  }
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+  header{padding:26px 0}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px}
+  .mark{
+    width:32px; height:32px; border-radius:9px; background:var(--ink); color:var(--gold);
+    display:grid; place-items:center; font-size:15px; font-weight:800; flex:0 0 auto;
+  }
+  .brand small{font-weight:500; font-size:13px; color:var(--ink-soft); margin-left:2px}
+
+  .hero{padding:46px 0 34px; border-top:1px solid var(--line)}
+  .eyebrow{
+    display:inline-block; font-size:12.5px; font-weight:700; color:var(--teal);
+    background:#e8f5f3; border-radius:999px; padding:6px 12px; margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(30px, 5.4vw, 50px); line-height:1.22; margin:0 0 16px;
+    letter-spacing:-.035em; font-weight:850;
+  }
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--gold) 62%)}
+  .lede{font-size:clamp(15px,2.2vw,18px); color:var(--ink-soft); margin:0; max-width:640px}
+
+  .grid{
+    display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    padding:14px 0 8px;
+  }
+  .card{
+    display:flex; flex-direction:column; gap:12px;
+    border:1px solid var(--line); border-radius:18px; padding:24px 22px;
+    background:var(--bg); transition:.16s ease; min-height:214px;
+  }
+  .card:hover{border-color:#c9d2e0; transform:translateY(-2px); box-shadow:0 12px 26px rgba(11,18,32,.07)}
+  .card:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
+  .tag{font-size:12px; font-weight:700; letter-spacing:.02em; color:#6b7688; text-transform:uppercase}
+  .card h2{font-size:21px; margin:0; letter-spacing:-.02em}
+  .card p{margin:0; color:var(--ink-soft); font-size:14.5px}
+  .card .go{margin-top:auto; font-weight:700; font-size:14.5px; color:var(--teal)}
+  .card .go::after{content:" →"}
+  .card.soon{opacity:.75}
+
+  .cta{
+    margin:34px 0 10px; border-radius:22px; padding:30px 26px; color:#fff;
+    background:linear-gradient(135deg,#0b1220 0%,#16324a 100%);
+    display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between;
+  }
+  .cta h2{margin:0 0 6px; font-size:22px; letter-spacing:-.02em}
+  .cta p{margin:0; color:#c6d1de; font-size:14.5px}
+  .btn{
+    display:inline-block; background:var(--gold); color:#3a2c00; font-weight:800;
+    padding:13px 22px; border-radius:12px; font-size:15px; white-space:nowrap;
+  }
+  .btn:hover{filter:brightness(1.04)}
+
+  footer{border-top:1px solid var(--line); margin-top:40px; padding:26px 0 46px}
+  .foot{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; color:#6b7688; font-size:13.5px}
+  .foot a{color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="돈랩 홈">
+      <span class="mark" aria-hidden="true">원</span>
+      <span>돈랩 <small>donlab.kr</small></span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">매일 3분, 돈이 되는 것만</span>
+    <h1>돈 되는 정보와 도구를<br><em>한곳에</em> 모았습니다</h1>
+    <p class="lede">아침 3분 뉴스레터, 셀러를 위한 계산기, AI·SaaS 툴 비교 노트. 전부 무료로 시작합니다.</p>
+  </section>
+
+  <section class="grid" aria-label="돈랩 서비스">
+    <a class="card" href="/3">
+      <span class="tag">뉴스레터</span>
+      <h2>돈 되는 3분</h2>
+      <p>공모주·청약·정부지원금을 평일 아침 6시에 3분 분량으로 정리해 보냅니다.</p>
+      <span class="go">구독하기</span>
+    </a>
+
+    <a class="card" href="/tools/">
+      <span class="tag">계산기</span>
+      <h2>마진랩</h2>
+      <p>판매가·원가·수수료·광고비만 넣으면 순이익과 손익분기 ROAS를 바로 계산합니다.</p>
+      <span class="go">계산해 보기</span>
+    </a>
+
+    <a class="card" href="https://blog.donlab.kr/">
+      <span class="tag">블로그</span>
+      <h2>AI·SaaS 툴 비교 노트</h2>
+      <p>요금과 기능을 실제 숫자로 비교한 AI·SaaS 툴 리뷰를 평일마다 올립니다.</p>
+      <span class="go">읽어 보기</span>
+    </a>
+  </section>
+
+  <section class="cta" aria-label="뉴스레터 구독">
+    <div>
+      <h2>매일 아침 6시, 3분이면 충분합니다</h2>
+      <p>오늘 마감되는 청약, 이번 주 공모주, 놓치기 쉬운 정부지원금.</p>
+    </div>
+    <a class="btn" href="/3">무료 구독하기</a>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 돈랩 · donlab.kr</span>
+      <span>문의 <a href="mailto:contact@donlab.kr">contact@donlab.kr</a></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
