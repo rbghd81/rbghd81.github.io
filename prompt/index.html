@@ -259,6 +259,11 @@
   .btn-ghost:hover{background:rgba(255,255,255,.12)}
   .prod-note{font-size:11px; color:#7e93ac; margin-top:13px; line-height:1.6}
   .prod-note a{color:#9fb6cf}
+  .prod-ch{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px}
+  .ch-item{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#8ea3bd; border:1px dashed rgba(255,255,255,.22); border-radius:8px; padding:6px 10px; text-decoration:none}
+  .ch-item i{font-style:normal; font-size:10px; font-weight:700; color:#6b7f97; background:rgba(255,255,255,.06); padding:1px 5px; border-radius:999px}
+  .ch-item.live{color:#e9f0f8; border-style:solid; border-color:rgba(94,224,196,.45); background:rgba(94,224,196,.08)}
+  .ch-item.live:hover{background:rgba(94,224,196,.16)}
   .prodtbl{width:100%; border-collapse:collapse; font-size:12.5px; align-self:start}
   .prodtbl th{text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#8ea3bd; font-weight:800; padding:0 8px 9px; border-bottom:1px solid rgba(255,255,255,.13)}
   .prodtbl th.c, .prodtbl td.c{text-align:center}
@@ -553,7 +558,7 @@
       <div>
         <span class="ptag">WORKBOOK · 곧 공개</span>
         <h2>외주 0원, 디지털 자산 100개</h2>
-        <p class="ptitle">1인 부업 AI 제작 파이프라인 — 프롬프트 32개 · 검수 22항목 워크북</p>
+        <p class="ptitle">1인 부업 AI 제작 파이프라인 (프롬프트 32개 + 검수 22항목 워크북)</p>
         <p class="body">이 조립기는 <b>한 번에 프롬프트 1개</b>를 만듭니다. 워크북은 그 1개를 <b>32개</b>로 늘리고, 만든 것을 걸러 내는 <b>검수 22항목</b>과 플랫폼별 규격표를 붙인 것입니다. 전자책·이모티콘·뉴스레터·블로그·웹툴·시트까지, 한 사람이 실제로 돌려 본 제작 순서를 그대로 옮겼습니다.</p>
         <ul>
           <li><span>·</span>기획 → 생성 → 검수 → 메타데이터 → 다국어까지 단계별 프롬프트 32개</li>
@@ -564,7 +569,16 @@
           <a class="btn-pro" href="https://donlab.kr/3/?utm_source=prompt&amp;utm_medium=tool&amp;utm_campaign=prompt-guide">뉴스레터로 출시 알림 받기 →</a>
           <a class="btn-ghost" href="https://donlab.kr/tools/">무료 도구 더 보기</a>
         </div>
-        <p class="prod-note">출시 알림은 「돈 되는 3분」 뉴스레터(<a href="https://donlab.kr/3/">donlab.kr/3</a>)로 보냅니다. 판매 채널은 크몽·인프런 클립·Gumroad를 준비하고 있습니다.</p>
+        <!-- 판매 채널 슬롯: 링크가 열리면 span을 아래처럼 a 태그로 바꾸고 <i>준비 중</i>을 지우세요.
+             <a class="ch-item live" href="https://kmong.com/gig/000000">크몽</a>
+             <a class="ch-item live" href="https://www.inflearn.com/clip/0000/">인프런 클립</a>
+             <a class="ch-item live" href="https://rbghd81.gumroad.com/l/xxxxx">Gumroad</a> -->
+        <div class="prod-ch" aria-label="판매 채널">
+          <span class="ch-item" data-channel="kmong">크몽 <i>준비 중</i></span>
+          <span class="ch-item" data-channel="inflearn">인프런 클립 <i>준비 중</i></span>
+          <span class="ch-item" data-channel="gumroad">Gumroad <i>준비 중</i></span>
+        </div>
+        <p class="prod-note">출시 알림은 「돈 되는 3분」 뉴스레터(<a href="https://donlab.kr/3/">donlab.kr/3</a>)로 보냅니다. 판매가 열리면 이 자리에 채널별 링크가 연결됩니다.</p>
       </div>
       <table class="prodtbl" aria-label="무료 조립기와 워크북 비교">
         <thead>
