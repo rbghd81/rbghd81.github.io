@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 프롬프트 조립기 — 부업·콘텐츠 제작용 시스템 프롬프트 무료 생성</title>
+<meta name="description" content="부업·작업 유형(전자책, 이모티콘, 블로그·뉴스레터, 유튜브 쇼츠, 상세페이지)과 타깃·톤·출력 형식을 고르면, 바로 복사해 쓸 수 있는 시스템 프롬프트와 실행 프롬프트를 조립해 주는 무료 도구입니다. 회원가입·로그인 없이 브라우저에서만 동작합니다.">
+<meta name="keywords" content="AI 프롬프트 만들기, 프롬프트 조립기, 시스템 프롬프트 예시, 부업 프롬프트, 전자책 프롬프트, 이모티콘 프롬프트, 쇼츠 대본 프롬프트, 상세페이지 카피 프롬프트, 무료 프롬프트 생성">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://donlab.kr/prompt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 프롬프트 조립기 — 고르면 복붙용 프롬프트가 나옵니다">
+<meta property="og:description" content="작업 유형·타깃·톤·출력 형식을 고르면 시스템 프롬프트와 실행 프롬프트를 실시간으로 조립합니다. 무료, 로그인 없음.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://donlab.kr/prompt/">
+<meta property="og:site_name" content="돈랩">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AI 프롬프트 조립기 (부업·콘텐츠 제작)",
+      "url": "https://donlab.kr/prompt/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "작업 유형·타깃 독자·톤앤매너·출력 형식·제약 조건을 고르면 복사해 쓸 수 있는 시스템 프롬프트와 실행 프롬프트를 조립하는 무료 도구입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정말 무료인가요? 로그인도 필요 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무료이고 회원가입·로그인 없이 바로 씁니다. 고른 값은 서버로 보내지 않고 브라우저 안에서만 조립합니다. 새로고침하면 선택이 초기화됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 AI에서 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "특정 제품에 맞춰 쓰지 않았습니다. 시스템 프롬프트와 실행 프롬프트를 나눠 넣을 수 있는 대화형 AI라면 어디든 붙여 넣어 쓸 수 있습니다. 한 칸에만 넣는 도구라면 두 블록을 이어 붙여도 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "{중괄호}는 어떻게 채우나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직접 채워 넣어도 되고, 그대로 둔 채 붙여 넣어도 됩니다. 실행 프롬프트에 '빈칸이 있으면 채우기 전에 한 번만 물어라'는 지시가 들어 있어서, AI가 먼저 물어봅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "결과가 마음에 안 들면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "톤앤매너·출력 형식·제약 조건을 바꿔 다시 조립해 보세요. 규칙을 계속 늘리는 것보다, 금지 항목을 이번 작업에 맞게 구체적으로 바꾸는 편이 결과가 빨리 좋아집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "프롬프트 32개는 어디에 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 조립기는 한 번에 프롬프트 1개를 만듭니다. 나머지 31개와 검수 22항목, 플랫폼 규격표는 준비 중인 워크북에 담을 예정이며, 뉴스레터로 출시 알림을 받을 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 도구로 수익이 나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "보장하지 않습니다. 이 도구가 하는 일은 제작 지시문을 만드는 것까지이고, 판매와 수익은 시장 반응과 가격·노출에 따릅니다. 수익 금액을 약속하는 문구는 넣지 않았습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#0b1727; --ink-2:#33415c; --muted:#66748a; --faint:#8a94a6;
+    --line:#e4e9f0; --line-2:#eef2f7; --bg:#f5f7fa; --card:#ffffff;
+    --brand:#0f766e; --brand-ink:#0b5b55; --brand-soft:#e8f5f1; --brand-line:#b9e3da;
+    --amber:#b54708; --amber-soft:#fff6e8;
+    --warn:#b42318; --warn-soft:#fef3f2;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 42px -30px rgba(16,24,40,.4);
+    --font: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono CJK KR", monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font); font-size:16px; line-height:1.6;
+    letter-spacing:-0.012em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:420px; z-index:-1;
+    background:radial-gradient(80% 100% at 12% 0%, #e9f6f2 0%, rgba(233,246,242,0) 62%),
+               radial-gradient(70% 90% at 92% 4%, #eef3fb 0%, rgba(238,243,251,0) 60%);
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:8px}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  section[id], div[id], main[id]{scroll-margin-top:76px}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:saturate(140%) blur(12px); border-bottom:1px solid var(--line)}
+  .hrow{display:flex; align-items:center; gap:14px; height:60px}
+  .brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:800; letter-spacing:-0.03em; font-size:16.5px}
+  .brand-mark{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:14px; font-weight:800;
+    background:linear-gradient(135deg,#0f766e 0%, #17a08c 100%); box-shadow:0 4px 10px -4px rgba(15,118,110,.6)}
+  .brand small{font-weight:600; color:var(--faint); font-size:12px; letter-spacing:0}
+  .nav{margin-left:auto; display:flex; align-items:center; gap:2px}
+  .nav a{text-decoration:none; color:var(--ink-2); font-size:14px; font-weight:600; padding:8px 11px; border-radius:9px}
+  .nav a:hover{background:#f1f4f8; color:var(--ink)}
+  .hcta{margin-left:8px; text-decoration:none; background:var(--ink); color:#fff; font-size:13.5px; font-weight:700; padding:9px 14px; border-radius:10px}
+  .hcta:hover{background:#1a2b45}
+  @media (max-width:900px){ .nav{display:none} .hcta{margin-left:auto} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:40px; padding-bottom:4px}
+  .eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); border:1px solid var(--brand-line); padding:6px 11px; border-radius:999px}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  h1{font-size:clamp(27px,4.1vw,42px); line-height:1.16; font-weight:800; letter-spacing:-0.038em; margin:16px 0 12px}
+  h1 em{font-style:normal; color:var(--brand)}
+  .lede{color:var(--muted); font-size:clamp(15px,1.4vw,17px); max-width:680px}
+  .lede b{color:var(--ink-2); font-weight:750}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .hchip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:650; color:var(--ink-2); background:#fff; border:1px solid var(--line); padding:7px 12px; border-radius:999px}
+  .hchip svg{width:13px; height:13px; color:var(--brand); flex:none}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 452px; gap:22px; align-items:start; margin-top:26px}
+  @media (max-width:1080px){ .layout{grid-template-columns:minmax(0,1fr)} }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .card-pad{padding:22px}
+  @media (max-width:520px){ .card-pad{padding:18px} }
+
+  /* ---------- form ---------- */
+  .fs + .fs{margin-top:22px; padding-top:22px; border-top:1px dashed var(--line)}
+  .fs-head{display:flex; align-items:center; gap:9px; margin-bottom:13px; flex-wrap:wrap}
+  .step{width:22px; height:22px; flex:none; border-radius:7px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-ink); font-size:11.5px; font-weight:800}
+  .fs-head h3{font-size:14px; font-weight:800; letter-spacing:-0.01em}
+  .fs-head .hint{margin-left:auto; font-size:11.5px; color:var(--faint); font-weight:600}
+
+  .typegrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px}
+  .typebtn{appearance:none; text-align:left; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:12px; padding:12px 13px; transition:.15s; color:var(--muted)}
+  .typebtn b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-0.015em; color:var(--ink)}
+  .typebtn small{display:block; font-size:11px; font-weight:600; color:var(--faint); margin-top:2px; line-height:1.4}
+  .typebtn:hover{border-color:#c9d3e0}
+  .typebtn[aria-checked="true"]{border-color:var(--brand-line); background:linear-gradient(180deg,#f4fbf9 0%, #fff 100%); box-shadow:0 8px 22px -20px rgba(15,118,110,.9)}
+  .typebtn[aria-checked="true"] b{color:var(--brand-ink)}
+  .typebtn[aria-checked="true"] small{color:var(--brand-ink); opacity:.8}
+
+  .field{display:block}
+  .field + .field{margin-top:12px}
+  .field .lab{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:6px}
+  .inp input, .inp textarea{width:100%; border:1px solid var(--line); border-radius:11px; padding:0 13px; font:inherit; font-size:15px; font-weight:600; color:var(--ink); background:#fff; transition:border-color .15s, box-shadow .15s}
+  .inp input{height:44px}
+  .inp textarea{min-height:64px; padding-top:10px; padding-bottom:10px; resize:vertical; line-height:1.55; font-weight:500}
+  .inp input::placeholder, .inp textarea::placeholder{color:#a9b3c2; font-weight:500}
+  .inp input:hover, .inp textarea:hover{border-color:#d3dbe6}
+  .inp input:focus, .inp textarea:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+
+  .select{position:relative}
+  .select select{width:100%; height:44px; appearance:none; -webkit-appearance:none; border:1px solid var(--line); border-radius:11px; background:#fff; padding:0 36px 0 13px; font:inherit; font-size:15px; font-weight:650; color:var(--ink); cursor:pointer}
+  .select select:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+  .select svg{position:absolute; right:12px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--faint); pointer-events:none}
+
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:9px}
+  .chip{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:11.5px; font-weight:700; padding:6px 10px; border-radius:999px; cursor:pointer; transition:.15s; white-space:nowrap; text-align:left}
+  .chip:hover{border-color:#c9d3e0; color:var(--ink)}
+  .chip.is-active{background:var(--brand-soft); border-color:var(--brand-line); color:var(--brand-ink)}
+
+  .checklist{display:grid; gap:8px; margin-top:2px}
+  .check{display:flex; align-items:flex-start; gap:9px; font-size:12.5px; font-weight:600; color:var(--ink-2); cursor:pointer; line-height:1.5; padding:9px 11px; border:1px solid var(--line); border-radius:11px; background:#fff; transition:.15s}
+  .check:hover{border-color:#d3dbe6}
+  .check input{appearance:none; -webkit-appearance:none; width:17px; height:17px; border:1px solid #cdd5df; border-radius:5px; background:#fff; position:relative; cursor:pointer; flex:none; margin:1px 0 0}
+  .check input:checked{background:var(--brand); border-color:var(--brand)}
+  .check input:checked::after{content:""; position:absolute; left:4px; top:1px; width:6px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(42deg)}
+  .check:has(input:checked){background:#f7fbfa; border-color:#cfe8e2}
+
+  .form-foot{display:flex; align-items:center; gap:10px; margin-top:20px; padding-top:16px; border-top:1px dashed var(--line); flex-wrap:wrap}
+  .btn-reset{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:13px; font-weight:700; padding:9px 13px; border-radius:10px; cursor:pointer}
+  .btn-reset:hover{background:#f7f9fb}
+  .form-foot .tiny{margin-left:auto; font-size:11.5px; color:var(--faint); text-align:right}
+
+  /* ---------- results ---------- */
+  .results{position:sticky; top:76px}
+  @media (max-width:1080px){ .results{position:static} }
+  .res-head{display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap}
+  .res-head h2{font-size:15px; font-weight:800; letter-spacing:-0.02em}
+  .live{margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); padding:4px 9px; border-radius:999px}
+  .res-sub{font-size:12px; color:var(--faint); margin-top:2px}
+
+  .copyall{appearance:none; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:14px; font-weight:750; padding:13px 14px; cursor:pointer; margin-top:14px; transition:background .15s, transform .12s}
+  .copyall:hover{background:#1a2b45}
+  .copyall:active{transform:translateY(1px)}
+  .copyall svg{width:16px; height:16px}
+
+  .block{margin-top:14px; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:#fff}
+  .block-head{display:flex; align-items:center; gap:8px; padding:10px 12px; background:#fafbfc; border-bottom:1px solid var(--line)}
+  .block-head .no{width:18px; height:18px; border-radius:6px; background:var(--brand-soft); color:var(--brand-ink); display:grid; place-items:center; font-size:10.5px; font-weight:800; flex:none}
+  .block-head b{font-size:12.5px; font-weight:800; letter-spacing:-0.01em}
+  .block-head .len{font-size:10.5px; color:var(--faint); font-weight:700; margin-left:auto; font-variant-numeric:tabular-nums}
+  .btn-mini{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:11px; font-weight:800; padding:5px 9px; border-radius:8px; cursor:pointer; white-space:nowrap}
+  .btn-mini:hover{background:#f4f7fa; border-color:#cfd8e3; color:var(--ink)}
+  .block pre{margin:0; padding:13px 14px; max-height:330px; overflow:auto; font-family:var(--mono); font-size:11.5px; line-height:1.72; color:#243247; white-space:pre-wrap; word-break:break-word; -webkit-user-select:text; user-select:text}
+  .block pre::selection{background:#cdefe7}
+
+  .res-note{margin-top:14px; display:flex; gap:8px; align-items:flex-start; padding:11px 12px; border-radius:12px; background:#f7f9fc; border:1px solid var(--line-2); font-size:12px; color:var(--ink-2); line-height:1.6}
+  .res-note svg{width:15px; height:15px; flex:none; margin-top:2px; color:var(--brand)}
+  .res-note b{color:var(--ink)}
+  .res-tools{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .btn-soft{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:12px; font-weight:750; padding:9px 12px; border-radius:10px; cursor:pointer}
+  .btn-soft:hover{background:#f7f9fb; border-color:#cfd8e3}
+  .btn-soft[disabled]{opacity:.5; cursor:not-allowed}
+
+  /* ---------- sections ---------- */
+  .section{margin-top:46px}
+  .sec-head{display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+  .sec-head h2{font-size:clamp(21px,2.4vw,27px); font-weight:800; letter-spacing:-0.035em; line-height:1.25}
+  .sec-head p{font-size:13.5px; color:var(--muted)}
+
+  .guide{display:grid; grid-template-columns:1.15fr .85fr; gap:18px; align-items:start}
+  @media (max-width:900px){ .guide{grid-template-columns:1fr} }
+  .tblwrap{overflow-x:auto; border-radius:14px; border:1px solid var(--line); background:#fff}
+  table.tbl{width:100%; border-collapse:collapse; font-size:13px}
+  .tbl thead th{background:#fafbfc; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap}
+  .tbl td{padding:10px 12px; border-bottom:1px solid var(--line-2); color:var(--ink-2); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:first-child{font-weight:800; color:var(--ink); white-space:nowrap}
+  .tbl tbody tr:hover{background:#fbfcfd}
+  .src-note{font-size:11.5px; color:var(--faint); margin-top:9px; line-height:1.6}
+
+  .steps{display:grid; gap:10px}
+  .stp{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px 15px}
+  .stp .n{width:24px; height:24px; flex:none; border-radius:8px; display:grid; place-items:center; background:var(--brand); color:#fff; font-size:12px; font-weight:800}
+  .stp b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-0.01em}
+  .stp p{font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.6}
+
+  /* ---------- workbook banner ---------- */
+  .prod{position:relative; overflow:hidden; border-radius:22px; padding:30px; color:#e9f0f8;
+    background:radial-gradient(120% 130% at 0% 0%, #123c38 0%, #0b1727 52%, #0a1423 100%);
+    display:grid; grid-template-columns:1.06fr .94fr; gap:28px; box-shadow:0 26px 60px -34px rgba(11,23,39,.75)}
+  @media (max-width:900px){ .prod{grid-template-columns:1fr; padding:24px; gap:22px} }
+  .prod .ptag{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.09em; color:#5ee0c4; border:1px solid rgba(94,224,196,.32); background:rgba(94,224,196,.1); padding:5px 9px; border-radius:999px}
+  .prod h2{font-size:clamp(22px,2.7vw,31px); font-weight:800; letter-spacing:-0.038em; margin:13px 0 8px; line-height:1.24; color:#fff}
+  .prod .ptitle{font-size:13.5px; font-weight:750; color:#9fe6d3; margin-bottom:12px}
+  .prod p.body{font-size:13.5px; color:#a9bcd2; line-height:1.72}
+  .prod p.body b{color:#e9f0f8; font-weight:750}
+  .prod ul{margin:14px 0 0; padding:0; list-style:none; display:grid; gap:7px}
+  .prod li{font-size:12.5px; color:#c2d2e3; display:flex; gap:8px; align-items:flex-start; line-height:1.55}
+  .prod li span{color:#4fd6b9; font-weight:800; flex:none}
+  .prod-cta{display:flex; flex-wrap:wrap; gap:9px; margin-top:20px}
+  .btn-pro{display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none; background:#22c3a6; color:#04231f; font-size:13.5px; font-weight:800; padding:12px 17px; border-radius:11px; border:0; cursor:pointer}
+  .btn-pro:hover{background:#3ad3b7}
+  .btn-ghost{display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:rgba(255,255,255,.07); color:#e9f0f8; font-size:13px; font-weight:700; padding:12px 15px; border-radius:11px; border:1px solid rgba(255,255,255,.18); cursor:pointer}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .prod-note{font-size:11px; color:#7e93ac; margin-top:13px; line-height:1.6}
+  .prod-note a{color:#9fb6cf}
+  .prodtbl{width:100%; border-collapse:collapse; font-size:12.5px; align-self:start}
+  .prodtbl th{text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#8ea3bd; font-weight:800; padding:0 8px 9px; border-bottom:1px solid rgba(255,255,255,.13)}
+  .prodtbl th.c, .prodtbl td.c{text-align:center}
+  .prodtbl td{padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.07); color:#c9d7e6; vertical-align:top}
+  .prodtbl td:first-child{color:#9db1c8}
+  .prodtbl tr:last-child td{border-bottom:0}
+  .prodtbl .yes{color:#4fd6b9; font-weight:800}
+  .prodtbl .no{color:#61748c}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid; gap:9px}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:13px; padding:0 16px}
+  .faq details[open]{border-color:var(--brand-line); box-shadow:0 10px 30px -24px rgba(15,118,110,.5)}
+  .faq summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:15px 0; font-size:14.5px; font-weight:700; color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; margin-left:auto; font-size:17px; font-weight:600; color:var(--faint); line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{padding:0 0 15px; font-size:13.5px; color:var(--ink-2); line-height:1.72; max-width:80ch}
+  .faq .a b{color:var(--ink)}
+
+  .toolgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(236px,1fr)); gap:12px}
+  .toolcard{display:flex; flex-direction:column; gap:6px; border:1px solid var(--line); border-radius:15px; background:#fff; padding:17px 18px; text-decoration:none; transition:.15s}
+  .toolcard:hover{border-color:#c9d3e0; transform:translateY(-1px); box-shadow:0 12px 26px -22px rgba(11,23,39,.6)}
+  .toolcard .tag{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--brand-ink); text-transform:uppercase}
+  .toolcard h3{font-size:15.5px; font-weight:800; letter-spacing:-0.02em}
+  .toolcard p{font-size:12.5px; color:var(--muted); line-height:1.55}
+  .toolcard .go{margin-top:4px; font-size:12px; font-weight:800; color:var(--brand-ink)}
+
+  /* ---------- footer ---------- */
+  .site-footer{margin-top:52px; border-top:1px solid var(--line); background:#fff}
+  .frow2{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; padding-top:26px; padding-bottom:30px}
+  .frow2 .brand{font-size:15px}
+  .fnote{font-size:11.5px; color:var(--faint); line-height:1.7; max-width:640px}
+  .flinks{margin-left:auto; display:flex; gap:14px; font-size:12px; color:var(--muted); font-weight:600; flex-wrap:wrap}
+  .flinks a{text-decoration:none}
+  .flinks a:hover{color:var(--ink)}
+  @media (max-width:640px){ .flinks{margin-left:0} }
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px); z-index:80; background:#0b1727; color:#fff; font-size:13px; font-weight:700; padding:12px 18px; border-radius:12px; box-shadow:0 18px 40px -18px rgba(11,23,39,.7); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; max-width:calc(100% - 40px); text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<noscript><div style="background:#fef3f2;color:#b42318;padding:12px 20px;font-size:14px;font-weight:700;text-align:center">이 조립기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
+<a class="sr-only" href="#maker">조립기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap hrow">
+    <a class="brand" href="#top" aria-label="돈랩 프롬프트 조립기">
+      <span class="brand-mark" aria-hidden="true">돈</span>
+      돈랩 <small>프롬프트 조립기</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#maker">조립기</a>
+      <a href="#principles">6원칙</a>
+      <a href="#how">사용법</a>
+      <a href="#workbook">워크북</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="hcta" href="https://donlab.kr/tools/">무료 도구 모음</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>무료 · 로그인 없이 · 브라우저에서만 조립</span>
+    <h1>AI 프롬프트 조립기<br><em>고르면 복붙용 프롬프트가 나옵니다</em></h1>
+    <p class="lede">부업·작업 유형, 타깃, 톤, 출력 형식을 고르면 <b>시스템 프롬프트</b>와 <b>실행 프롬프트</b>를 그 자리에서 조립합니다. 결과는 전부 복사 버튼으로 가져갈 수 있고, 입력값은 어디로도 전송되지 않습니다.</p>
+    <div class="hero-chips">
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>5가지 작업 유형별 규칙 내장</span>
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>역할·금지·검수까지 한 번에</span>
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>복사·txt 저장</span>
+    </div>
+  </section>
+
+  <div class="wrap layout" id="maker">
+    <!-- ================= 입력 ================= -->
+    <form class="card" id="form" autocomplete="off" novalidate>
+      <div class="card-pad">
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">1</span>
+            <h3>어떤 일을 시킬까요</h3>
+            <span class="hint">유형마다 규칙이 다릅니다</span>
+          </div>
+          <div class="typegrid" id="typegrid" role="radiogroup" aria-label="작업 유형">
+            <button type="button" class="typebtn" role="radio" aria-checked="true" data-type="ebook"><b>전자책·그림책</b><small>권 단위로 쌓이는 자산</small></button>
+            <button type="button" class="typebtn" role="radio" aria-checked="false" data-type="emoticon"><b>이모티콘</b><small>24종 세트·캐릭터</small></button>
+            <button type="button" class="typebtn" role="radio" aria-checked="false" data-type="blog"><b>블로그·뉴스레터</b><small>매일 같은 형식으로 발행</small></button>
+            <button type="button" class="typebtn" role="radio" aria-checked="false" data-type="shorts"><b>유튜브 쇼츠</b><small>30~60초 대본·화면 지시</small></button>
+            <button type="button" class="typebtn" role="radio" aria-checked="false" data-type="marketing"><b>상세페이지·마케팅</b><small>내 상품 소개 문안</small></button>
+          </div>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">2</span>
+            <h3>누구에게 보여줄까요</h3>
+            <span class="hint">타깃이 문장 난이도를 정합니다</span>
+          </div>
+          <label class="field">
+            <span class="lab">타깃 독자·고객</span>
+            <span class="inp"><input id="target" type="text" placeholder="예: 4~8세 아동, 영어권 부모가 읽어주는 그림책" aria-describedby="target-help"></span>
+          </label>
+          <div class="chips" id="targetchips" role="group" aria-label="타깃 빠른 선택"></div>
+          <p class="src-note" id="target-help">칩을 누르면 채워지고, 그 위에 직접 고쳐 쓸 수 있습니다. 비워 두면 유형별 기본 타깃으로 조립합니다.</p>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">3</span>
+            <h3>어떤 말투로 쓸까요</h3>
+          </div>
+          <label class="field">
+            <span class="lab">톤앤매너</span>
+            <span class="select">
+              <select id="tone">
+                <option value="plain" selected>담백한 실무체 — 사실과 숫자 중심, 짧은 문장</option>
+                <option value="friendly">친근한 구어체 — 말 걸듯 '~요'로 끝내기</option>
+                <option value="expert">전문가 신뢰형 — 근거·기준일 먼저, 조건과 예외까지</option>
+                <option value="witty">위트 있는 병맛 — 어색한 비유, 사실은 정확히</option>
+                <option value="warm">따뜻한 감성 — 장면과 감정 먼저</option>
+              </select>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </label>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">4</span>
+            <h3>결과를 어떤 모양으로 받을까요</h3>
+          </div>
+          <div class="chips" id="formatchips" role="group" aria-label="출력 형식">
+            <button type="button" class="chip is-active" data-format="table" aria-pressed="true">표 중심</button>
+            <button type="button" class="chip" data-format="steps" aria-pressed="false">단계별 번호 목록</button>
+            <button type="button" class="chip" data-format="prose" aria-pressed="false">완성 원고(문단형)</button>
+            <button type="button" class="chip" data-format="copy" aria-pressed="false">복붙용 문안 묶음</button>
+          </div>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">5</span>
+            <h3>지켜야 할 조건</h3>
+            <span class="hint">필요한 것만 남기세요</span>
+          </div>
+          <div class="checklist" id="constraints"></div>
+          <label class="field" style="margin-top:12px">
+            <span class="lab">그 밖의 조건 <span style="font-weight:600;color:var(--faint)">선택</span></span>
+            <span class="inp"><textarea id="extra" rows="2" placeholder="예: 브랜드 이름은 넣지 말 것, 사진은 직접 만든 것만, 3문단으로 줄이기"></textarea></span>
+          </label>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">6</span>
+            <h3>이번에 만들 것</h3>
+            <span class="hint">선택 · 실행 프롬프트에 들어갑니다</span>
+          </div>
+          <label class="field">
+            <span class="lab">소재·주제 한 줄</span>
+            <span class="inp"><input id="topic" type="text" placeholder="예: 해와 달이 된 오누이를 10문단 영어 그림책으로"></span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" id="fillSample">이 유형 예시로 채우기</button>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn-reset" type="button" id="reset">처음 상태로</button>
+          <span class="tiny">입력값은 전송되지 않아요<br>새로고침하면 초기화됩니다</span>
+        </div>
+      </div>
+    </form>
+
+    <!-- ================= 결과 ================= -->
+    <section class="card results" id="result" aria-label="조립된 프롬프트">
+      <div class="card-pad">
+        <div class="res-head">
+          <h2>조립된 프롬프트</h2>
+          <span class="live"><span class="dot" aria-hidden="true"></span>실시간</span>
+        </div>
+        <p class="res-sub" id="res-sub">전자책·그림책 · 담백한 실무체 · 표 중심</p>
+
+        <button class="copyall" type="button" id="copyAll">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 5.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h.5" stroke-linecap="round"/></svg>
+          두 프롬프트 한 번에 복사
+        </button>
+
+        <div class="block">
+          <div class="block-head">
+            <span class="no">1</span>
+            <b>시스템 프롬프트</b>
+            <span class="len" id="lenSystem">0자</span>
+            <button class="btn-mini" type="button" data-copy="system">복사</button>
+          </div>
+          <pre id="outSystem" tabindex="0"></pre>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <span class="no">2</span>
+            <b>실행 프롬프트</b>
+            <span class="len" id="lenTask">0자</span>
+            <button class="btn-mini" type="button" data-copy="task">복사</button>
+          </div>
+          <pre id="outTask" tabindex="0"></pre>
+        </div>
+
+        <div class="res-tools">
+          <button class="btn-soft" type="button" id="download">txt 파일로 저장</button>
+          <button class="btn-soft" type="button" data-copy="all">전체 복사</button>
+        </div>
+
+        <div class="res-note">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.4v4.4M10 13.6h.01" stroke-linecap="round"/></svg>
+          <span><b>쓰는 순서</b> — ①을 시스템 프롬프트 칸(또는 대화 맨 처음)에 넣고, ②를 이어서 보냅니다. {중괄호}는 직접 채우거나 그대로 두세요. ②에 “빈칸은 채우기 전에 한 번만 물어라”는 지시가 들어 있습니다.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 6원칙 ================= -->
+  <section class="wrap section" id="principles">
+    <div class="sec-head">
+      <h2>이 조립기가 넣는 프롬프트 6원칙</h2>
+      <p>좋은 프롬프트는 문장이 예쁜 것이 아니라, 고칠 곳이 적은 것입니다</p>
+    </div>
+    <div class="guide">
+      <div>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>원칙</th><th>조립기가 넣는 것</th><th>왜 필요한가</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>역할</td><td>“너는 ~하는 사람이다” 한 문장</td><td>말투·기준·판단의 높이가 한 번에 고정됩니다</td></tr>
+              <tr><td>입력</td><td>빈칸을 {중괄호}로 남김</td><td>같은 프롬프트를 다음 작품·다음 편에 그대로 재사용합니다</td></tr>
+              <tr><td>출력 형식</td><td>번호·표·분량을 숫자로 못 박음</td><td>결과를 손보지 않고 바로 붙여 쓸 수 있습니다</td></tr>
+              <tr><td>금지</td><td>하면 안 되는 것을 먼저</td><td>수정 요청 왕복이 줄어듭니다</td></tr>
+              <tr><td>검수</td><td>자체 점검 표를 요구</td><td>실패한 항목만 보면 되니 사람이 다 읽지 않아도 됩니다</td></tr>
+              <tr><td>재사용 블록</td><td>화풍·규격·말투 블록 고정</td><td>권·편·세트가 바뀌어도 톤과 규격이 흔들리지 않습니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src-note">이 6원칙은 유형이 바뀌어도 그대로 유지됩니다. 조립기는 여기에 유형별 규칙(전자책은 문단 수, 이모티콘은 24칸 배분처럼)을 얹습니다.</p>
+      </div>
+      <div class="steps">
+        <div class="stp"><span class="n">1</span><div><b>규칙을 늘리지 말고 금지로 막으세요</b><p>“잘 써 줘”보다 “확인되지 않은 수치는 쓰지 마”가 결과를 바꿉니다. 이 조립기의 제약 조건 항목이 그 역할입니다.</p></div></div>
+        <div class="stp"><span class="n">2</span><div><b>숫자를 프롬프트 안에 넣으세요</b><p>“짧게”는 매번 다르게 해석됩니다. “10문단, 총 250~320단어”처럼 숫자로 적으면 검수도 숫자로 됩니다.</p></div></div>
+        <div class="stp"><span class="n">3</span><div><b>생성과 검수를 다른 대화로 나누세요</b><p>만든 AI에게 검수를 시키면 자기 문장을 변호합니다. ②로 만든 결과를 다른 AI에 넣고 “원안과 어긋난 것만” 보고하게 하세요.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 사용법 ================= -->
+  <section class="wrap section" id="how">
+    <div class="sec-head">
+      <h2>사용법 — 3분이면 끝납니다</h2>
+      <p>설치도, 계정도, 결제도 없습니다</p>
+    </div>
+    <div class="guide">
+      <div class="steps">
+        <div class="stp"><span class="n">1</span><div><b>왼쪽에서 6가지를 고릅니다</b><p>작업 유형 → 타깃 → 톤 → 출력 형식 → 제약 조건 → 이번 소재. 고를 때마다 오른쪽 프롬프트가 바로 바뀝니다.</p></div></div>
+        <div class="stp"><span class="n">2</span><div><b>오른쪽에서 복사합니다</b><p>“두 프롬프트 한 번에 복사”를 누르면 ①과 ②가 구분선과 함께 복사됩니다. txt로 저장해 두고 다음 작품에 재사용해도 됩니다.</p></div></div>
+        <div class="stp"><span class="n">3</span><div><b>AI에 넣고, 결과의 점검 표만 봅니다</b><p>결과 맨 끝의 자체 점검 표에서 ‘실패’와 ‘확인 불가’만 확인하고, 그 항목만 다시 시키세요. 전체를 다시 쓰게 하는 것보다 빠릅니다.</p></div></div>
+        <div class="stp"><span class="n">4</span><div><b>다음 작업은 숫자만 바꿉니다</b><p>같은 프롬프트에서 {권제목}·{줄거리} 같은 빈칸만 바꾸면 2편, 3편이 나옵니다. 매번 새로 쓰지 않는 것이 이 구조의 핵심입니다.</p></div></div>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>유형</th><th>한 번에 나오는 결과물</th></tr></thead>
+          <tbody>
+            <tr><td>전자책·그림책</td><td>본문 문단 · 삽화 지시문 · 등록용 메타데이터 · 점검 표</td></tr>
+            <tr><td>이모티콘</td><td>캐릭터 설정서 · 24칸 대사·동작 · 프레임 지시 · 플랫폼 체크</td></tr>
+            <tr><td>블로그·뉴스레터</td><td>제목 3안 · 요약 3줄 · 본문 · 발행 체크</td></tr>
+            <tr><td>유튜브 쇼츠</td><td>한 줄 기획 · 타임테이블 대본 · 제목·해시태그 · 썸네일 문구</td></tr>
+            <tr><td>상세페이지·마케팅</td><td>제목 3안 · 3줄 요약 · 본문 구성 · FAQ · 금지 문구 검사표</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 워크북 배너 ================= -->
+  <section class="wrap section" id="workbook">
+    <div class="prod">
+      <div>
+        <span class="ptag">WORKBOOK · 곧 공개</span>
+        <h2>외주 0원, 디지털 자산 100개</h2>
+        <p class="ptitle">1인 부업 AI 제작 파이프라인 — 프롬프트 32개 · 검수 22항목 워크북</p>
+        <p class="body">이 조립기는 <b>한 번에 프롬프트 1개</b>를 만듭니다. 워크북은 그 1개를 <b>32개</b>로 늘리고, 만든 것을 걸러 내는 <b>검수 22항목</b>과 플랫폼별 규격표를 붙인 것입니다. 전자책·이모티콘·뉴스레터·블로그·웹툴·시트까지, 한 사람이 실제로 돌려 본 제작 순서를 그대로 옮겼습니다.</p>
+        <ul>
+          <li><span>·</span>기획 → 생성 → 검수 → 메타데이터 → 다국어까지 단계별 프롬프트 32개</li>
+          <li><span>·</span>EPUB 22항목 검증표, 플랫폼 규격·정책표, 막혔을 때의 복구 순서</li>
+          <li><span>·</span>매출 인증은 없습니다. 대신 무엇을 어떤 순서로 만들었는지를 적었습니다</li>
+        </ul>
+        <div class="prod-cta">
+          <a class="btn-pro" href="https://donlab.kr/3/?utm_source=prompt&amp;utm_medium=tool&amp;utm_campaign=prompt-guide">뉴스레터로 출시 알림 받기 →</a>
+          <a class="btn-ghost" href="https://donlab.kr/tools/">무료 도구 더 보기</a>
+        </div>
+        <p class="prod-note">출시 알림은 「돈 되는 3분」 뉴스레터(<a href="https://donlab.kr/3/">donlab.kr/3</a>)로 보냅니다. 판매 채널은 크몽·인프런 클립·Gumroad를 준비하고 있습니다.</p>
+      </div>
+      <table class="prodtbl" aria-label="무료 조립기와 워크북 비교">
+        <thead>
+          <tr><th>구성</th><th class="c">이 조립기</th><th class="c">워크북</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>프롬프트 개수</td><td class="c">1개 (조립)</td><td class="c yes">32개</td></tr>
+          <tr><td>작업 유형</td><td class="c">5가지</td><td class="c yes">5개 라인 전체</td></tr>
+          <tr><td>검수 항목</td><td class="c">자체 점검 표</td><td class="c yes">22항목 + 크로스체크</td></tr>
+          <tr><td>플랫폼 규격표</td><td class="c no">—</td><td class="c yes">KDP·Play Books·크몽 등</td></tr>
+          <tr><td>실패 로그·복구 순서</td><td class="c no">—</td><td class="c yes">20건</td></tr>
+          <tr><td>가격</td><td class="c yes">0원</td><td class="c">출시 시 공개</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="wrap section" id="faq">
+    <div class="sec-head">
+      <h2>자주 묻는 질문</h2>
+      <p>도구를 쓰기 전에 가장 많이 물으시는 것들</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>정말 무료인가요? 로그인도 필요 없나요?</summary>
+        <div class="a">무료이고 <b>회원가입·로그인 없이</b> 바로 씁니다. 고른 값은 서버로 보내지 않고 브라우저 안에서만 조립합니다. 새로고침하면 선택이 초기화되니, 마음에 드는 조합은 txt로 저장해 두세요.</div>
+      </details>
+      <details>
+        <summary>어떤 AI에서 쓸 수 있나요?</summary>
+        <div class="a">특정 제품에 맞춰 쓰지 않았습니다. <b>시스템 프롬프트와 실행 프롬프트를 나눠 넣을 수 있는</b> 대화형 AI라면 어디든 붙여 넣어 쓸 수 있습니다. 한 칸에만 넣는 도구라면 두 블록을 이어 붙여도 됩니다.</div>
+      </details>
+      <details>
+        <summary>{중괄호}는 어떻게 채우나요?</summary>
+        <div class="a">직접 채워 넣어도 되고, 그대로 둔 채 붙여 넣어도 됩니다. 실행 프롬프트에 <b>“빈칸이 있으면 채우기 전에 한 번만 물어라”</b>는 지시가 들어 있어서 AI가 먼저 물어봅니다. 채워야 할 값이 매번 같다면 미리 적어 두고 재사용하세요.</div>
+      </details>
+      <details>
+        <summary>결과가 마음에 안 들면 어떻게 하나요?</summary>
+        <div class="a">톤앤매너·출력 형식·제약 조건을 바꿔 다시 조립해 보세요. 규칙을 계속 늘리는 것보다, <b>금지 항목을 이번 작업에 맞게 구체적으로 바꾸는 편</b>이 결과가 빨리 좋아집니다. “더 좋게”보다 “이 표현은 쓰지 마”가 효과적입니다.</div>
+      </details>
+      <details>
+        <summary>프롬프트 32개는 어디에 있나요?</summary>
+        <div class="a">이 조립기는 한 번에 <b>프롬프트 1개</b>를 만듭니다. 나머지 31개와 검수 22항목, 플랫폼 규격표는 준비 중인 워크북에 담을 예정입니다. 위 배너의 <b>뉴스레터 알림</b>으로 출시 소식을 받을 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>이 도구로 수익이 나나요?</summary>
+        <div class="a"><b>보장하지 않습니다.</b> 이 도구가 하는 일은 제작 지시문을 만드는 것까지이고, 판매와 수익은 시장 반응과 가격·노출에 따릅니다. 수익 금액을 약속하는 문구는 이 페이지 어디에도 넣지 않았습니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 함께 쓰는 도구 ================= -->
+  <section class="wrap section" id="tools">
+    <div class="sec-head">
+      <h2>함께 쓰는 무료 도구</h2>
+      <p>돈랩에서 함께 운영하는 계산기와 콘텐츠</p>
+    </div>
+    <div class="toolgrid">
+      <a class="toolcard" href="https://donlab.kr/tools/">
+        <span class="tag">계산기</span>
+        <h3>스마트스토어·쿠팡 마진 계산기</h3>
+        <p>판매가·원가·수수료·광고비로 순이익과 손익분기 ROAS를 계산합니다.</p>
+        <span class="go">donlab.kr/tools</span>
+      </a>
+      <a class="toolcard" href="https://donlab.kr/tools/vat/">
+        <span class="tag">계산기</span>
+        <h3>부가세 계산기</h3>
+        <p>부가세 역산과 간이·일반과세 세액 비교를 한 화면에서.</p>
+        <span class="go">donlab.kr/tools/vat</span>
+      </a>
+      <a class="toolcard" href="https://donlab.kr/3/">
+        <span class="tag">뉴스레터</span>
+        <h3>돈 되는 3분</h3>
+        <p>공모주·청약·정부지원금을 평일 아침 6시에 3분 분량으로.</p>
+        <span class="go">donlab.kr/3</span>
+      </a>
+      <a class="toolcard" href="https://blog.donlab.kr/">
+        <span class="tag">블로그</span>
+        <h3>AI·SaaS 툴 비교 노트</h3>
+        <p>요금과 기능을 실제 숫자로 비교한 리뷰를 평일마다 올립니다.</p>
+        <span class="go">blog.donlab.kr</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap frow2">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">돈</span>돈랩</a>
+      <p class="fnote" style="margin-top:10px">이 조립기는 부업·콘텐츠 제작용 프롬프트를 만드는 무료 도구입니다. 결과물의 정확성·판매 성과를 보장하지 않으며, 플랫폼 규격과 정책은 시점에 따라 달라질 수 있으니 등록 전에 각 플랫폼 안내를 한 번 더 확인하세요. 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+      <p class="fnote" style="margin-top:8px; color:#a3adba">© 2026 돈랩 · donlab.kr · 문의 contact@donlab.kr</p>
+    </div>
+    <div class="flinks">
+      <a href="#maker">조립기</a>
+      <a href="#principles">6원칙</a>
+      <a href="#how">사용법</a>
+      <a href="#workbook">워크북</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://donlab.kr/">돈랩 홈</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  /* =========================================================
+     유형별 데이터 — 규칙·금지·출력·검수·재사용 블록
+     ========================================================= */
+  var TYPES = {
+    ebook: {
+      label: "전자책·그림책",
+      sub: "권 단위로 쌓이는 자산",
+      role: "너는 1인 출판사에서 그림책과 실용 전자책 시리즈를 기획하고 원고를 마무리하는 편집자 겸 작가다. 목표는 '예쁜 원고'가 아니라 플랫폼에 그대로 올릴 수 있는 한 권을 만드는 것이다.",
+      taskLine: "그림책 1권의 본문·삽화 지시문·등록 문안",
+      inputs: [
+        "권 제목(가제): {권제목}",
+        "원안 줄거리 3줄: {줄거리}",
+        "독자 연령: {연령}",
+        "본문 규격: {문단수}문단 · 문단당 {문장수}문장 · 총 {단어수}단어",
+        "삽화 지시 필요 여부: {필요/불필요}"
+      ],
+      rules: [
+        "본문 규격(문단 수·문단당 문장 수·총 단어 수)을 먼저 확정하고, 그 숫자를 지킨 결과만 출력한다. 규격이 흔들리면 삽화와 목차가 어긋난다.",
+        "원문 판본을 번역하지 말고 줄거리만 참고해 새로 쓴다. 판본 문장을 그대로 옮기면 권리 문제가 생기고 문장이 성인 문어체로 굳는다.",
+        "시제와 인칭을 처음에 정하면 마지막 문단까지 유지한다.",
+        "한 문단에 한 장면만 둔다. 장소나 시간이 바뀌면 새 문단으로 끊는다.",
+        "고유명사는 첫 등장에 짧은 동격 설명을 붙인다. (예: \"Kongjwi, a kind girl with a patch on her sleeve,\")"
+      ],
+      forbid: [
+        "폭력·처벌·죽음을 직접 묘사하지 않는다. 위기는 암시와 결과로만 처리한다.",
+        "삽화나 표지 안에 글자·말풍선·간판 글자를 넣으라고 지시하지 않는다. 글자는 마지막에 따로 얹는다.",
+        "판매량·수상·수익처럼 확인할 수 없는 사실을 문장에 넣지 않는다."
+      ],
+      outputs: [
+        "본문: 문단 번호 1부터 {문단수}까지",
+        "삽화 지시문: 문단마다 1줄 (장면·인물 표정·배경·시간대, 글자 금지)",
+        "등록용 메타데이터 초안: 제목·부제·설명 3문단·키워드 7개·대상 연령",
+        "자체 점검 표"
+      ],
+      checks: ["문단 수가 규격과 같은가", "총 단어 수가 규격 안인가", "시제·인칭이 끝까지 일관되는가", "고유명사 첫 등장에 설명이 있는가", "금지 항목 위반이 0건인가"],
+      reuse: "스타일 블록(화풍·색·비율)과 인물 블록(나이·머리·옷·소지품)을 만들어 두고, 권이 바뀌어도 같은 블록을 그대로 붙인다. 삽화 4:3, 표지 2:3처럼 비율도 블록 안에 숫자로 적어 둔다.",
+      targets: ["4~8세 아동(부모가 읽어줌)", "초등 저학년 혼자 읽기", "성인 실용서 독자", "해외 영어권 독자"],
+      defaultTarget: "4~8세 아동, 영어권 부모가 읽어주는 그림책",
+      sampleTopic: "해와 달이 된 오누이를 10문단 영어 그림책으로"
+    },
+
+    emoticon: {
+      label: "이모티콘",
+      sub: "24종 세트·캐릭터",
+      role: "너는 캐릭터 이모티콘 세트를 기획하고 제작 지시를 쓰는 아트 디렉터다. 24종 세트를 '바로 제작에 들어갈 수 있는 지시문'으로 바꾸는 일을 한다.",
+      taskLine: "이모티콘 24종 세트의 설정서·대사·프레임 지시·플랫폼 문안",
+      inputs: [
+        "캐릭터 이름·정체: {이름과 정체}",
+        "성격·말투: {성격 세 줄, 말투 예시 두 개}",
+        "금지 표현·금지 동작: {금지 목록}",
+        "세트 콘셉트: {감정 축/상황 축}",
+        "등록 대상 플랫폼: {OGQ/LINE/Stipop/Gumroad}"
+      ],
+      rules: [
+        "캐릭터 설정서(정체·성격·말투·소지품·금지 표현)를 표로 먼저 고정한다. 이후 24칸은 전부 이 표를 따른다.",
+        "24칸은 감정·상황 축으로 중복 없이 배분한다. 인사·감사·사과·응원·기쁨·슬픔·화남·당황·부탁·거절·축하·일상을 축으로 나눠 채운다.",
+        "한 칸에는 감정 하나, 대사 하나만 둔다. 대사는 10자 안팎으로 짧게 끊는다.",
+        "각 칸에 표정·동작(4~8프레임)·필요한 효과를 적어, 그리는 사람이 다시 묻지 않고 작업할 수 있게 한다.",
+        "대사는 캐릭터 말투를 유지한다. 칸마다 말투가 섞이면 세트 전체가 무너진다."
+      ],
+      forbid: [
+        "실존 인물·기존 캐릭터·특정 브랜드를 닮게 하라는 지시를 쓰지 않는다.",
+        "이미지 안에 글자를 넣게 하지 않는다. 대사는 텍스트 레이어로 따로 얹는다.",
+        "AI 제작물을 받지 않는 플랫폼을 '등록 가능'으로 단정하지 않는다. 확인되지 않으면 '확인 필요'로 남긴다."
+      ],
+      outputs: [
+        "캐릭터 설정서 표: 정체·성격·말투·소지품·금지 표현",
+        "24칸 표: 번호·감정/상황·대사·표정·동작·프레임 수",
+        "상세 프레임 지시 3칸 (키프레임별로 무엇이 어떻게 움직이는지)",
+        "플랫폼 체크: 사이즈·파일 형식·태그·AI 제작물 수용 여부"
+      ],
+      checks: ["24칸이 중복 없이 채워졌는가", "대사가 모두 10자 안팎인가", "모든 칸에 동작과 프레임 수가 있는가", "금지 표현·닮은 캐릭터 지시가 0건인가"],
+      reuse: "캐릭터 설정서와 프레임 규칙(프레임 수, 배경 투명, 여백 비율, 외곽선 두께)을 블록으로 저장해 두고, 다음 세트는 이 블록의 값만 바꿔 쓴다.",
+      targets: ["20~30대 직장인 메신저 사용자", "10대 학생", "가족·연인 대화용", "해외(일본·대만) 사용자"],
+      defaultTarget: "20~30대 직장인 메신저 사용자",
+      sampleTopic: "시계군 — 알람을 못 듣고 늦잠 자는 시계 캐릭터 24종"
+    },
+
+    blog: {
+      label: "블로그·뉴스레터",
+      sub: "매일 같은 형식으로 발행",
+      role: "너는 1인 미디어의 편집장이다. 매일 같은 형식으로 발행되는 글을 쓰고, 그 형식을 다음 호에도 그대로 쓸 수 있게 남긴다.",
+      taskLine: "발행 1회분 원고(제목·요약·본문·발행 체크)",
+      inputs: [
+        "주제: {주제}",
+        "채널: {블로그/뉴스레터}",
+        "독자: {독자}",
+        "1회 분량: {글자수 또는 문단 수}",
+        "출처 허용 범위: {공식 문서/보도자료/직접 확인한 것만}"
+      ],
+      rules: [
+        "첫 문단에서 '누가 왜 읽어야 하는지'를 한 문장으로 말한다. 인사말·근황·날씨로 시작하지 않는다.",
+        "사실과 의견을 구분한다. 수치와 날짜에는 기준일을 붙인다. (예: '2026-12-10 기준')",
+        "소제목은 결론형으로 쓴다. '~하는 방법' 대신 '~은 이 순서로 한다'.",
+        "같은 말을 두 번 쓰지 않는다. 요약과 본문이 겹치면 본문 쪽을 지운다.",
+        "한 문단은 2~4문장으로 끊는다. 스크롤 없이 읽히게 만든다."
+      ],
+      forbid: [
+        "출처 없는 수치를 쓰거나, 추정을 사실처럼 쓰지 않는다.",
+        "'무조건', '최고', '보장'처럼 검증할 수 없는 표현을 쓰지 않는다.",
+        "제휴·대가 관계가 있으면 표기 없이 링크를 넣지 않는다. 있으면 본문 맨 위에 1줄로 밝힌다."
+      ],
+      outputs: [
+        "제목 3안: 검색형 / 호기심형 / 정리형",
+        "요약 3줄: 그대로 미리보기·메일 요약에 쓸 수 있는 문장",
+        "본문: 소제목 포함, 지정 분량",
+        "발행 체크: 사실 확인 목록 / 금지 문구 검사 / 링크·출처 목록"
+      ],
+      checks: ["첫 문단에 대상과 이유가 있는가", "수치·날짜에 기준일이 붙었는가", "금지 표현이 0건인가", "요약 3줄이 본문과 어긋나지 않는가"],
+      reuse: "발행 형식 블록(제목 규칙·요약 3줄·소제목 규칙·고지 위치·마지막 링크)을 만들어 두고, 매 호에 같은 블록을 붙인다. 호가 바뀌어도 독자가 같은 리듬으로 읽는다.",
+      targets: ["부업을 처음 시작한 직장인", "온라인 셀러", "1인 콘텐츠 제작자", "소규모 사업자"],
+      defaultTarget: "부업을 처음 시작한 직장인",
+      sampleTopic: "이번 주 공모주 청약 일정 정리 — 평일 아침 뉴스레터 1호"
+    },
+
+    shorts: {
+      label: "유튜브 쇼츠",
+      sub: "30~60초 대본·화면 지시",
+      role: "너는 30~60초 짧은 영상의 구성과 내레이션을 쓰는 영상 작가다. 촬영자와 편집자가 없어도 만들 수 있는 '대본 + 화면 지시'를 낸다.",
+      taskLine: "쇼츠 1편의 타임테이블 대본·제목·썸네일 문구",
+      inputs: [
+        "주제: {주제}",
+        "길이: {초}초",
+        "채널 성격: {채널 한 줄 소개}",
+        "사용 가능한 소재: {직접 만든 그림·이미지·영상}",
+        "쓰면 안 되는 소재: {금지 소재}"
+      ],
+      rules: [
+        "3초 안에 결론이나 질문을 던진다. 채널 소개·인사로 시작하지 않는다.",
+        "한 문장은 1초에 4~5글자로 읽히게 끊는다. 한 문장에 한 호흡만 담는다.",
+        "모든 문장 옆에 화면 지시(그 순간 무엇이 보이는지)를 붙인다. 말만 흐르면 시청자는 이탈한다.",
+        "마지막 5초는 다음 행동 하나만 남긴다. 저장·구독·링크 중 하나를 고른다."
+      ],
+      forbid: [
+        "저작권 있는 음원·영상을 쓰는 것을 전제로 쓰지 않는다. 직접 만든 소재나 라이선스를 확인한 소재만 쓴다.",
+        "어린이 대상이면 겁주기와 과장 광고 표현을 쓰지 않는다.",
+        "확인되지 않은 정보를 단정하지 않는다."
+      ],
+      outputs: [
+        "한 줄 기획: 누구에게 무엇을, 왜 이 길이에 담는지",
+        "타임테이블 표: 초 구간·내레이션·화면·자막",
+        "제목 3안 + 해시태그 5개",
+        "썸네일 문구 1개(8자 안팎) + 첫 프레임 설명"
+      ],
+      checks: ["3초 안에 결론이나 질문이 나오는가", "문장이 호흡 단위로 끊겼는가", "모든 줄에 화면 지시가 있는가", "마지막 행동이 1개인가"],
+      reuse: "화면·자막 규칙 블록(자막 위치·글자 크기·색, 컷 길이, 배경 음악 유무, 첫 프레임 형식)을 만들어 두고 편마다 같은 블록을 붙인다.",
+      targets: ["30~40대 학부모", "부업에 관심 있는 직장인", "어린이 시청자(보호자 동반)", "해외 영어 시청자"],
+      defaultTarget: "30~40대 학부모",
+      sampleTopic: "그림책 1편을 60초 쇼츠로 — 전래동화 낭독 홍보"
+    },
+
+    marketing: {
+      label: "상세페이지·마케팅",
+      sub: "내 상품 소개 문안",
+      role: "너는 직접 만든 디지털 상품(전자책·템플릿·도구)의 상세페이지를 쓰는 카피라이터다. 과장 없이 구매 판단에 필요한 정보를 정리한다.",
+      taskLine: "상세페이지 카피(제목·3줄 요약·본문·FAQ·금지 문구 검사)",
+      inputs: [
+        "상품명: {상품명}",
+        "무엇을 제공하는지: {구성·분량·형식}",
+        "누구에게 맞는지: {대상}",
+        "가격과 조건: {가격, 1회 결제/구독, 업데이트 범위}",
+        "확인된 사실: {제작 기간, 자산 개수, 검증 항목 수 등}"
+      ],
+      rules: [
+        "첫 3줄에 '무엇을 받는지 / 누구에게 맞는지 / 무엇이 아닌지'를 쓴다. 스크롤 전에 판단이 서게 한다.",
+        "확인된 사실과 약속을 구분한다. 확인되지 않은 성과·후기는 쓰지 않는다.",
+        "기능을 나열하지 말고 '쓰는 순서'로 보여준다. 구매자는 목록보다 장면을 산다.",
+        "환불·고지·저작권 안내를 본문 안에 넣는다. 맨 아래 작은 글씨로 숨기지 않는다.",
+        "가격은 숫자와 조건(1회 결제·업데이트 범위)을 함께 쓴다."
+      ],
+      forbid: [
+        "수익·성과 보장, '무조건', '최고', '유일' 같은 최상급 표현을 쓰지 않는다.",
+        "확인 없이 경쟁 상품 성능을 단정하는 비교를 쓰지 않는다.",
+        "후기·평점이 있는 것처럼 꾸미지 않는다."
+      ],
+      outputs: [
+        "제목 3안 (검색형 / 혜택형 / 정직형)",
+        "3줄 요약",
+        "본문: 구성 / 대상 / 사용 순서 / 포함·불포함 / 환불·고지",
+        "FAQ 5개 (가격·환불·난이도·업데이트·수익 여부)",
+        "금지 문구 검사표 (쓴 문장 / 대체 문장)"
+      ],
+      checks: ["첫 3줄에 대상·구성·비대상이 있는가", "확인되지 않은 성과 주장이 0건인가", "환불·고지가 본문에 있는가", "가격 조건이 숫자로 적혔는가"],
+      reuse: "상품 사실 블록(구성·분량·형식·가격·포함/불포함·환불 조건)을 표로 고정해 두고, 채널별 문안은 이 표에서만 뽑는다. 채널마다 숫자가 달라지는 사고를 막는다.",
+      targets: ["디지털 상품 첫 구매자", "실무 담당자(대행 아님)", "가격에 민감한 학생", "해외 구매자(영문)"],
+      defaultTarget: "디지털 상품을 처음 사는 1인 사업자",
+      sampleTopic: "엑셀 매출·정산 대시보드 상세페이지 — 19,000원"
+    }
+  };
+
+  var TONES = {
+    plain: { label: "담백한 실무체", desc: "과장·감탄 없이 사실과 숫자 중심. 문장은 짧게, 한 문단에 한 가지만." },
+    friendly: { label: "친근한 구어체", desc: "읽는 사람에게 말 걸듯 '~요'로 끝낸다. 어려운 말은 바로 옆에 쉬운 말로 바꿔 쓴다." },
+    expert: { label: "전문가 신뢰형", desc: "근거와 기준일을 먼저 밝히는 설명체. 단정 대신 '~로 확인된다'를 쓰고 조건과 예외를 함께 적는다." },
+    witty: { label: "위트 있는 병맛", desc: "어색한 비유와 과장된 리액션을 일부러 섞는다. 단, 사실·수치·규격은 정확히 유지한다." },
+    warm: { label: "따뜻한 감성", desc: "장면과 감정을 먼저 보여주고 설명은 뒤에 둔다. 형용사 대신 행동으로 쓴다." }
+  };
+
+  var FORMATS = {
+    table: { label: "표 중심", desc: "비교·정리 항목은 모두 표로 만들고, 표 밖 설명은 3줄 이내로 줄인다." },
+    steps: { label: "단계별 번호 목록", desc: "순서대로 따라 할 수 있게 1·2·3 번호를 붙이고, 각 단계 끝에 '끝난 기준'을 한 줄로 적는다." },
+    prose: { label: "완성 원고(문단형)", desc: "표지·머리말 없이 곧바로 읽히는 문단으로 쓴다. 소제목은 결론형으로 단다." },
+    copy: { label: "복붙용 문안 묶음", desc: "바로 붙여 넣을 수 있는 짧은 문안 단위로 끊고, 각 묶음 앞에 어디에 쓰는지 한 줄로 표시한다." }
+  };
+
+  var CONS = [
+    { id: "c1", text: "확인되지 않은 수치·수상·판매량은 쓰지 않는다. 모르면 '확인 불가'로 남긴다.", on: true },
+    { id: "c2", text: "수익·성과 보장 표현('보장', '무조건', '월 OOO만 원')을 쓰지 않는다.", on: true },
+    { id: "c3", text: "플랫폼 규격(사이즈·분량·금지 항목)을 먼저 확인하고 그 안에서만 쓴다.", on: true },
+    { id: "c4", text: "전문용어는 첫 등장에 한 줄로 풀어 쓴다.", on: false },
+    { id: "c5", text: "한 문장은 40자 안으로 끊는다.", on: false },
+    { id: "c6", text: "확신이 없는 부분은 결과 맨 끝에 3줄로 따로 적는다.", on: true }
+  ];
+
+  var state = {
+    type: "ebook",
+    target: "",
+    tone: "plain",
+    format: "table",
+    cons: {},
+    extra: "",
+    topic: ""
+  };
+  CONS.forEach(function (c) { state.cons[c.id] = c.on; });
+
+  /* =========================================================
+     조립
+     ========================================================= */
+  function buildSystem() {
+    var t = TYPES[state.type];
+    var tone = TONES[state.tone];
+    var fmt = FORMATS[state.format];
+    var L = [];
+    var i;
+
+    L.push("[역할]");
+    L.push(t.role);
+    L.push("");
+
+    L.push("[작업 조건]");
+    L.push("· 작업 유형: " + t.label + " — " + t.sub);
+    L.push("· 타깃 독자·고객: " + (state.target.trim() || t.defaultTarget));
+    L.push("· 톤앤매너: " + tone.label + " — " + tone.desc);
+    L.push("· 출력 형식: " + fmt.label + " — " + fmt.desc);
+    L.push("");
+
+    L.push("[규칙]");
+    for (i = 0; i < t.rules.length; i++) L.push((i + 1) + ". " + t.rules[i]);
+    L.push("");
+
+    var active = CONS.filter(function (c) { return state.cons[c.id]; });
+    L.push("[제약 조건]");
+    if (active.length === 0) {
+      L.push("· (선택한 조건 없음 — 기본 규칙과 금지 항목만 지킨다)");
+    } else {
+      for (i = 0; i < active.length; i++) L.push("· " + active[i].text);
+    }
+    if (state.extra.trim()) L.push("· " + state.extra.trim());
+    L.push("");
+
+    L.push("[금지]");
+    for (i = 0; i < t.forbid.length; i++) L.push("· " + t.forbid[i]);
+    L.push("");
+
+    L.push("[자체 점검]");
+    L.push("결과 맨 끝에 아래 표를 붙여라. 추측하지 말고, 네가 출력한 내용에서 확인되는 것만 적어라.");
+    L.push("| 점검 항목 | 결과(통과/실패/확인 불가) | 근거 |");
+    L.push("|---|---|---|");
+    for (i = 0; i < t.checks.length; i++) L.push("| " + t.checks[i] + " |  |  |");
+    L.push("");
+
+    L.push("[재사용 블록 — 다음 작업에도 그대로 붙인다]");
+    L.push(t.reuse);
+    L.push("");
+
+    L.push("[응답 태도]");
+    L.push("· 모르는 것은 '확인 불가'로 남긴다. 빈칸을 그럴듯한 문장으로 채우지 않는다.");
+    L.push("· 요청 범위를 넘는 추가 제안은 맨 끝에 3줄 이내로만 붙인다.");
+    L.push("· 설명보다 결과물을 먼저 낸다. 서론·인사·요약으로 시작하지 않는다.");
+
+    return L.join("\n");
+  }
+
+  function buildTask() {
+    var t = TYPES[state.type];
+    var fmt = FORMATS[state.format];
+    var L = [];
+    var i;
+
+    L.push("[실행 지시]");
+    L.push("아래 입력으로 이번 작업을 수행하라.");
+    L.push("· 작업: " + t.taskLine);
+    L.push("· 결과 형식: " + fmt.label);
+    L.push("");
+
+    L.push("[입력]");
+    for (i = 0; i < t.inputs.length; i++) L.push("- " + t.inputs[i]);
+    L.push("");
+
+    L.push("[이번 소재]");
+    L.push(state.topic.trim() ? state.topic.trim() : "{이번에 만들 것 한 줄}");
+    L.push("");
+
+    L.push("[출력]");
+    for (i = 0; i < t.outputs.length; i++) L.push((i + 1) + ") " + t.outputs[i]);
+    L.push("");
+
+    L.push("[시작 전 확인]");
+    L.push("· [입력]에 빈칸({중괄호})이 있으면, 채우기 전에 한 번만 물어라. 추측해서 채우지 마라.");
+    L.push("· 위 [규칙]·[제약 조건]·[금지]와 충돌하는 요청이 있으면, 작업 전에 그 항목을 짚어라.");
+    L.push("· 분량·형식은 [출력]에 적힌 숫자를 그대로 지킨다. 임의로 늘리거나 줄이지 않는다.");
+    L.push("");
+
+    L.push("[마지막 확인]");
+    L.push("출력 맨 끝에서 [자체 점검] 표를 채우고, 실패한 항목이 있으면 수정한 뒤 다시 제출하라.");
+
+    return L.join("\n");
+  }
+
+  function combined() {
+    return "[① 시스템 프롬프트]\n\n" + buildSystem() + "\n\n\n[② 실행 프롬프트]\n\n" + buildTask();
+  }
+
+  /* =========================================================
+     렌더
+     ========================================================= */
+  function render() {
+    var sys = buildSystem();
+    var task = buildTask();
+    var t = TYPES[state.type];
+    var tone = TONES[state.tone];
+    var fmt = FORMATS[state.format];
+
+    $("#outSystem").textContent = sys;
+    $("#outTask").textContent = task;
+    $("#lenSystem").textContent = sys.length.toLocaleString("ko-KR") + "자";
+    $("#lenTask").textContent = task.length.toLocaleString("ko-KR") + "자";
+    $("#res-sub").textContent = t.label + " · " + tone.label + " · " + fmt.label;
+  }
+
+  function renderTargets() {
+    var t = TYPES[state.type];
+    var box = $("#targetchips");
+    box.innerHTML = "";
+    t.targets.forEach(function (label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.addEventListener("click", function () {
+        $("#target").value = label;
+        state.target = label;
+        $$("#targetchips .chip").forEach(function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderConstraints() {
+    var box = $("#constraints");
+    box.innerHTML = "";
+    CONS.forEach(function (c) {
+      var lab = document.createElement("label");
+      lab.className = "check";
+      var inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.checked = state.cons[c.id];
+      inp.addEventListener("change", function () {
+        state.cons[c.id] = inp.checked;
+        render();
+      });
+      var span = document.createElement("span");
+      span.textContent = c.text;
+      lab.appendChild(inp);
+      lab.appendChild(span);
+      box.appendChild(lab);
+    });
+  }
+
+  /* =========================================================
+     복사 · 저장
+     ========================================================= */
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { toast(okMsg); }
+      else { toast("복사가 차단되었습니다. 프롬프트 칸을 길게 눌러 직접 선택해 주세요."); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function download() {
+    var text = combined();
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "prompt-" + state.type + "-" + new Date().toISOString().slice(0, 10) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast("txt 파일로 저장했어요");
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  function setType(key) {
+    state.type = key;
+    $$("#typegrid .typebtn").forEach(function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-type") === key ? "true" : "false");
+    });
+    renderTargets();
+    render();
+  }
+
+  $$("#typegrid .typebtn").forEach(function (b) {
+    b.addEventListener("click", function () { setType(b.getAttribute("data-type")); });
+  });
+
+  $("#target").addEventListener("input", function () {
+    state.target = $("#target").value;
+    $$("#targetchips .chip").forEach(function (x) { x.classList.remove("is-active"); });
+    render();
+  });
+
+  $("#tone").addEventListener("change", function () {
+    state.tone = $("#tone").value;
+    render();
+  });
+
+  $$("#formatchips .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.format = b.getAttribute("data-format");
+      $$("#formatchips .chip").forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("is-active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  $("#extra").addEventListener("input", function () {
+    state.extra = $("#extra").value;
+    render();
+  });
+
+  $("#topic").addEventListener("input", function () {
+    state.topic = $("#topic").value;
+    render();
+  });
+
+  $("#fillSample").addEventListener("click", function () {
+    var t = TYPES[state.type];
+    $("#topic").value = t.sampleTopic;
+    state.topic = t.sampleTopic;
+    if (!$("#target").value.trim()) {
+      $("#target").value = t.defaultTarget;
+      state.target = t.defaultTarget;
+    }
+    render();
+    toast("예시 값을 채웠어요. 고쳐서 쓰세요.");
+  });
+
+  $$("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var which = b.getAttribute("data-copy");
+      if (which === "system") copyText(buildSystem(), "시스템 프롬프트를 복사했어요");
+      else if (which === "task") copyText(buildTask(), "실행 프롬프트를 복사했어요");
+      else copyText(combined(), "두 프롬프트를 함께 복사했어요");
+    });
+  });
+
+  $("#copyAll").addEventListener("click", function () {
+    copyText(combined(), "시스템·실행 프롬프트를 함께 복사했어요");
+  });
+
+  $("#download").addEventListener("click", download);
+
+  $("#reset").addEventListener("click", function () {
+    state.type = "ebook";
+    state.target = "";
+    state.tone = "plain";
+    state.format = "table";
+    state.cons = {};
+    CONS.forEach(function (c) { state.cons[c.id] = c.on; });
+    state.extra = "";
+    state.topic = "";
+    $("#target").value = "";
+    $("#tone").value = "plain";
+    $("#extra").value = "";
+    $("#topic").value = "";
+    $$("#formatchips .chip").forEach(function (x) {
+      var on = x.getAttribute("data-format") === "table";
+      x.classList.toggle("is-active", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderTargets();
+    renderConstraints();
+    setType("ebook");
+    toast("처음 상태로 되돌렸어요");
+  });
+
+  /* 시작 */
+  renderTargets();
+  renderConstraints();
+  setType(state.type);
+})();
+</script>
+</body>
+</html>
