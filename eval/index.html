@@ -245,13 +245,14 @@
   .btn-print:active{transform:translateY(1px)}
   .btn-print:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(30,58,95,.18)}
   .btn-print svg{width:15px; height:15px; flex:0 0 auto; display:block}
-  @media (max-width:430px){
+  @media (max-width:480px){
     .btn-print{padding:11px 12px}
     .btn-print .pb-text{display:none}
   }
 
   /* ============================================================
-     인쇄 전용 평가표 — 화면에서는 숨기고 @media print 에서만 표시
+     인쇄 전용 '빈 수기 평가표' — 화면에서는 숨기고 @media print 에서만 표시
+     화면 입력값과 무관하게 항상 빈 양식으로만 출력된다(손으로 체크·기입용).
      ============================================================ */
   .print-sheet{display:none}
 
@@ -267,77 +268,100 @@
     .print-sheet{ display:block !important; }
 
     .print-sheet{
-      color:#101820; letter-spacing:0; font-size:9.5pt; line-height:1.45;
-      font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+      color:#101820; letter-spacing:0; font-size:9pt; line-height:1.4;
+      font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,sans-serif;
       -webkit-print-color-adjust:exact; print-color-adjust:exact;
     }
     .print-sheet, .print-sheet *{ box-sizing:border-box; }
 
-    .ps-head{ text-align:center; padding:0 0 3mm; margin:0 0 4mm; border-bottom:1.4pt solid #1e3a5f; }
-    .ps-conf{ margin:0 0 2mm; font-size:7.6pt; letter-spacing:.06em; color:#5a6577; }
-    .ps-head h1{ margin:0; font-size:16.5pt; font-weight:800; letter-spacing:.06em; color:#101820; }
-    .ps-sub{ margin:2mm 0 0; font-size:8.4pt; color:#475467; }
+    .ps-head{ text-align:center; padding:0 0 2.6mm; margin:0 0 3.2mm; border-bottom:1.4pt solid #1e3a5f; }
+    .ps-conf{ margin:0 0 1.6mm; font-size:7.6pt; letter-spacing:.06em; color:#5a6577; }
+    .ps-head h1{ margin:0; font-size:16pt; font-weight:800; letter-spacing:.05em; color:#101820; }
+    .ps-sub{ margin:1.6mm 0 0; font-size:8.2pt; color:#475467; }
 
     .print-sheet table{ width:100%; border-collapse:collapse; table-layout:fixed; }
 
-    /* 메타 표 */
-    .ps-meta{ margin:0 0 3.5mm; }
+    /* ---------- 메타 표 (모두 수기 작성용 빈칸) ---------- */
+    .ps-meta{ margin:0 0 3mm; }
     .ps-meta th, .ps-meta td{
-      border:0.8pt solid #97a3b2; padding:1.6mm 2.2mm;
+      border:0.8pt solid #8f9bab; padding:1.5mm 2.2mm; height:9mm;
       font-size:9pt; text-align:left; vertical-align:middle;
     }
     .ps-meta th{
       background:#eef2f7; color:#1e3a5f; font-weight:700;
-      font-size:8.2pt; letter-spacing:.04em; text-align:center;
+      font-size:8.2pt; letter-spacing:.04em; text-align:center; white-space:nowrap;
     }
-    .ps-meta td{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ps-meta td{ white-space:nowrap; overflow:hidden; }
+    .ps-meta td.ps-date{ color:#7c8798; font-size:9pt; }
 
-    /* 항목 표 */
-    .ps-items{ margin:0; }
+    /* ---------- 평가 항목 표 ---------- */
     .ps-items thead th{
       background:#1e3a5f; color:#fff; border:0.8pt solid #1e3a5f;
-      padding:1.8mm 1.5mm; font-size:8.2pt; font-weight:700; letter-spacing:.04em; text-align:center;
+      padding:1.5mm 1.5mm; font-size:8pt; font-weight:700; letter-spacing:.04em; text-align:center;
     }
     .ps-items td{
-      border:0.8pt solid #97a3b2; padding:1.5mm 2.2mm;
+      border:0.8pt solid #8f9bab; padding:1.5mm 2mm;
       font-size:9pt; vertical-align:middle; word-break:keep-all; overflow-wrap:anywhere;
     }
-    .ps-items td.ps-no{ text-align:center; color:#475467; font-size:8.4pt; white-space:nowrap; }
-    .ps-items td.ps-num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .ps-items td.ps-crit b{ font-weight:700; }
-    .ps-items tr{ break-inside:avoid; page-break-inside:avoid; }
-    .ps-rule{ display:block; margin-top:.7mm; font-size:7.4pt; line-height:1.3; color:#5f6b7c; }
-    .ps-items tr.ps-total td{
-      background:#eef2f7; font-weight:800; font-size:9.6pt; color:#101820;
+    .ps-items td.ps-no{ text-align:center; color:#3d4b5c; font-size:8.2pt; white-space:nowrap; }
+    .ps-items td.ps-name{ font-weight:700; font-size:8.8pt; line-height:1.35; color:#16202e; }
+    .ps-items td.ps-pt{
+      text-align:center; white-space:nowrap; font-size:8.6pt; font-weight:700;
+      color:#16202e; font-variant-numeric:tabular-nums;
     }
-    .ps-items tr.ps-total td.ps-num{ font-size:10.5pt; color:#1e3a5f; }
+    .ps-items td.ps-dash{ text-align:center; color:#8794a4; font-size:8.6pt; }
+    .ps-items tr{ break-inside:avoid; page-break-inside:avoid; }
+
+    /* 사각 체크박스 (유니코드 ☐ 대신 CSS 박스 — 폰트 환경과 무관하게 선명) */
+    .cb{
+      display:inline-block; width:3.2mm; height:3.2mm; min-width:3.2mm;
+      border:0.8pt solid #475467; border-radius:0.3mm; background:#fff;
+      vertical-align:-0.45mm; margin-right:1.1mm;
+    }
+    .ps-opts{ display:grid; grid-template-columns:repeat(2, max-content); gap:1mm 10mm; align-items:center; }
+    .ps-inline{ display:flex; gap:12mm; align-items:center; }
+    .ps-opt{ display:inline-block; white-space:nowrap; font-size:8.6pt; line-height:1.3; color:#16202e; }
+    .ps-opt em{ font-style:normal; font-size:7.8pt; color:#5f6b7c; margin-left:0.5mm; }
+
+    /* 수기 기입용 빈 줄 */
+    .fill{
+      display:inline-block; height:4.6mm; min-width:6mm;
+      border-bottom:0.8pt solid #6f7c8c; vertical-align:-0.8mm;
+    }
+    .fill.w9{ width:9mm; } .fill.w12{ width:12mm; } .fill.w14{ width:14mm; }
+    .ps-line{ font-size:8.8pt; color:#16202e; white-space:nowrap; }
+    .ps-sl{ color:#a4aebb; margin:0 1mm; }
+    .ps-rule{ display:block; margin-top:1.1mm; font-size:7.2pt; line-height:1.3; color:#5f6b7c; }
+
+    /* 총점 행 */
+    .ps-items tr.ps-total td{
+      background:#eef2f7; font-weight:800; font-size:9.2pt; color:#101820;
+      padding:1.8mm 2mm; height:9mm;
+    }
+    .ps-items tr.ps-total td.ps-name{ font-size:9.2pt; }
 
     /* 참고 항목 행 */
     .ps-items tr.ps-ref-head td{
-      background:#f4f6fa; color:#3d4b5c; font-size:8pt; font-weight:700;
-      letter-spacing:.04em; text-align:left; padding:1.4mm 2.2mm;
+      background:#f4f6fa; color:#3d4b5c; font-size:7.8pt; font-weight:700;
+      letter-spacing:.04em; padding:1.3mm 2mm;
     }
-    .ps-items tr.ps-ref td{ font-size:8.8pt; color:#2a3644; }
-    .ps-items tr.ps-ref td.ps-num{ color:#8794a4; }
+    .ps-items tr.ps-ref td{ font-size:8.6pt; color:#2a3644; }
 
-    /* 종합 의견 */
-    .ps-sec{ margin-top:4mm; break-inside:avoid; page-break-inside:avoid; }
+    /* ---------- 종합 의견 ---------- */
+    .ps-sec{ margin-top:3.2mm; break-inside:avoid; page-break-inside:avoid; }
     .ps-sec-title{
-      display:block; background:#eef2f7; border:0.8pt solid #97a3b2; border-bottom:none;
-      padding:1.5mm 2.2mm; font-size:8.2pt; font-weight:700; color:#1e3a5f; letter-spacing:.04em;
+      display:block; background:#eef2f7; border:0.8pt solid #8f9bab; border-bottom:none;
+      padding:1.4mm 2mm; font-size:8.2pt; font-weight:700; color:#1e3a5f; letter-spacing:.04em;
     }
-    .ps-comment-body{
-      border:0.8pt solid #97a3b2; padding:2.6mm 3mm; min-height:62mm;
-      font-size:9.2pt; line-height:1.65; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
-    }
+    .ps-comment-body{ border:0.8pt solid #8f9bab; min-height:56mm; }
 
-    /* 서명란 */
-    .ps-sign{ margin-top:4mm; break-inside:avoid; page-break-inside:avoid; }
-    .ps-sign th, .ps-sign td{ border:0.8pt solid #97a3b2; padding:2mm 2.2mm; font-size:9pt; vertical-align:middle; }
-    .ps-sign th{ background:#eef2f7; color:#1e3a5f; font-size:8.2pt; font-weight:700; text-align:center; letter-spacing:.04em; }
-    .ps-sign td.ps-signbox{ height:12mm; }
+    /* ---------- 서명란 ---------- */
+    .ps-sign{ margin-top:3.2mm; break-inside:avoid; page-break-inside:avoid; }
+    .ps-sign th, .ps-sign td{ border:0.8pt solid #8f9bab; padding:2mm 2.2mm; font-size:9pt; vertical-align:middle; }
+    .ps-sign th{ background:#eef2f7; color:#1e3a5f; font-size:8.2pt; font-weight:700; text-align:center; letter-spacing:.04em; white-space:nowrap; }
+    .ps-sign td{ height:13mm; }
 
-    .ps-foot{ margin:3.5mm 0 0; font-size:7.6pt; color:#6b7787; text-align:center; }
+    .ps-foot{ margin:3mm 0 0; font-size:7.4pt; color:#6b7787; text-align:center; }
 
     .print-sheet, .print-sheet *{ break-inside:auto; }
   }
@@ -563,18 +587,19 @@
       <span>/ 100</span>
     </div>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
-    <button type="button" class="btn-print" id="printBtn" title="A4 인쇄 또는 PDF로 저장" aria-label="인쇄 또는 PDF로 저장">
+    <button type="button" class="btn-print" id="printBtn" title="빈 수기 평가표 양식 인쇄 또는 PDF로 저장" aria-label="빈 수기 평가표 양식 인쇄 또는 PDF로 저장">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-      <span class="pb-text">인쇄 / PDF</span>
+      <span class="pb-text">양식 인쇄 / PDF</span>
     </button>
     <button type="submit" form="evalForm" class="btn-primary" id="submitBtn">제출</button>
   </div>
 </div>
 
 <!-- ============================================================
-     인쇄 / PDF 전용 평가표 (화면에서는 display:none, @media print에서만 표시)
+     인쇄 / PDF 전용 '빈 수기 평가표' 양식
+     (화면에서는 display:none, @media print에서만 표시 · 화면 입력값과 무관하게 항상 빈 양식)
      ============================================================ -->
-<section class="print-sheet" id="printSheet">
+<section class="print-sheet" id="printSheet" aria-hidden="true">
   <div class="ps-head">
     <p class="ps-conf">내부 평가용 · 대외비</p>
     <h1>2026년 4분기 사업보고 발표 평가표</h1>
@@ -582,48 +607,152 @@
   </div>
 
   <table class="ps-meta">
-    <colgroup><col style="width:18mm"><col><col style="width:20mm"><col style="width:48mm"></colgroup>
+    <colgroup><col style="width:16mm"><col><col style="width:17mm"><col style="width:52mm"></colgroup>
     <tbody>
       <tr>
         <th>평가자</th>
-        <td id="psEvaluator">—</td>
+        <td></td>
         <th>평가일시</th>
-        <td id="psDate">—</td>
+        <td class="ps-date">2026. <span class="fill w9"></span> . <span class="fill w9"></span> .</td>
       </tr>
       <tr>
         <th>발표자</th>
-        <td colspan="3" id="psTarget">—</td>
+        <td colspan="3"></td>
       </tr>
     </tbody>
   </table>
 
   <table class="ps-items">
-    <colgroup><col style="width:11mm"><col style="width:54mm"><col><col style="width:16mm"><col style="width:18mm"></colgroup>
+    <colgroup><col style="width:11mm"><col style="width:49mm"><col><col style="width:14mm"><col style="width:17mm"></colgroup>
     <thead>
       <tr>
         <th>No.</th>
         <th>평가 항목</th>
-        <th>평가기준 · 입력값</th>
+        <th>평가기준 · 체크란</th>
         <th>배점</th>
         <th>득점</th>
       </tr>
     </thead>
-    <tbody id="psItems"></tbody>
+    <tbody>
+      <tr>
+        <td class="ps-no">1</td>
+        <td class="ps-name">사업 보고서 수준</td>
+        <td>
+          <span class="ps-opts">
+            <span class="ps-opt"><i class="cb"></i>상 (40점)</span>
+            <span class="ps-opt"><i class="cb"></i>중 (30점)</span>
+            <span class="ps-opt"><i class="cb"></i>하 (20점)</span>
+            <span class="ps-opt"><i class="cb"></i>최하 (10점)</span>
+          </span>
+          <span class="ps-rule">상 100% · 중 75% · 하 50% · 최하 25%</span>
+        </td>
+        <td class="ps-pt">40점</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="ps-no">2</td>
+        <td class="ps-name">사업 보고서 분량</td>
+        <td>
+          <span class="ps-line">총 <span class="fill w14"></span> 장</span>
+          <span class="ps-rule">기준 5장 이내 · 초과 1장당 -2점 · 최저 0점</span>
+        </td>
+        <td class="ps-pt">10점</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="ps-no">3-A</td>
+        <td class="ps-name">필수항목 A — 2027년도 예상 비용 상세 내역</td>
+        <td>
+          <span class="ps-opts">
+            <span class="ps-opt"><i class="cb"></i>충실 (15점)</span>
+            <span class="ps-opt"><i class="cb"></i>보통 (10.5점)</span>
+            <span class="ps-opt"><i class="cb"></i>미흡 (6점)</span>
+            <span class="ps-opt"><i class="cb"></i>누락 (0점)</span>
+          </span>
+          <span class="ps-rule">인건비 제외 · 충실 100% / 보통 70% / 미흡 40% / 누락 0%</span>
+        </td>
+        <td class="ps-pt">15점</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="ps-no">3-B</td>
+        <td class="ps-name">필수항목 B — 타당한 회사 건의 사항</td>
+        <td>
+          <span class="ps-opts">
+            <span class="ps-opt"><i class="cb"></i>충실 (15점)</span>
+            <span class="ps-opt"><i class="cb"></i>보통 (10.5점)</span>
+            <span class="ps-opt"><i class="cb"></i>미흡 (6점)</span>
+            <span class="ps-opt"><i class="cb"></i>누락 (0점)</span>
+          </span>
+          <span class="ps-rule">충실 100% / 보통 70% / 미흡 40% / 누락 0%</span>
+        </td>
+        <td class="ps-pt">15점</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="ps-no">4</td>
+        <td class="ps-name">발표·질의 시간 준수</td>
+        <td>
+          <span class="ps-line">발표 <span class="fill w12"></span> 분 <span class="ps-sl">/</span> 질의 <span class="fill w12"></span> 분</span>
+          <span class="ps-rule">기준 발표 15분 + 질의 5분 · 초과 1분당 -1점(각각) · 최저 0점</span>
+        </td>
+        <td class="ps-pt">10점</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="ps-no">5</td>
+        <td class="ps-name">팀장·본부장 개별 질의 건수</td>
+        <td>
+          <span class="ps-line">총 <span class="fill w14"></span> 건</span>
+          <span class="ps-rule">감점 방식 · 1건당 -1점 · 최저 0점</span>
+        </td>
+        <td class="ps-pt">10점</td>
+        <td></td>
+      </tr>
+      <tr class="ps-total">
+        <td class="ps-no"></td>
+        <td class="ps-name" colspan="2">총점 / 100점</td>
+        <td class="ps-pt">100점</td>
+        <td></td>
+      </tr>
+      <tr class="ps-ref-head">
+        <td colspan="5">참고 항목 (배점 없음 · 점수 미반영)</td>
+      </tr>
+      <tr class="ps-ref">
+        <td class="ps-no"></td>
+        <td>AI 활용 여부</td>
+        <td>
+          <span class="ps-inline">
+            <span class="ps-opt"><i class="cb"></i>활용</span>
+            <span class="ps-opt"><i class="cb"></i>미활용</span>
+          </span>
+        </td>
+        <td class="ps-dash">—</td>
+        <td class="ps-dash">—</td>
+      </tr>
+      <tr class="ps-ref">
+        <td class="ps-no"></td>
+        <td>작성 시간</td>
+        <td></td>
+        <td class="ps-dash">—</td>
+        <td class="ps-dash">—</td>
+      </tr>
+    </tbody>
   </table>
 
   <div class="ps-sec">
     <span class="ps-sec-title">종합 의견</span>
-    <div class="ps-comment-body" id="psComment"></div>
+    <div class="ps-comment-body"></div>
   </div>
 
   <table class="ps-sign">
-    <colgroup><col style="width:26mm"><col><col style="width:18mm"><col style="width:50mm"></colgroup>
+    <colgroup><col style="width:26mm"><col><col style="width:16mm"><col style="width:52mm"></colgroup>
     <tbody>
       <tr>
         <th>평가자 성명</th>
-        <td id="psSignName">—</td>
+        <td></td>
         <th>서명</th>
-        <td class="ps-signbox"></td>
+        <td></td>
       </tr>
     </tbody>
   </table>
@@ -1019,123 +1148,17 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
   });
 
   /* ---------- 인쇄 / PDF ---------- */
-  const PRINT_ITEMS = [
-    { key: 'level', field: 'reportLevel', no: '1', name: '사업 보고서 수준', rule: '상 100% · 중 75% · 하 50% · 최하 25%', max: MAX.level },
-    { key: 'pages', field: 'pageCount',   no: '2', name: '사업 보고서 분량', rule: '기준 5장 이내 · 초과 1장당 2점 감점', max: MAX.pages },
-    { key: 'reqA',  field: 'reqA',        no: '3-A', name: '필수항목 A — 2027년도 예상 비용 상세 내역', rule: '인건비 제외 · 충실 100% / 보통 70% / 미흡 40% / 누락 0%', max: MAX.reqA },
-    { key: 'reqB',  field: 'reqB',        no: '3-B', name: '필수항목 B — 타당한 회사 건의 사항', rule: '충실 100% / 보통 70% / 미흡 40% / 누락 0%', max: MAX.reqB },
-    { key: 'time',  field: 'time',        no: '4', name: '발표·질의 시간 준수', rule: '기준 발표 15분 + 질의 5분 · 초과 1분당 1점 감점', max: MAX.time },
-    { key: 'qna',   field: 'qnaCount',    no: '5', name: '팀장·본부장 개별 질의 건수', rule: '감점 방식 · 1건당 1점 감점', max: MAX.qna }
-  ];
-
-  const ps = {
-    items: $('psItems'), evaluator: $('psEvaluator'), target: $('psTarget'),
-    date: $('psDate'), comment: $('psComment'), signName: $('psSignName')
-  };
-
-  const pad2 = (n) => String(n).padStart(2, '0');
-  function stampText() {
-    const d = new Date();
-    return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '. '
-      + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-  }
-  function checkedText(name) {
-    const c = el.form.querySelector('input[name="' + name + '"]:checked');
-    return c ? c.value : '';
-  }
-  function numberText(input, unit) {
-    const v = input.value.trim();
-    return v === '' ? '' : v + unit;
-  }
-  function valueText(key) {
-    if (key === 'level' || key === 'reqA' || key === 'reqB') return checkedText(key === 'level' ? 'reportLevel' : key);
-    if (key === 'pages') return numberText(el.pageCount, '장');
-    if (key === 'qna') return numberText(el.qnaCount, '건');
-    if (key === 'time') {
-      const p = numberText(el.presentMin, '분');
-      const q = numberText(el.qnaMin, '분');
-      if (!p && !q) return '';
-      return '발표 ' + (p || '—') + ' / 질의 ' + (q || '—');
-    }
-    return '';
-  }
-
-  function syncPrintSheet() {
-    const ev = EVALUATORS.find((x) => x.name === el.evaluator.value);
-    const tg = PRESENTERS.find((x) => x.name === el.target.value);
-    const { s, total } = compute();
-
-    ps.evaluator.textContent = ev ? ev.label : '미선택';
-    ps.target.textContent = tg ? tg.label : '미선택';
-    ps.date.textContent = stampText();
-    ps.signName.textContent = ev ? ev.name : '';
-    ps.comment.textContent = el.comment.value.trim();
-
-    const box = document.createDocumentFragment();
-    PRINT_ITEMS.forEach((it) => {
-      const tr = document.createElement('tr');
-      const tdNo = document.createElement('td'); tdNo.className = 'ps-no'; tdNo.textContent = it.no;
-      const tdName = document.createElement('td'); tdName.textContent = it.name;
-      const tdCrit = document.createElement('td'); tdCrit.className = 'ps-crit';
-      const val = document.createElement('b'); val.textContent = valueText(it.key) || '미입력';
-      const rule = document.createElement('span'); rule.className = 'ps-rule'; rule.textContent = it.rule;
-      tdCrit.appendChild(val); tdCrit.appendChild(rule);
-      const tdMax = document.createElement('td'); tdMax.className = 'ps-num'; tdMax.textContent = fmt(it.max) + '점';
-      const tdGot = document.createElement('td'); tdGot.className = 'ps-num';
-      tdGot.textContent = s[it.key] === null ? '—' : fmt(s[it.key]) + '점';
-      [tdNo, tdName, tdCrit, tdMax, tdGot].forEach((n) => tr.appendChild(n));
-      box.appendChild(tr);
-    });
-
-    const trT = document.createElement('tr'); trT.className = 'ps-total';
-    const t1 = document.createElement('td'); t1.className = 'ps-no';
-    const t2 = document.createElement('td'); t2.colSpan = 2; t2.textContent = '총점 / 100점';
-    const t3 = document.createElement('td'); t3.className = 'ps-num'; t3.textContent = '100점';
-    const t4 = document.createElement('td'); t4.className = 'ps-num';
-    const blank = PRINT_ITEMS.every((it) => s[it.key] === null);
-    t4.textContent = blank ? '—' : fmt(total) + '점';
-    [t1, t2, t3, t4].forEach((n) => trT.appendChild(n));
-    box.appendChild(trT);
-
-    // 참고 항목 (배점 없음 · 점수 미반영)
-    const refHead = document.createElement('tr');
-    refHead.className = 'ps-ref-head';
-    const rhTd = document.createElement('td');
-    rhTd.colSpan = 5;
-    rhTd.textContent = '참고 항목 (배점 없음)';
-    refHead.appendChild(rhTd);
-    box.appendChild(refHead);
-
-    [['AI 활용 여부', aiUseText()], ['작성 시간', el.writeTime.value.trim()]].forEach((pair) => {
-      const tr = document.createElement('tr');
-      tr.className = 'ps-ref';
-      const rc1 = document.createElement('td'); rc1.className = 'ps-no';
-      const rc2 = document.createElement('td'); rc2.textContent = pair[0];
-      const rc3 = document.createElement('td'); rc3.textContent = pair[1] || '-';
-      const rc4 = document.createElement('td'); rc4.className = 'ps-num'; rc4.textContent = '—';
-      const rc5 = document.createElement('td'); rc5.className = 'ps-num'; rc5.textContent = '—';
-      [rc1, rc2, rc3, rc4, rc5].forEach((n) => tr.appendChild(n));
-      box.appendChild(tr);
-    });
-
-    ps.items.innerHTML = '';
-    ps.items.appendChild(box);
-  }
-
+  /* 인쇄물은 화면 입력값과 무관하게 항상 '빈 수기 평가표 양식'으로 출력된다.
+     (#printSheet 는 정적 마크업 — 평가위원이 종이에 직접 체크·기입해 합산) */
   function printPage() {
-    syncPrintSheet();
     // 레이아웃이 반영된 뒤 인쇄 대화상자를 연다
     requestAnimationFrame(() => setTimeout(() => window.print(), 30));
   }
-
   $('printBtn').addEventListener('click', printPage);
-  // Ctrl+P / 브라우저 메뉴 인쇄에서도 최신 값이 들어가도록
-  window.addEventListener('beforeprint', syncPrintSheet);
 
   /* ---------- init ---------- */
   renderTargets();
   paint();
-  syncPrintSheet();
 })();
 </script>
 </body>
