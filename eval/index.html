@@ -302,8 +302,8 @@
       border:0.8pt solid #97a3b2; padding:1.5mm 2.2mm;
       font-size:9pt; vertical-align:middle; word-break:break-word;
     }
-    .ps-items td.ps-no{ text-align:center; color:#475467; font-size:8.4pt; }
-    .ps-items td.ps-num{ text-align:right; font-variant-numeric:tabular-nums; }
+    .ps-items td.ps-no{ text-align:center; color:#475467; font-size:8.4pt; white-space:nowrap; }
+    .ps-items td.ps-num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
     .ps-items td.ps-crit b{ font-weight:700; }
     .ps-items tr{ break-inside:avoid; page-break-inside:avoid; }
     .ps-rule{ display:block; margin-top:.7mm; font-size:7.4pt; line-height:1.3; color:#5f6b7c; }
@@ -327,7 +327,7 @@
       padding:1.5mm 2.2mm; font-size:8.2pt; font-weight:700; color:#1e3a5f; letter-spacing:.04em;
     }
     .ps-comment-body{
-      border:0.8pt solid #97a3b2; padding:2.6mm 3mm; min-height:44mm;
+      border:0.8pt solid #97a3b2; padding:2.6mm 3mm; min-height:62mm;
       font-size:9.2pt; line-height:1.65; white-space:pre-wrap; word-break:break-word;
     }
 
@@ -598,7 +598,7 @@
   </table>
 
   <table class="ps-items">
-    <colgroup><col style="width:9mm"><col style="width:50mm"><col><col style="width:14mm"><col style="width:17mm"></colgroup>
+    <colgroup><col style="width:11mm"><col style="width:54mm"><col><col style="width:16mm"><col style="width:18mm"></colgroup>
     <thead>
       <tr>
         <th>No.</th>
@@ -1020,12 +1020,12 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
 
   /* ---------- 인쇄 / PDF ---------- */
   const PRINT_ITEMS = [
-    { key: 'level', no: '1',   name: '사업 보고서 수준',                        rule: '상 100% · 중 75% · 하 50% · 최하 25%',                   max: MAX.level },
-    { key: 'pages', no: '2',   name: '사업 보고서 분량',                        rule: '기준 5장 이내 · 초과 1장당 2점 감점',                     max: MAX.pages },
-    { key: 'reqA',  no: '3-A', name: '필수항목 A — 2027년도 예상 비용 상세 내역', rule: '인건비 제외 · 충실 100% / 보통 70% / 미흡 40% / 누락 0%',  max: MAX.reqA },
-    { key: 'reqB',  no: '3-B', name: '필수항목 B — 타당한 회사 건의 사항',        rule: '충실 100% / 보통 70% / 미흡 40% / 누락 0%',               max: MAX.reqB },
-    { key: 'time',  no: '4',   name: '발표·질의 시간 준수',                     rule: '기준 발표 15분 + 질의 5분 · 초과 1분당 1점 감점',           max: MAX.time },
-    { key: 'qna',   no: '5',   name: '팀장·본부장 개별 질의 건수',              rule: '감점 방식 · 1건당 1점 감점',                             max: MAX.qna }
+    { key: 'level', field: 'reportLevel', no: '1', name: '사업 보고서 수준', rule: '상 100% · 중 75% · 하 50% · 최하 25%', max: MAX.level },
+    { key: 'pages', field: 'pageCount',   no: '2', name: '사업 보고서 분량', rule: '기준 5장 이내 · 초과 1장당 2점 감점', max: MAX.pages },
+    { key: 'reqA',  field: 'reqA',        no: '3-A', name: '필수항목 A — 2027년도 예상 비용 상세 내역', rule: '인건비 제외 · 충실 100% / 보통 70% / 미흡 40% / 누락 0%', max: MAX.reqA },
+    { key: 'reqB',  field: 'reqB',        no: '3-B', name: '필수항목 B — 타당한 회사 건의 사항', rule: '충실 100% / 보통 70% / 미흡 40% / 누락 0%', max: MAX.reqB },
+    { key: 'time',  field: 'time',        no: '4', name: '발표·질의 시간 준수', rule: '기준 발표 15분 + 질의 5분 · 초과 1분당 1점 감점', max: MAX.time },
+    { key: 'qna',   field: 'qnaCount',    no: '5', name: '팀장·본부장 개별 질의 건수', rule: '감점 방식 · 1건당 1점 감점', max: MAX.qna }
   ];
 
   const ps = {
@@ -1048,7 +1048,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
     return v === '' ? '' : v + unit;
   }
   function valueText(key) {
-    if (key === 'level' || key === 'reqA' || key === 'reqB') return checkedText(key);
+    if (key === 'level' || key === 'reqA' || key === 'reqB') return checkedText(key === 'level' ? 'reportLevel' : key);
     if (key === 'pages') return numberText(el.pageCount, '장');
     if (key === 'qna') return numberText(el.qnaCount, '건');
     if (key === 'time') {
