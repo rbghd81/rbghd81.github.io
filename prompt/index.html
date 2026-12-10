@@ -569,13 +569,11 @@
           <a class="btn-pro" href="https://donlab.kr/3/?utm_source=prompt&amp;utm_medium=tool&amp;utm_campaign=prompt-guide">뉴스레터로 출시 알림 받기 →</a>
           <a class="btn-ghost" href="https://donlab.kr/tools/">무료 도구 더 보기</a>
         </div>
-        <!-- 판매 채널 슬롯: 링크가 열리면 span을 아래처럼 a 태그로 바꾸고 <i>준비 중</i>을 지우세요.
-             <a class="ch-item live" href="https://kmong.com/gig/000000">크몽</a>
-             <a class="ch-item live" href="https://www.inflearn.com/clip/0000/">인프런 클립</a>
-             <a class="ch-item live" href="https://rbghd81.gumroad.com/l/xxxxx">Gumroad</a> -->
+        <!-- 판매 채널 슬롯: 판매가 열린 채널은 a.ch-item.live로, 아직인 채널은 span + <i>준비 중</i>으로 둡니다.
+             (준비 중 채널에 자리표시자 URL을 걸면 클릭 시 404가 나므로 링크를 걸지 않습니다) -->
         <div class="prod-ch" aria-label="판매 채널">
           <span class="ch-item" data-channel="kmong">크몽 <i>준비 중</i></span>
-          <span class="ch-item" data-channel="inflearn">인프런 클립 <i>준비 중</i></span>
+          <a class="ch-item live" data-channel="inflearn" href="https://www.inflearn.com/clip/2182" title="인프런 클립에서 구매">인프런 클립 <i>구매</i></a>
           <span class="ch-item" data-channel="gumroad">Gumroad <i>준비 중</i></span>
         </div>
         <p class="prod-note">출시 알림은 「돈 되는 3분」 뉴스레터(<a href="https://donlab.kr/3/">donlab.kr/3</a>)로 보냅니다. 판매가 열리면 이 자리에 채널별 링크가 연결됩니다.</p>
