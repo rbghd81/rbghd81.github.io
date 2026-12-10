@@ -1091,7 +1091,9 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
     const t1 = document.createElement('td'); t1.className = 'ps-no';
     const t2 = document.createElement('td'); t2.colSpan = 2; t2.textContent = '총점 / 100점';
     const t3 = document.createElement('td'); t3.className = 'ps-num'; t3.textContent = '100점';
-    const t4 = document.createElement('td'); t4.className = 'ps-num'; t4.textContent = fmt(total) + '점';
+    const t4 = document.createElement('td'); t4.className = 'ps-num';
+    const blank = PRINT_ITEMS.every((it) => s[it.key] === null);
+    t4.textContent = blank ? '—' : fmt(total) + '점';
     [t1, t2, t3, t4].forEach((n) => trT.appendChild(n));
     box.appendChild(trT);
 
