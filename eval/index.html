@@ -129,6 +129,26 @@
   .choices input:focus-visible + label{box-shadow:0 0 0 3px rgba(30,58,95,.18)}
   .choices.narrow{flex:0 1 260px}
 
+  /* 참고 항목 (배점 없음) */
+  .ref-sep{height:1px; background:var(--line); margin:22px 0 16px}
+  .ref-title{
+    margin:0 0 4px; font-size:13px; font-weight:800; letter-spacing:.02em; color:var(--navy);
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .ref-title small{font-size:11.5px; font-weight:700; color:var(--ink-3); letter-spacing:0; margin-left:auto}
+  .pts.ref{background:#f4f6fa; color:#5c7391; border:1px solid #e2e8f0}
+  .seg{display:grid; grid-template-columns:repeat(2,1fr); gap:6px; flex:0 1 260px; min-width:0}
+  .seg button{
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    padding:9px 4px; border:1px solid #cbd4df; border-radius:8px;
+    background:#fff; font:inherit; font-size:14px; font-weight:600; color:var(--ink-2);
+    cursor:pointer; text-align:center; transition:.13s; user-select:none;
+  }
+  .seg button:hover{border-color:#a9b8c9; background:#fafbfc}
+  .seg button[aria-checked="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+  .seg button:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(30,58,95,.18)}
+  .dual .inp input[type=text]{text-align:left}
+
   .dual{display:flex; align-items:center; gap:8px; flex:1 1 260px; min-width:0; flex-wrap:wrap; max-width:440px}
   .dual .inp{display:flex; align-items:center; gap:6px; flex:1 1 108px; min-width:0; max-width:190px}
   .dual .inp input{text-align:right; padding:10px 10px}
@@ -213,10 +233,118 @@
     color:var(--ink-3); font-size:12px; line-height:1.6;
   }
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* print button */
+  .btn-print{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font:inherit; font-weight:700; font-size:14px; color:var(--navy); line-height:1;
+    background:#fff; border:1px solid #c3cedb; border-radius:9px;
+    padding:11px 14px; cursor:pointer; transition:.15s; white-space:nowrap;
+  }
+  .btn-print:hover{background:#f5f8fc; border-color:#9fb0c4}
+  .btn-print:active{transform:translateY(1px)}
+  .btn-print:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(30,58,95,.18)}
+  .btn-print svg{width:15px; height:15px; flex:0 0 auto; display:block}
+  @media (max-width:430px){
+    .btn-print{padding:11px 12px}
+    .btn-print .pb-text{display:none}
+  }
+
+  /* ============================================================
+     인쇄 전용 평가표 — 화면에서는 숨기고 @media print 에서만 표시
+     ============================================================ */
+  .print-sheet{display:none}
+
+  @media print{
+    @page{ size:A4 portrait; margin:12mm; }
+
+    html, body{ background:#fff !important; }
+    body{
+      padding:0 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .screen-only{ display:none !important; }
+    .print-sheet{ display:block !important; }
+
+    .print-sheet{
+      color:#101820; letter-spacing:0; font-size:9.5pt; line-height:1.45;
+      font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .print-sheet, .print-sheet *{ box-sizing:border-box; }
+
+    .ps-head{ text-align:center; padding:0 0 3mm; margin:0 0 4mm; border-bottom:1.4pt solid #1e3a5f; }
+    .ps-conf{ margin:0 0 2mm; font-size:7.6pt; letter-spacing:.06em; color:#5a6577; }
+    .ps-head h1{ margin:0; font-size:16.5pt; font-weight:800; letter-spacing:.06em; color:#101820; }
+    .ps-sub{ margin:2mm 0 0; font-size:8.4pt; color:#475467; }
+
+    .print-sheet table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+
+    /* 메타 표 */
+    .ps-meta{ margin:0 0 3.5mm; }
+    .ps-meta th, .ps-meta td{
+      border:0.8pt solid #97a3b2; padding:1.6mm 2.2mm;
+      font-size:9pt; text-align:left; vertical-align:middle;
+    }
+    .ps-meta th{
+      background:#eef2f7; color:#1e3a5f; font-weight:700;
+      font-size:8.2pt; letter-spacing:.04em; text-align:center;
+    }
+    .ps-meta td{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    /* 항목 표 */
+    .ps-items{ margin:0; }
+    .ps-items thead th{
+      background:#1e3a5f; color:#fff; border:0.8pt solid #1e3a5f;
+      padding:1.8mm 1.5mm; font-size:8.2pt; font-weight:700; letter-spacing:.04em; text-align:center;
+    }
+    .ps-items td{
+      border:0.8pt solid #97a3b2; padding:1.5mm 2.2mm;
+      font-size:9pt; vertical-align:middle; word-break:break-word;
+    }
+    .ps-items td.ps-no{ text-align:center; color:#475467; font-size:8.4pt; }
+    .ps-items td.ps-num{ text-align:right; font-variant-numeric:tabular-nums; }
+    .ps-items td.ps-crit b{ font-weight:700; }
+    .ps-items tr{ break-inside:avoid; page-break-inside:avoid; }
+    .ps-rule{ display:block; margin-top:.7mm; font-size:7.4pt; line-height:1.3; color:#5f6b7c; }
+    .ps-items tr.ps-total td{
+      background:#eef2f7; font-weight:800; font-size:9.6pt; color:#101820;
+    }
+    .ps-items tr.ps-total td.ps-num{ font-size:10.5pt; color:#1e3a5f; }
+
+    /* 참고 항목 행 */
+    .ps-items tr.ps-ref-head td{
+      background:#f4f6fa; color:#3d4b5c; font-size:8pt; font-weight:700;
+      letter-spacing:.04em; text-align:left; padding:1.4mm 2.2mm;
+    }
+    .ps-items tr.ps-ref td{ font-size:8.8pt; color:#2a3644; }
+    .ps-items tr.ps-ref td.ps-num{ color:#8794a4; }
+
+    /* 종합 의견 */
+    .ps-sec{ margin-top:4mm; break-inside:avoid; page-break-inside:avoid; }
+    .ps-sec-title{
+      display:block; background:#eef2f7; border:0.8pt solid #97a3b2; border-bottom:none;
+      padding:1.5mm 2.2mm; font-size:8.2pt; font-weight:700; color:#1e3a5f; letter-spacing:.04em;
+    }
+    .ps-comment-body{
+      border:0.8pt solid #97a3b2; padding:2.6mm 3mm; min-height:44mm;
+      font-size:9.2pt; line-height:1.65; white-space:pre-wrap; word-break:break-word;
+    }
+
+    /* 서명란 */
+    .ps-sign{ margin-top:4mm; break-inside:avoid; page-break-inside:avoid; }
+    .ps-sign th, .ps-sign td{ border:0.8pt solid #97a3b2; padding:2mm 2.2mm; font-size:9pt; vertical-align:middle; }
+    .ps-sign th{ background:#eef2f7; color:#1e3a5f; font-size:8.2pt; font-weight:700; text-align:center; letter-spacing:.04em; }
+    .ps-sign td.ps-signbox{ height:12mm; }
+
+    .ps-foot{ margin:3.5mm 0 0; font-size:7.6pt; color:#6b7787; text-align:center; }
+
+    .print-sheet, .print-sheet *{ break-inside:auto; }
+  }
 </style>
 </head>
 <body>
-<main class="page">
+<main class="page screen-only">
   <header class="page-head">
     <span class="kicker">내부 평가용 · 대외비</span>
     <h1>4분기 사업보고 평가</h1>
@@ -372,6 +500,37 @@
           <div class="got" id="got-qna"><em>득점</em><strong>—</strong></div>
         </div>
       </div>
+
+      <!-- 참고 항목 (배점 없음 · 점수 미반영) -->
+      <div class="ref-sep" aria-hidden="true"></div>
+      <p class="ref-title">참고 항목 <small>배점 없음 · 점수에 반영되지 않습니다</small></p>
+
+      <div class="item" data-item="aiUse">
+        <div class="item-head">
+          <h3>AI 활용 여부<small>보고서·발표자료 작성에 AI를 활용했는지 기재</small></h3>
+          <span class="pts ref">참고</span>
+        </div>
+        <div class="item-body">
+          <div class="seg" role="radiogroup" aria-label="AI 활용 여부" id="aiUseGroup">
+            <button type="button" role="radio" aria-checked="false" data-value="활용">활용</button>
+            <button type="button" role="radio" aria-checked="false" data-value="미활용">미활용</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="item" data-item="writeTime">
+        <div class="item-head">
+          <h3>작성 시간<small>보고서·발표자료 작성에 걸린 시간 (자유 기재)</small></h3>
+          <span class="pts ref">참고</span>
+        </div>
+        <div class="item-body">
+          <div class="dual">
+            <div class="inp" style="flex:1 1 240px; max-width:320px">
+              <input type="text" id="writeTime" name="writeTime" placeholder="예: 3시간 / 2시간 30분" aria-label="작성 시간" maxlength="60" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -396,7 +555,7 @@
   </footer>
 </main>
 
-<div class="summary">
+<div class="summary screen-only">
   <div class="summary-inner">
     <div class="total">
       <em>총점</em>
@@ -404,9 +563,73 @@
       <span>/ 100</span>
     </div>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <button type="button" class="btn-print" id="printBtn" title="A4 인쇄 또는 PDF로 저장" aria-label="인쇄 또는 PDF로 저장">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+      <span class="pb-text">인쇄 / PDF</span>
+    </button>
     <button type="submit" form="evalForm" class="btn-primary" id="submitBtn">제출</button>
   </div>
 </div>
+
+<!-- ============================================================
+     인쇄 / PDF 전용 평가표 (화면에서는 display:none, @media print에서만 표시)
+     ============================================================ -->
+<section class="print-sheet" id="printSheet">
+  <div class="ps-head">
+    <p class="ps-conf">내부 평가용 · 대외비</p>
+    <h1>2026년 4분기 사업보고 발표 평가표</h1>
+    <p class="ps-sub">2026 Q4 사업보고 발표 평가 · 배점 100점 만점</p>
+  </div>
+
+  <table class="ps-meta">
+    <colgroup><col style="width:18mm"><col><col style="width:20mm"><col style="width:48mm"></colgroup>
+    <tbody>
+      <tr>
+        <th>평가자</th>
+        <td id="psEvaluator">—</td>
+        <th>평가일시</th>
+        <td id="psDate">—</td>
+      </tr>
+      <tr>
+        <th>발표자</th>
+        <td colspan="3" id="psTarget">—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="ps-items">
+    <colgroup><col style="width:9mm"><col style="width:50mm"><col><col style="width:14mm"><col style="width:17mm"></colgroup>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>평가 항목</th>
+        <th>평가기준 · 입력값</th>
+        <th>배점</th>
+        <th>득점</th>
+      </tr>
+    </thead>
+    <tbody id="psItems"></tbody>
+  </table>
+
+  <div class="ps-sec">
+    <span class="ps-sec-title">종합 의견</span>
+    <div class="ps-comment-body" id="psComment"></div>
+  </div>
+
+  <table class="ps-sign">
+    <colgroup><col style="width:26mm"><col><col style="width:18mm"><col style="width:50mm"></colgroup>
+    <tbody>
+      <tr>
+        <th>평가자 성명</th>
+        <td id="psSignName">—</td>
+        <th>서명</th>
+        <td class="ps-signbox"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="ps-foot">본 평가표는 사내 평가용으로 대외비이며, 무단 복제·배포를 금합니다.</p>
+</section>
 
 <script>
 /* ============================================================
@@ -473,6 +696,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
     presentMin: $('presentMin'),
     qnaMin: $('qnaMin'),
     qnaCount: $('qnaCount'),
+    writeTime: $('writeTime'),
     comment: $('comment'),
     filterHint: $('filterHint'),
     total: $('totalScore'),
@@ -754,6 +978,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
 
   function resetForm(keepEvaluator) {
     el.form.reset();
+    setAiUse('');
     el.target.value = '';
     el.result.className = 'result';
     if (keepEvaluator) el.evaluator.value = keepEvaluator;
@@ -778,9 +1003,137 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNt
   });
   el.form.addEventListener('change', paint);
 
+  /* ---------- 참고 항목 (배점 없음 · 점수 미반영) ---------- */
+  const aiBtns = Array.from(document.querySelectorAll('#aiUseGroup button'));
+  function aiUseText() {
+    const on = aiBtns.filter((b) => b.getAttribute('aria-checked') === 'true')[0];
+    return on ? on.dataset.value : '';
+  }
+  function setAiUse(v) {
+    aiBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.value === v)));
+  }
+  aiBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      setAiUse(aiUseText() === b.dataset.value ? '' : b.dataset.value);
+    });
+  });
+
+  /* ---------- 인쇄 / PDF ---------- */
+  const PRINT_ITEMS = [
+    { key: 'level', no: '1',   name: '사업 보고서 수준',                        rule: '상 100% · 중 75% · 하 50% · 최하 25%',                   max: MAX.level },
+    { key: 'pages', no: '2',   name: '사업 보고서 분량',                        rule: '기준 5장 이내 · 초과 1장당 2점 감점',                     max: MAX.pages },
+    { key: 'reqA',  no: '3-A', name: '필수항목 A — 2027년도 예상 비용 상세 내역', rule: '인건비 제외 · 충실 100% / 보통 70% / 미흡 40% / 누락 0%',  max: MAX.reqA },
+    { key: 'reqB',  no: '3-B', name: '필수항목 B — 타당한 회사 건의 사항',        rule: '충실 100% / 보통 70% / 미흡 40% / 누락 0%',               max: MAX.reqB },
+    { key: 'time',  no: '4',   name: '발표·질의 시간 준수',                     rule: '기준 발표 15분 + 질의 5분 · 초과 1분당 1점 감점',           max: MAX.time },
+    { key: 'qna',   no: '5',   name: '팀장·본부장 개별 질의 건수',              rule: '감점 방식 · 1건당 1점 감점',                             max: MAX.qna }
+  ];
+
+  const ps = {
+    items: $('psItems'), evaluator: $('psEvaluator'), target: $('psTarget'),
+    date: $('psDate'), comment: $('psComment'), signName: $('psSignName')
+  };
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  function stampText() {
+    const d = new Date();
+    return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '. '
+      + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function checkedText(name) {
+    const c = el.form.querySelector('input[name="' + name + '"]:checked');
+    return c ? c.value : '';
+  }
+  function numberText(input, unit) {
+    const v = input.value.trim();
+    return v === '' ? '' : v + unit;
+  }
+  function valueText(key) {
+    if (key === 'level' || key === 'reqA' || key === 'reqB') return checkedText(key);
+    if (key === 'pages') return numberText(el.pageCount, '장');
+    if (key === 'qna') return numberText(el.qnaCount, '건');
+    if (key === 'time') {
+      const p = numberText(el.presentMin, '분');
+      const q = numberText(el.qnaMin, '분');
+      if (!p && !q) return '';
+      return '발표 ' + (p || '—') + ' / 질의 ' + (q || '—');
+    }
+    return '';
+  }
+
+  function syncPrintSheet() {
+    const ev = EVALUATORS.find((x) => x.name === el.evaluator.value);
+    const tg = PRESENTERS.find((x) => x.name === el.target.value);
+    const { s, total } = compute();
+
+    ps.evaluator.textContent = ev ? ev.label : '미선택';
+    ps.target.textContent = tg ? tg.label : '미선택';
+    ps.date.textContent = stampText();
+    ps.signName.textContent = ev ? ev.name : '';
+    ps.comment.textContent = el.comment.value.trim();
+
+    const box = document.createDocumentFragment();
+    PRINT_ITEMS.forEach((it) => {
+      const tr = document.createElement('tr');
+      const tdNo = document.createElement('td'); tdNo.className = 'ps-no'; tdNo.textContent = it.no;
+      const tdName = document.createElement('td'); tdName.textContent = it.name;
+      const tdCrit = document.createElement('td'); tdCrit.className = 'ps-crit';
+      const val = document.createElement('b'); val.textContent = valueText(it.key) || '미입력';
+      const rule = document.createElement('span'); rule.className = 'ps-rule'; rule.textContent = it.rule;
+      tdCrit.appendChild(val); tdCrit.appendChild(rule);
+      const tdMax = document.createElement('td'); tdMax.className = 'ps-num'; tdMax.textContent = fmt(it.max) + '점';
+      const tdGot = document.createElement('td'); tdGot.className = 'ps-num';
+      tdGot.textContent = s[it.key] === null ? '—' : fmt(s[it.key]) + '점';
+      [tdNo, tdName, tdCrit, tdMax, tdGot].forEach((n) => tr.appendChild(n));
+      box.appendChild(tr);
+    });
+
+    const trT = document.createElement('tr'); trT.className = 'ps-total';
+    const t1 = document.createElement('td'); t1.className = 'ps-no';
+    const t2 = document.createElement('td'); t2.colSpan = 2; t2.textContent = '총점 / 100점';
+    const t3 = document.createElement('td'); t3.className = 'ps-num'; t3.textContent = '100점';
+    const t4 = document.createElement('td'); t4.className = 'ps-num'; t4.textContent = fmt(total) + '점';
+    [t1, t2, t3, t4].forEach((n) => trT.appendChild(n));
+    box.appendChild(trT);
+
+    // 참고 항목 (배점 없음 · 점수 미반영)
+    const refHead = document.createElement('tr');
+    refHead.className = 'ps-ref-head';
+    const rhTd = document.createElement('td');
+    rhTd.colSpan = 5;
+    rhTd.textContent = '참고 항목 (배점 없음)';
+    refHead.appendChild(rhTd);
+    box.appendChild(refHead);
+
+    [['AI 활용 여부', aiUseText()], ['작성 시간', el.writeTime.value.trim()]].forEach((pair) => {
+      const tr = document.createElement('tr');
+      tr.className = 'ps-ref';
+      const rc1 = document.createElement('td'); rc1.className = 'ps-no';
+      const rc2 = document.createElement('td'); rc2.textContent = pair[0];
+      const rc3 = document.createElement('td'); rc3.textContent = pair[1] || '-';
+      const rc4 = document.createElement('td'); rc4.className = 'ps-num'; rc4.textContent = '—';
+      const rc5 = document.createElement('td'); rc5.className = 'ps-num'; rc5.textContent = '—';
+      [rc1, rc2, rc3, rc4, rc5].forEach((n) => tr.appendChild(n));
+      box.appendChild(tr);
+    });
+
+    ps.items.innerHTML = '';
+    ps.items.appendChild(box);
+  }
+
+  function printPage() {
+    syncPrintSheet();
+    // 레이아웃이 반영된 뒤 인쇄 대화상자를 연다
+    requestAnimationFrame(() => setTimeout(() => window.print(), 30));
+  }
+
+  $('printBtn').addEventListener('click', printPage);
+  // Ctrl+P / 브라우저 메뉴 인쇄에서도 최신 값이 들어가도록
+  window.addEventListener('beforeprint', syncPrintSheet);
+
   /* ---------- init ---------- */
   renderTargets();
   paint();
+  syncPrintSheet();
 })();
 </script>
 </body>
