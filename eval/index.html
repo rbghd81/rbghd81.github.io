@@ -224,10 +224,8 @@
 
   <div class="notice" id="configNotice" role="alert">
     <div>
-      <strong>제출 연동이 아직 설정되지 않았습니다.</strong>
-      이 페이지의 <code>APPS_SCRIPT_URL</code>이 아직 <code>"__APPS_SCRIPT_URL__"</code> 자리표시자 상태입니다.
-      Google Apps Script 웹 앱 배포 URL을 받아 파일 상단의 <code>const APPS_SCRIPT_URL = "__APPS_SCRIPT_URL__";</code> 부분에 넣어 주세요.
-      입력한 평가 내용은 잃지 않도록 <b>아래 「입력값 복사」</b>로 복사해 두실 수 있습니다.
+      <strong>제출 주소가 설정되지 않았습니다.</strong>
+      평가 저장 서버 주소가 연결되지 않아 제출이 되지 않습니다. 입력한 내용은 잃지 않도록 <b>아래 「입력값 복사」</b>로 복사해 두신 뒤 담당자에게 알려 주세요.
     </div>
   </div>
 
@@ -414,7 +412,7 @@
    Google Apps Script 웹 앱 URL
    - 배포 후 아래 "__APPS_SCRIPT_URL__" 를 실제 URL로 바꾸면 제출이 활성화됩니다.
    ============================================================ */
-const APPS_SCRIPT_URL = "__APPS_SCRIPT_URL__";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgo82zpzIMFCNtg-3LxEAp1wwLpqWnKOGT99IEELWopESMRYuCtV1yqPoN0Pg9R4w13A/exec";
 
 (function () {
   'use strict';
