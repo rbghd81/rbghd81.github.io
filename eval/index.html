@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>4분기 사업보고 평가 | 2026 Q4</title>
+<style>
+  :root{
+    --ink:#16202e; --ink-2:#475467; --ink-3:#7a8699;
+    --line:#dde3ea; --line-2:#eef1f5;
+    --bg:#f6f7f9; --card:#ffffff;
+    --navy:#1e3a5f; --navy-d:#152a46; --navy-l:#eaf0f7;
+    --accent:#1f7a5a; --accent-l:#e8f5ef;
+    --warn:#b45309; --warn-l:#fef6e7; --err:#b42318;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; letter-spacing:-.01em; font-size:15px;
+    padding-bottom:104px;
+  }
+  .page{max-width:760px; margin:0 auto; padding:0 16px}
+
+  /* header */
+  .page-head{padding:34px 0 20px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11.5px; font-weight:700; letter-spacing:.04em;
+    color:var(--navy); background:var(--navy-l);
+    border:1px solid #d7e2ef; border-radius:6px; padding:4px 9px;
+  }
+  .kicker::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--navy)}
+  h1{font-size:clamp(23px,4.6vw,30px); line-height:1.3; margin:14px 0 6px; letter-spacing:-.03em; font-weight:800}
+  .sub{margin:0; color:var(--ink-2); font-size:14px}
+
+  /* notice */
+  .notice{
+    display:none; gap:10px; margin:0 0 16px; padding:14px 16px;
+    background:var(--warn-l); border:1px solid #f2dca9; border-radius:var(--radius);
+    color:#6b4a0b; font-size:13.5px; line-height:1.6;
+  }
+  .notice.show{display:block}
+  .notice strong{display:block; color:#7a4f06; font-size:14px; margin-bottom:4px}
+  .notice code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:#fff8e6; border:1px solid #f0dcae; border-radius:4px;
+    padding:1px 5px; font-size:12.5px; word-break:break-all;
+  }
+  .notice .notice-act{margin-top:10px}
+
+  /* cards */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 20px 18px; margin:0 0 14px;
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
+  }
+  .card-title{
+    margin:0 0 16px; font-size:13px; font-weight:800; letter-spacing:.02em;
+    color:var(--navy); text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card-title::after{content:""; flex:1; height:1px; background:var(--line-2)}
+
+  /* fields */
+  .field-row{display:grid; gap:14px; grid-template-columns:1fr 1fr}
+  @media (max-width:600px){ .field-row{grid-template-columns:1fr} }
+  .field{display:flex; flex-direction:column; gap:6px; min-width:0}
+  .field label{font-size:13px; font-weight:700; color:var(--ink-2)}
+  .field label .req{color:var(--err); margin-left:2px}
+  select, input[type=number], textarea{
+    width:100%; font:inherit; font-size:15px; color:var(--ink);
+    background:#fff; border:1px solid #cbd4df; border-radius:9px;
+    padding:11px 12px; appearance:none; -webkit-appearance:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  select{
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23475467' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center; padding-right:34px;
+  }
+  select:focus, input:focus, textarea:focus{
+    outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(30,58,95,.12);
+  }
+  select:disabled{background-color:#f4f6f8; color:#98a2b3; cursor:not-allowed}
+  input[type=number]{ -moz-appearance:textfield }
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  input.invalid, select.invalid{border-color:#e0a9a3; background:#fffafa}
+  textarea{resize:vertical; min-height:104px; line-height:1.6}
+  .hint{margin:10px 0 0; font-size:12.5px; color:var(--ink-3)}
+  .hint b{color:var(--ink-2); font-weight:700}
+
+  /* items */
+  .item{padding:16px 0; border-top:1px solid var(--line-2)}
+  .item:first-of-type{border-top:none; padding-top:2px}
+  .item-head{display:flex; align-items:baseline; gap:9px; margin-bottom:10px}
+  .num{
+    flex:0 0 auto; display:inline-grid; place-items:center;
+    width:20px; height:20px; border-radius:5px; background:var(--navy-l);
+    color:var(--navy); font-size:11.5px; font-weight:800;
+    transform:translateY(-1px);
+  }
+  .item-head h3{margin:0; font-size:14.5px; font-weight:700; letter-spacing:-.015em; flex:1; min-width:0}
+  .item-head h3 small{display:block; font-weight:500; color:var(--ink-3); font-size:12.5px; letter-spacing:0; margin-top:2px}
+  .pts{
+    flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--ink-2);
+    background:#f2f4f7; border-radius:5px; padding:2px 7px; white-space:nowrap;
+  }
+  .item-body{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .choices{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:1 1 300px; min-width:0}
+  .choices input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+  .choices label{
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    padding:9px 4px; border:1px solid #cbd4df; border-radius:8px;
+    background:#fff; font-size:14px; font-weight:600; color:var(--ink-2);
+    cursor:pointer; text-align:center; transition:.13s; user-select:none;
+  }
+  .choices label span{font-size:11.5px; font-weight:600; color:var(--ink-3)}
+  .choices label:hover{border-color:#a9b8c9; background:#fafbfc}
+  .choices input:checked + label{
+    background:var(--navy); border-color:var(--navy); color:#fff;
+  }
+  .choices input:checked + label span{color:#c9d8ea}
+  .choices input:focus-visible + label{box-shadow:0 0 0 3px rgba(30,58,95,.18)}
+  .choices.narrow{flex:0 1 260px}
+
+  .dual{display:flex; align-items:center; gap:8px; flex:1 1 260px; min-width:0; flex-wrap:wrap}
+  .dual .inp{display:flex; align-items:center; gap:6px; flex:1 1 108px; min-width:0}
+  .dual .inp input{text-align:right; padding:10px 10px}
+  .dual .inp span{font-size:13px; color:var(--ink-2); white-space:nowrap}
+  .dual .sep{color:#c2cbd6; font-weight:700}
+
+  .got{
+    flex:0 0 auto; display:flex; align-items:center; gap:7px;
+    min-width:104px; justify-content:flex-end;
+  }
+  .got em{font-style:normal; font-size:11.5px; color:var(--ink-3); font-weight:600}
+  .got strong{
+    font-variant-numeric:tabular-nums; font-size:15px; font-weight:800;
+    color:var(--ink-3); min-width:44px; text-align:right;
+    transition:color .15s;
+  }
+  .got.on strong{color:var(--accent)}
+  @media (max-width:560px){
+    .item-body{gap:10px}
+    .choices{flex:1 1 100%; order:1}
+    .dual{flex:1 1 100%; order:1}
+    .got{order:2; width:100%; justify-content:flex-start; border-top:1px dashed var(--line-2); padding-top:8px; min-width:0}
+    .got strong{text-align:left}
+  }
+
+  /* summary bar */
+  .summary{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    background:rgba(255,255,255,.97); backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -4px 18px rgba(16,24,40,.06);
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  .summary-inner{
+    max-width:760px; margin:0 auto; padding:0 16px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .total{display:flex; align-items:baseline; gap:5px; flex:0 0 auto}
+  .total em{font-style:normal; font-size:12px; font-weight:700; color:var(--ink-3); letter-spacing:.02em}
+  .total strong{font-size:27px; font-weight:850; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--navy)}
+  .total span{font-size:12.5px; color:var(--ink-3); font-weight:600}
+  .bar{flex:1 1 auto; height:6px; border-radius:99px; background:#e8ecf2; overflow:hidden; min-width:40px}
+  .bar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#2d5f8b,#1f7a5a); transition:width .22s ease}
+  .btn-primary{
+    flex:0 0 auto; font:inherit; font-weight:700; font-size:15px;
+    color:#fff; background:var(--navy); border:1px solid var(--navy);
+    border-radius:9px; padding:11px 22px; cursor:pointer; transition:.15s;
+  }
+  .btn-primary:hover{background:var(--navy-d); border-color:var(--navy-d)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-primary[disabled]{opacity:.6; cursor:default}
+  .btn-ghost{
+    font:inherit; font-weight:600; font-size:13px; color:var(--navy);
+    background:#fff; border:1px solid #cbd4df; border-radius:8px;
+    padding:7px 12px; cursor:pointer;
+  }
+  .btn-ghost:hover{background:#f7f9fc; border-color:#a9b8c9}
+  @media (max-width:480px){
+    .total strong{font-size:23px}
+    .btn-primary{padding:11px 16px; font-size:14.5px}
+    .summary-inner{gap:10px}
+  }
+
+  /* result */
+  .result{display:none; margin:0 0 14px; padding:18px 20px; border-radius:var(--radius)}
+  .result.show{display:block}
+  .result.ok{background:var(--accent-l); border:1px solid #bfe3d3}
+  .result.fail{background:#fdf3f2; border:1px solid #f2c9c4}
+  .result h2{margin:0 0 4px; font-size:16px; font-weight:800; letter-spacing:-.02em}
+  .result.ok h2{color:#15654a}
+  .result.fail h2{color:var(--err)}
+  .result p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.6}
+  .result .result-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .result dl{display:flex; flex-wrap:wrap; gap:6px 18px; margin:10px 0 0; font-size:13px; color:var(--ink-2)}
+  .result dl div{display:flex; gap:6px}
+  .result dt{color:var(--ink-3)}
+  .result dd{margin:0; font-weight:700; color:var(--ink)}
+
+  footer.foot{
+    max-width:760px; margin:0 auto; padding:6px 16px 0;
+    color:var(--ink-3); font-size:12px; line-height:1.6;
+  }
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <span class="kicker">내부 평가용 · 대외비</span>
+    <h1>4분기 사업보고 평가</h1>
+    <p class="sub">2026년 4분기 사업보고 발표 평가표 · 100점 만점</p>
+  </header>
+
+  <div class="notice" id="configNotice" role="alert">
+    <div>
+      <strong>제출 연동이 아직 설정되지 않았습니다.</strong>
+      이 페이지의 <code>APPS_SCRIPT_URL</code>이 아직 <code>"__APPS_SCRIPT_URL__"</code> 자리표시자 상태입니다.
+      Google Apps Script 웹 앱 배포 URL을 받아 파일 상단의 <code>const APPS_SCRIPT_URL = "__APPS_SCRIPT_URL__";</code> 부분에 넣어 주세요.
+      입력한 평가 내용은 잃지 않도록 <b>아래 「입력값 복사」</b>로 복사해 두실 수 있습니다.
+    </div>
+  </div>
+
+  <div class="result" id="result" role="status" aria-live="polite">
+    <h2 id="resultTitle"></h2>
+    <p id="resultBody"></p>
+    <dl id="resultMeta"></dl>
+    <div class="result-acts" id="resultActs"></div>
+  </div>
+
+  <form id="evalForm" novalidate autocomplete="off">
+    <section class="card">
+      <h2 class="card-title">평가 정보</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="evaluator">평가자 <span class="req">*</span></label>
+          <select id="evaluator" name="evaluator" required>
+            <option value="">선택하세요</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="target">발표자 <span class="req">*</span></label>
+          <select id="target" name="target" required>
+            <option value="">선택하세요</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="filterHint">평가자를 먼저 선택하면 발표자 목록이 표시됩니다. 평가자 본인은 발표자로 선택할 수 없습니다(대표이사 제외).</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">평가 항목</h2>
+
+      <!-- 1 -->
+      <div class="item" data-item="level">
+        <div class="item-head">
+          <span class="num">1</span>
+          <h3>사업 보고서 수준<small>상 100% · 중 75% · 하 50% · 최하 25%</small></h3>
+          <span class="pts">40점</span>
+        </div>
+        <div class="item-body">
+          <div class="choices" role="radiogroup" aria-label="사업 보고서 수준">
+            <input type="radio" id="lv-sang" name="reportLevel" value="상"><label for="lv-sang">상 <span>40</span></label>
+            <input type="radio" id="lv-jung" name="reportLevel" value="중"><label for="lv-jung">중 <span>30</span></label>
+            <input type="radio" id="lv-ha" name="reportLevel" value="하"><label for="lv-ha">하 <span>20</span></label>
+            <input type="radio" id="lv-choi" name="reportLevel" value="최하"><label for="lv-choi">최하 <span>10</span></label>
+          </div>
+          <div class="got" id="got-level"><em>득점</em><strong>—</strong></div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="item" data-item="pages">
+        <div class="item-head">
+          <span class="num">2</span>
+          <h3>사업 보고서 분량<small>기준 5장 이내 · 초과 1장당 2점 감점</small></h3>
+          <span class="pts">10점</span>
+        </div>
+        <div class="item-body">
+          <div class="dual">
+            <div class="inp">
+              <input type="number" id="pageCount" name="pageCount" min="1" max="200" step="1" inputmode="numeric" placeholder="5" aria-label="제출 장수">
+              <span>장</span>
+            </div>
+          </div>
+          <div class="got" id="got-pages"><em>득점</em><strong>—</strong></div>
+        </div>
+      </div>
+
+      <!-- 3-A -->
+      <div class="item" data-item="reqA">
+        <div class="item-head">
+          <span class="num">3-A</span>
+          <h3>필수항목 A — 2027년도 예상 비용 상세 내역<small>인건비 제외 · 충실 100% / 보통 70% / 미흡 40% / 누락 0%</small></h3>
+          <span class="pts">15점</span>
+        </div>
+        <div class="item-body">
+          <div class="choices" role="radiogroup" aria-label="필수항목 A">
+            <input type="radio" id="ra-chung" name="reqA" value="충실"><label for="ra-chung">충실 <span>15</span></label>
+            <input type="radio" id="ra-bo" name="reqA" value="보통"><label for="ra-bo">보통 <span>10.5</span></label>
+            <input type="radio" id="ra-mi" name="reqA" value="미흡"><label for="ra-mi">미흡 <span>6</span></label>
+            <input type="radio" id="ra-nu" name="reqA" value="누락"><label for="ra-nu">누락 <span>0</span></label>
+          </div>
+          <div class="got" id="got-reqA"><em>득점</em><strong>—</strong></div>
+        </div>
+      </div>
+
+      <!-- 3-B -->
+      <div class="item" data-item="reqB">
+        <div class="item-head">
+          <span class="num">3-B</span>
+          <h3>필수항목 B — 타당한 회사 건의 사항<small>충실 100% / 보통 70% / 미흡 40% / 누락 0%</small></h3>
+          <span class="pts">15점</span>
+        </div>
+        <div class="item-body">
+          <div class="choices" role="radiogroup" aria-label="필수항목 B">
+            <input type="radio" id="rb-chung" name="reqB" value="충실"><label for="rb-chung">충실 <span>15</span></label>
+            <input type="radio" id="rb-bo" name="reqB" value="보통"><label for="rb-bo">보통 <span>10.5</span></label>
+            <input type="radio" id="rb-mi" name="reqB" value="미흡"><label for="rb-mi">미흡 <span>6</span></label>
+            <input type="radio" id="rb-nu" name="reqB" value="누락"><label for="rb-nu">누락 <span>0</span></label>
+          </div>
+          <div class="got" id="got-reqB"><em>득점</em><strong>—</strong></div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="item" data-item="time">
+        <div class="item-head">
+          <span class="num">4</span>
+          <h3>발표·질의 시간 준수<small>기준 발표 15분 + 질의 5분 · 초과 1분당 1점 감점</small></h3>
+          <span class="pts">10점</span>
+        </div>
+        <div class="item-body">
+          <div class="dual">
+            <div class="inp">
+              <input type="number" id="presentMin" name="presentMin" min="0" max="300" step="1" inputmode="numeric" placeholder="15" aria-label="발표 시간(분)">
+              <span>분 발표</span>
+            </div>
+            <span class="sep">+</span>
+            <div class="inp">
+              <input type="number" id="qnaMin" name="qnaMin" min="0" max="300" step="1" inputmode="numeric" placeholder="5" aria-label="질의 시간(분)">
+              <span>분 질의</span>
+            </div>
+          </div>
+          <div class="got" id="got-time"><em>득점</em><strong>—</strong></div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="item" data-item="qna">
+        <div class="item-head">
+          <span class="num">5</span>
+          <h3>팀장·본부장 개별 질의 건수<small>감점 방식 · 1건당 1점 감점</small></h3>
+          <span class="pts">10점</span>
+        </div>
+        <div class="item-body">
+          <div class="dual">
+            <div class="inp">
+              <input type="number" id="qnaCount" name="qnaCount" min="0" max="100" step="1" inputmode="numeric" placeholder="0" aria-label="개별 질의 건수">
+              <span>건</span>
+            </div>
+          </div>
+          <div class="got" id="got-qna"><em>득점</em><strong>—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">종합 의견</h2>
+      <div class="field">
+        <label for="comment" class="sr">종합 의견</label>
+        <textarea id="comment" name="comment" placeholder="보고서와 발표에 대한 종합 의견을 적어 주세요. (선택)"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">배점 기준</h2>
+      <p class="hint" style="margin-top:0">
+        보고서 수준 40 · 분량 10 · 필수항목 A 15 · 필수항목 B 15 · 시간 준수 10 · 개별 질의 10 = <b>100점</b><br>
+        분량은 5장까지 감점 없이 초과 1장당 2점, 시간은 기준 초과 1분당 1점(발표·질의 각각), 개별 질의는 1건당 1점이 감점됩니다.
+      </p>
+    </section>
+  </form>
+
+  <footer class="foot">
+    이 페이지는 회사 내부 평가용으로 검색엔진에 노출되지 않습니다. 평가는 제출 시 저장되며, 같은 발표자에 대한 중복 제출은 삼가 주세요.
+  </footer>
+</main>
+
+<div class="summary">
+  <div class="summary-inner">
+    <div class="total">
+      <em>총점</em>
+      <strong id="totalScore">0</strong>
+      <span>/ 100</span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <button type="submit" form="evalForm" class="btn-primary" id="submitBtn">제출</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Google Apps Script 웹 앱 URL
+   - 배포 후 아래 "__APPS_SCRIPT_URL__" 를 실제 URL로 바꾸면 제출이 활성화됩니다.
+   ============================================================ */
+const APPS_SCRIPT_URL = "__APPS_SCRIPT_URL__";
+
+(function () {
+  'use strict';
+
+  /* ---------- 기준값 (4분기_사업보고_평가표.xlsx 와 동일) ---------- */
+  const SCORE_LEVEL = { '상': 40, '중': 30, '하': 20, '최하': 10 };
+  const SCORE_REQ   = { '충실': 15, '보통': 10.5, '미흡': 6, '누락': 0 };
+  const PAGE_FREE   = 5;    // 허용 장수
+  const PAGE_PEN    = 2;    // 초과 1장당 감점
+  const PRESENT_BASE = 15;  // 기준 발표 시간(분)
+  const QNA_BASE     = 5;   // 기준 질의 시간(분)
+  const TIME_PEN     = 1;   // 시간 초과 1분당 감점
+  const QNA_PEN      = 1;   // 질의 1건당 감점
+  const MAX = { level: 40, pages: 10, reqA: 15, reqB: 15, time: 10, qna: 10 };
+
+  /* ---------- 인원 ---------- */
+  const EVALUATORS = [
+    { name: '박남석', dept: '',       role: '대표이사',             label: '박남석 (대표이사)',             ceo: true },
+    { name: '방광진', dept: '기술본부', role: '이사',                 label: '방광진 (기술본부 · 이사)' },
+    { name: '윤소희', dept: '기획본부', role: '이사',                 label: '윤소희 (기획본부 · 이사)' },
+    { name: '노의연', dept: '사업본부', role: '상무',                 label: '노의연 (사업본부 · 상무)' }
+  ];
+
+  const PRESENTERS = [
+    { name: '방광진', dept: '기술본부', team: '',     role: '이사', label: '방광진 (기술본부 · 이사)' },
+    { name: '박탁인', dept: '기술본부', team: 'AM팀', role: '차장', label: '박탁인 (기술본부 AM팀 · 차장)' },
+    { name: '전기찬', dept: '기술본부', team: 'BM팀', role: '과장', label: '전기찬 (기술본부 BM팀 · 과장)' },
+    { name: '한상준', dept: '기술본부', team: 'FM팀', role: '과장', label: '한상준 (기술본부 FM팀 · 과장)' },
+    { name: '윤소희', dept: '기획본부', team: '',     role: '이사', label: '윤소희 (기획본부 · 이사)' },
+    { name: '노의연', dept: '사업본부', team: '',     role: '상무', label: '노의연 (사업본부 · 상무)' },
+    { name: '조용태', dept: '사업본부', team: '',     role: '차장', label: '조용태 (사업본부 · 차장)' }
+  ];
+  const DEPT_ORDER = ['기술본부', '기획본부', '사업본부'];
+
+  const STORE_KEY = 'q4-eval-done-v1';
+
+  /* ---------- helpers ---------- */
+  const $ = (id) => document.getElementById(id);
+  const round1 = (n) => Math.round(n * 10) / 10;
+  const fmt = (n) => (n === null || n === undefined) ? '—' : (Math.round(n * 10) % 10 === 0 ? String(Math.round(n)) : n.toFixed(1));
+
+  function doneSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]')); }
+    catch (e) { return new Set(); }
+  }
+  function markDone(evaluator, target) {
+    const s = doneSet();
+    s.add(evaluator + '::' + target);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(s))); } catch (e) {}
+  }
+
+  const el = {
+    form: $('evalForm'),
+    evaluator: $('evaluator'),
+    target: $('target'),
+    pageCount: $('pageCount'),
+    presentMin: $('presentMin'),
+    qnaMin: $('qnaMin'),
+    qnaCount: $('qnaCount'),
+    comment: $('comment'),
+    filterHint: $('filterHint'),
+    total: $('totalScore'),
+    bar: $('barFill'),
+    notice: $('configNotice'),
+    result: $('result'),
+    resultTitle: $('resultTitle'),
+    resultBody: $('resultBody'),
+    resultMeta: $('resultMeta'),
+    resultActs: $('resultActs'),
+    submitBtn: $('submitBtn')
+  };
+
+  /* ---------- 평가자 목록 ---------- */
+  const frag = document.createDocumentFragment();
+  EVALUATORS.forEach((p) => {
+    const o = document.createElement('option');
+    o.value = p.name;
+    o.textContent = p.label;
+    frag.appendChild(o);
+  });
+  el.evaluator.appendChild(frag);
+
+  /* ---------- 발표자 목록 (평가자에 따라 필터) ---------- */
+  function renderTargets() {
+    const evName = el.evaluator.value;
+    const prev = el.target.value;
+    const done = doneSet();
+    const ev = EVALUATORS.find((x) => x.name === evName);
+
+    el.target.innerHTML = '';
+    const blank = document.createElement('option');
+    blank.value = '';
+    blank.textContent = evName ? '선택하세요' : '평가자를 먼저 선택하세요';
+    el.target.appendChild(blank);
+
+    if (!evName) {
+      el.target.disabled = true;
+      el.filterHint.innerHTML = '평가자를 먼저 선택하면 발표자 목록이 표시됩니다. 평가자 본인은 발표자로 선택할 수 없습니다(대표이사 제외).';
+      return;
+    }
+
+    const list = PRESENTERS.filter((p) => evName === '박남석' ? true : p.name !== evName);
+
+    DEPT_ORDER.forEach((dept) => {
+      const items = list.filter((p) => p.dept === dept);
+      if (!items.length) return;
+      const g = document.createElement('optgroup');
+      g.label = dept;
+      items.forEach((p) => {
+        const o = document.createElement('option');
+        o.value = p.name;
+        o.textContent = p.label + (done.has(evName + '::' + p.name) ? '  [평가완료]' : '');
+        g.appendChild(o);
+      });
+      el.target.appendChild(g);
+    });
+
+    el.target.disabled = false;
+
+    // 기존 선택이 본인이면 해제, 아니면 유지
+    if (prev && prev !== evName && list.some((p) => p.name === prev)) {
+      el.target.value = prev;
+    } else {
+      el.target.value = '';
+    }
+
+    el.filterHint.innerHTML = ev.ceo
+      ? '대표이사로 선택하셨습니다. <b>7명 전원</b>을 평가할 수 있습니다.'
+      : '평가자 본인을 제외한 <b>6명</b>을 평가할 수 있습니다. (대표이사 박남석은 평가자 목록에만 포함)';
+  }
+
+  /* ---------- 점수 계산 ---------- */
+  function compute() {
+    const lv = el.form.querySelector('input[name="reportLevel"]:checked');
+    const ra = el.form.querySelector('input[name="reqA"]:checked');
+    const rb = el.form.querySelector('input[name="reqB"]:checked');
+    const pages = el.pageCount.value === '' ? null : Number(el.pageCount.value);
+    const pm = el.presentMin.value === '' ? null : Number(el.presentMin.value);
+    const qm = el.qnaMin.value === '' ? null : Number(el.qnaMin.value);
+    const qc = el.qnaCount.value === '' ? null : Number(el.qnaCount.value);
+
+    const s = {
+      level: lv ? SCORE_LEVEL[lv.value] : null,
+      pages: (pages === null || !isFinite(pages)) ? null : round1(Math.max(0, MAX.pages - Math.max(0, pages - PAGE_FREE) * PAGE_PEN)),
+      reqA: ra ? SCORE_REQ[ra.value] : null,
+      reqB: rb ? SCORE_REQ[rb.value] : null,
+      time: (pm === null || qm === null || !isFinite(pm) || !isFinite(qm)) ? null
+            : round1(Math.max(0, MAX.time - Math.max(0, pm - PRESENT_BASE) * TIME_PEN - Math.max(0, qm - QNA_BASE) * TIME_PEN)),
+      qna: (qc === null || !isFinite(qc)) ? null : round1(Math.max(0, MAX.qna - Math.max(0, qc) * QNA_PEN))
+    };
+
+    let total = null;
+    const vals = [s.level, s.pages, s.reqA, s.reqB, s.time, s.qna];
+    if (vals.every((v) => v !== null)) total = round1(vals.reduce((a, b) => a + b, 0));
+    else total = round1(vals.reduce((a, b) => a + (b || 0), 0));
+
+    return { s, total, complete: vals.every((v) => v !== null) };
+  }
+
+  function paint() {
+    const { s, total } = compute();
+    ['level', 'pages', 'reqA', 'reqB', 'time', 'qna'].forEach((k) => {
+      const box = $('got-' + k);
+      const strong = box.querySelector('strong');
+      strong.textContent = fmt(s[k]);
+      box.classList.toggle('on', s[k] !== null);
+    });
+    el.total.textContent = fmt(total);
+    const pct = Math.max(0, Math.min(100, (total / 100) * 100));
+    el.bar.style.width = pct + '%';
+  }
+
+  /* ---------- payload ---------- */
+  function buildPayload() {
+    const evName = el.evaluator.value;
+    const tgName = el.target.value;
+    const ev = EVALUATORS.find((x) => x.name === evName) || {};
+    const tg = PRESENTERS.find((x) => x.name === tgName) || {};
+    const { s, total } = compute();
+    const evRole = [ev.dept, ev.role].filter(Boolean).join(' · ');
+    return {
+      evaluator: evName,
+      evaluatorRole: evRole,
+      targetDept: tg.dept || '',
+      targetTeam: tg.team || '',
+      targetRole: tg.role || '',
+      targetName: tg.name || '',
+      reportLevel: (el.form.querySelector('input[name="reportLevel"]:checked') || {}).value || '',
+      pageCount: el.pageCount.value === '' ? '' : Number(el.pageCount.value),
+      reqA: (el.form.querySelector('input[name="reqA"]:checked') || {}).value || '',
+      reqB: (el.form.querySelector('input[name="reqB"]:checked') || {}).value || '',
+      presentMin: el.presentMin.value === '' ? '' : Number(el.presentMin.value),
+      qnaMin: el.qnaMin.value === '' ? '' : Number(el.qnaMin.value),
+      qnaCount: el.qnaCount.value === '' ? '' : Number(el.qnaCount.value),
+      scoreLevel: s.level,
+      scorePages: s.pages,
+      scoreReqA: s.reqA,
+      scoreReqB: s.reqB,
+      scoreTime: s.time,
+      scoreQna: s.qna,
+      totalScore: total,
+      comment: el.comment.value.trim()
+    };
+  }
+
+  /* ---------- result UI ---------- */
+  function showResult(kind, title, body, meta, acts) {
+    el.result.className = 'result show ' + kind;
+    el.resultTitle.textContent = title;
+    el.resultBody.textContent = body;
+    el.resultMeta.innerHTML = '';
+    (meta || []).forEach(([k, v]) => {
+      const d = document.createElement('div');
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v;
+      d.appendChild(dt); d.appendChild(dd);
+      el.resultMeta.appendChild(d);
+    });
+    el.resultActs.innerHTML = '';
+    (acts || []).forEach((a) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = a.primary ? 'btn-primary' : 'btn-ghost';
+      b.textContent = a.label;
+      b.addEventListener('click', a.onClick);
+      el.resultActs.appendChild(b);
+    });
+    el.result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  async function copyPayload(btn) {
+    const text = JSON.stringify(buildPayload(), null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      const t = btn.textContent;
+      btn.textContent = '복사되었습니다';
+      setTimeout(() => { btn.textContent = t; }, 1600);
+    } catch (e) {
+      window.prompt('아래 내용을 복사해 주세요.', text);
+    }
+  }
+
+  function configMissing() {
+    return !APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('__APPS_SCRIPT_URL__') !== -1;
+  }
+
+  /* ---------- validation ---------- */
+  function validate() {
+    const problems = [];
+    el.form.querySelectorAll('.invalid').forEach((n) => n.classList.remove('invalid'));
+
+    if (!el.evaluator.value) { el.evaluator.classList.add('invalid'); problems.push('평가자를 선택해 주세요.'); }
+    if (!el.target.value) { el.target.classList.add('invalid'); problems.push('발표자를 선택해 주세요.'); }
+
+    const reqs = [
+      ['reportLevel', null, '사업 보고서 수준을 선택해 주세요.'],
+      ['pageCount', el.pageCount, '제출 장수를 입력해 주세요.'],
+      ['reqA', null, '필수항목 A를 선택해 주세요.'],
+      ['reqB', null, '필수항목 B를 선택해 주세요.'],
+      ['presentMin', el.presentMin, '발표 시간(분)을 입력해 주세요.'],
+      ['qnaMin', el.qnaMin, '질의 시간(분)을 입력해 주세요.'],
+      ['qnaCount', el.qnaCount, '개별 질의 건수를 입력해 주세요.']
+    ];
+    reqs.forEach(([name, input, msg]) => {
+      if (name === 'reportLevel' || name === 'reqA' || name === 'reqB') {
+        if (!el.form.querySelector('input[name="' + name + '"]:checked')) problems.push(msg);
+        return;
+      }
+      const v = input.value.trim();
+      const n = Number(v);
+      if (v === '' || !isFinite(n) || n < Number(input.min)) {
+        input.classList.add('invalid');
+        problems.push(msg);
+      }
+    });
+    if (el.pageCount.value !== '' && Number(el.pageCount.value) < 1) {
+      el.pageCount.classList.add('invalid');
+      problems.push('제출 장수는 1장 이상이어야 합니다.');
+    }
+    return problems;
+  }
+
+  /* ---------- submit ---------- */
+  el.form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    el.result.className = 'result';
+
+    const problems = validate();
+    if (problems.length) {
+      showResult('fail', '입력이 완료되지 않았습니다.',
+        problems.slice(0, 4).join(' ') + (problems.length > 4 ? ' …' : ''));
+      return;
+    }
+
+    const payload = buildPayload();
+
+    if (configMissing()) {
+      el.notice.classList.add('show');
+      showResult('fail', '제출이 아직 열려 있지 않습니다.',
+        'Google Apps Script 웹 앱 URL이 연결되지 않아 평가가 저장되지 않았습니다. 입력한 내용은 화면에 그대로 남아 있으니, 아래에서 복사해 두시거나 연동 후 다시 제출해 주세요.',
+        [['발표자', payload.targetName || '-'], ['총점', fmt(payload.totalScore) + '점']],
+        [{ label: '입력값 복사', primary: true, onClick: (ev) => copyPayload(ev.currentTarget) }]);
+      el.notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    el.submitBtn.disabled = true;
+    el.submitBtn.textContent = '전송 중…';
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      markDone(payload.evaluator, payload.targetName);
+      const keepEv = payload.evaluator;
+      showResult('ok', '제출되었습니다.',
+        '평가가 기록되었습니다. 같은 발표자는 발표자 목록에 [평가완료]로 표시됩니다.',
+        [['발표자', payload.targetName + ' (' + [payload.targetDept, payload.targetTeam].filter(Boolean).join(' ') + ')'],
+         ['총점', fmt(payload.totalScore) + ' / 100']],
+        [
+          { label: '다음 발표자 평가', primary: true, onClick: () => resetForm(keepEv) },
+          { label: '입력값 복사', onClick: (ev) => copyPayload(ev.currentTarget) }
+        ]);
+      renderTargets();
+    } catch (err) {
+      showResult('fail', '전송에 실패했습니다.',
+        '네트워크 오류로 평가가 저장되지 않았습니다. 연결을 확인한 뒤 다시 제출해 주세요. (계속 실패하면 입력값을 복사해 담당자에게 전달해 주세요.)',
+        [['발표자', payload.targetName || '-'], ['총점', fmt(payload.totalScore) + '점']],
+        [{ label: '입력값 복사', onClick: (ev) => copyPayload(ev.currentTarget) }]);
+    } finally {
+      el.submitBtn.disabled = false;
+      el.submitBtn.textContent = '제출';
+    }
+  });
+
+  function resetForm(keepEvaluator) {
+    el.form.reset();
+    el.target.value = '';
+    el.result.className = 'result';
+    if (keepEvaluator) el.evaluator.value = keepEvaluator;
+    renderTargets();
+    paint();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- events ---------- */
+  el.evaluator.addEventListener('change', () => {
+    el.evaluator.classList.remove('invalid');
+    renderTargets();
+  });
+  el.target.addEventListener('change', () => el.target.classList.remove('invalid'));
+  el.form.addEventListener('input', (ev) => {
+    if (ev.target.matches('input[type=number]')) {
+      const n = Number(ev.target.value);
+      if (ev.target.value !== '' && (!isFinite(n) || n < Number(ev.target.min))) ev.target.classList.add('invalid');
+      else ev.target.classList.remove('invalid');
+    }
+    paint();
+  });
+  el.form.addEventListener('change', paint);
+
+  /* ---------- init ---------- */
+  renderTargets();
+  paint();
+})();
+</script>
+</body>
+</html>
