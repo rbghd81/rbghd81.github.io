@@ -363,8 +363,7 @@
   @media (max-width:520px){ .prow{grid-template-columns:1fr 84px} }
 
   /* 결과 상단 */
-  .result-big{font-size:31px; font-weight:800; letter-spacing:-0.04em; line-height:1.1; font-variant-numeric:tabular-nums}
-  @media (max-width:520px){ .result-big{font-size:27px} }
+  .result-big{font-size:31px; font-weight:800; letter-spacing:-0.04em; line-height:1.1; font-variant-numeric:tabular-nums}  @media (max-width:520px){ .result-big{font-size:27px} }
   .rate-line{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:7px; font-size:11.5px; font-weight:700; color:var(--muted)}
   .rate-line b{color:var(--brand-ink); font-variant-numeric:tabular-nums}
 
@@ -391,6 +390,11 @@
     .ptbl thead th{font-size:9.5px; padding:9px 7px}
     .ptbl td{padding:10px 7px; font-size:12px}
     .ptbl td.big{font-size:12.5px}
+  }
+
+  @media (max-width:430px){
+    .seg{grid-auto-flow:row; grid-auto-columns:auto; grid-template-columns:1fr}
+    .seg .seg-btn{white-space:normal; font-size:12.5px; text-align:center; padding:9px 6px}
   }
 
   .legendbar{margin-top:14px; padding-top:13px; border-top:1px dashed var(--line)}
@@ -520,9 +524,9 @@
           </div>
           <div class="frow" style="margin-top:12px">
             <label class="field">
-              <span class="lab">이번 달 판매량 <span class="hint" style="margin:0">비교표는 1건 기준</span></span>
+              <span class="lab">이번 달 판매량</span>
               <span class="inp"><input id="qty-all" class="money" type="text" inputmode="numeric" value="100"><span class="unit">건</span></span>
-              <span class="sub">아래 플랫폼별로 따로 조정할 수 있어요</span>
+              <span class="sub">모든 플랫폼에 한 번에 넣고, 아래에서 따로 조정할 수 있어요</span>
             </label>
             <label class="field">
               <span class="lab">파일 용량 (KDP용)</span>
