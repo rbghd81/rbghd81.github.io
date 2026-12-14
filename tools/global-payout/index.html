@@ -1080,8 +1080,8 @@
                            : "정가 $" + P + "는 70% 구간($2.99~$9.99) 밖이라 35%로 계산했습니다.";
       }
     } else if (key === "apple") {
-      platformFee = 0.30 * gross;
-      royalty = gross - platformFee;
+      royalty = 0.70 * gross;
+      platformFee = gross - royalty;
     } else if (key === "play") {
       var split = (parseFloat(state.playSplit) || 70) / 100;
       platformFee = (1 - split) * gross;
@@ -1101,10 +1101,9 @@
     var krwBeforeWithdraw = krwGross * (1 - spread / 100);
     var withdrawFee = 0;
     if (usePaypal && q > 0 && krwBeforeWithdraw < 150000) withdrawFee = 1500;
-    var krw = Math.max(0, krwBeforeWithdraw - withdrawFee);
+    var krw = Math.round(Math.max(0, krwBeforeWithdraw - withdrawFee));
 
-    var unit = q > 0 ? krw / q : 0;
-    return {
+    var unit = q > 0 ? krw / q : 0;    return {
       key: key, qty: q, gross: gross, platformFee: platformFee, delivery: delivery,
       royalty: royalty, tax: tax, payoutFee: payoutFee, spread: spread,
       withdrawFee: withdrawFee, netUsd: netUsd, krw: krw, unit: unit,
