@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외 정산 계산기 — Gumroad·KDP·Apple Books·Play Books 실수령액 (무료)</title>
+<meta name="description" content="같은 판매가로 Gumroad·아마존 KDP·Apple Books·Google Play Books에 팔았을 때 수수료·배송료·W-8BEN 원천징수·환전 손실을 모두 빼고 실제 손에 쥐는 원화를 비교합니다. 달러 매출의 원화 실수령액과 실수령률을 바로 계산.">
+<meta name="keywords" content="해외 정산 계산기, 실수령 계산기, KDP 로열티 계산, W-8BEN 원천징수, Gumroad 수수료, 애플북스 로열티, 구글 플레이 북스 정산, 페이팔 환전 수수료, 달러 원화 환전, 전자책 수익 계산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://donlab.kr/tools/global-payout/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="해외 정산 계산기 — 플랫폼별 실제 원화 실수령액 비교">
+<meta property="og:description" content="Gumroad·KDP·Apple Books·Play Books에 같은 가격으로 팔았을 때, 수수료·세금·환전까지 빼고 남는 원화를 한 화면에서 비교합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://donlab.kr/tools/global-payout/">
+<meta property="og:site_name" content="마진랩">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3E$%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "해외 플랫폼 실수령 정산 계산기",
+      "url": "https://donlab.kr/tools/global-payout/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "Gumroad·Amazon KDP·Apple Books·Google Play Books의 수수료·배송료·미국 원천징수(W-8BEN)·환전 손실을 반영해 달러 매출의 원화 실수령액과 실수령률을 계산하고 플랫폼별로 비교하는 무료 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "해외 플랫폼에서 전자책을 팔면 실제로 얼마를 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "정가 $4.99, 환율 1,300원, 파일 2MB, W-8BEN 제출(원천징수 10%) 조건이라면 Apple Books는 70%인 3.49달러(약 4,541원), KDP 70% 요금제는 배송료 0.30달러를 뺀 3.28달러에서 세금 10%를 뗀 2.95달러(약 3,841원), Gumroad 직접 판매는 10%+0.50달러와 카드 수수료 2.9%+0.30달러를 뺀 3.55달러(약 4,610원)입니다. 플랫폼마다 떼는 항목이 달라 실수령률이 60~70% 사이에서 갈립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "W-8BEN을 안 내면 세금을 얼마나 떼나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "미국 원천징수 기본 세율은 30%입니다. 한국 거주자는 W-8BEN(세금 정보)을 제출하고 한미 조세조약을 적용받으면 저작권 로열티 세율이 10%로 내려갑니다. 1,000달러를 벌면 300달러를 떼는 것과 100달러를 떼는 것의 차이라, 서류 한 장으로 200달러가 달라집니다. W-8BEN은 서명일로부터 3년이 지나면 만료되어 30%로 돌아가므로 갱신 여부를 확인해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "KDP 70% 로열티를 못 받는 경우가 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "있습니다. 정가가 2.99~9.99달러 범위를 벗어나면 자동으로 35%가 적용되고, 70% 대상 지역이 아닌 곳에서 팔린 책도 35%입니다. 공공도메인 원작을 그대로 올린 책도 35%만 가능하며, 실질적인 창작(번역·각색)이 더해져야 70% 대상이 됩니다. 70%를 고르면 파일 배송료(미국 기준 MB당 0.15달러)가 로열티에서 빠집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "KDP 파일 배송료는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아마존닷컴 기준 70% 로열티를 선택했을 때 파일 1MB당 0.15달러이고 최소 0.01달러가 부과됩니다. 이미지가 많은 그림책은 파일이 커서 배송료가 빠르게 늘어납니다. 나라마다 통화와 단가가 다르며, 가장 정확한 값은 KDP 가격 책정 화면에 표시되는 금액입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "Apple Books는 왜 원천징수가 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Apple Books의 전자책 판매 대금은 미국 법인이 아니라 아일랜드 법인(Apple Distribution International)을 통해 지급되어 미국 원천징수 대상이 아닙니다. 대신 각국에서 매기는 부가세(VAT)가 가격에서 먼저 빠지고, 남은 금액의 70%를 받습니다. 정산은 매달 말 마감 후 45일 이내에 이뤄집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "구글 플레이 북스 70%와 52%는 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "구글은 60개국 이상에서 판매된 전자책에 정가의 70%를 지급합니다. 다만 한국·일본·인도·인도네시아 등 11개국은 이 70% 목록에 없어 기존 요율(52% 수준)이 적용됩니다. 70%를 받으려면 파트너 센터에서 새 이용약관을 직접 수락해야 하고, 미국 판매분은 세금 정보를 입력해야 정산됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "PayPal로 받으면 수수료를 얼마나 더 떼나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한국 계정이 해외 결제대금을 받으면 4.40%에 건당 고정 수수료(달러 기준 0.30달러)가 붙습니다. 달러 잔액을 원화로 바꿔 출금할 때 환전 수수료 3%가 적용 환율에 포함되고, 15만 원 미만을 출금하면 1,500원이 더 붙습니다. 15만 원 이상을 모아서 한 번에 출금하면 출금 수수료는 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "환율과 환전 스프레드는 어떻게 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기준 환율에는 매매기준율을 넣고, 은행이 붙이는 환전 스프레드(보통 1~2%)를 따로 입력하세요. PayPal 경유라면 환전 수수료가 3%이므로 스프레드를 3%로 올려야 실제 입금액과 맞습니다. 계산기는 기준 환율과 스프레드를 분리해 적용하므로 두 값을 바꿔 가며 시뮬레이션할 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#0b1727; --ink-2:#33415c; --muted:#66748a; --faint:#8a94a6;
+    --line:#e4e9f0; --line-2:#eef2f7; --bg:#f5f7fa; --card:#ffffff;
+    --brand:#0f766e; --brand-ink:#0b5b55; --brand-soft:#e8f5f1; --brand-line:#b9e3da;
+    --amber:#b54708; --amber-soft:#fff6e8;
+    --warn:#b42318; --warn-soft:#fef3f2;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 42px -30px rgba(16,24,40,.4);
+    --font: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font); font-size:16px; line-height:1.6;
+    letter-spacing:-0.012em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:420px; z-index:-1;
+    background:radial-gradient(80% 100% at 12% 0%, #e9f6f2 0%, rgba(233,246,242,0) 62%),
+               radial-gradient(70% 90% at 92% 4%, #eef3fb 0%, rgba(238,243,251,0) 60%);
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:8px}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:saturate(140%) blur(12px); border-bottom:1px solid var(--line)}
+  .hrow{display:flex; align-items:center; gap:14px; height:60px}
+  .brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:800; letter-spacing:-0.03em; font-size:16.5px}
+  .brand-mark{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:14px; font-weight:800;
+    background:linear-gradient(135deg,#0f766e 0%, #17a08c 100%); box-shadow:0 4px 10px -4px rgba(15,118,110,.6)}
+  .brand small{font-weight:600; color:var(--faint); font-size:12px; letter-spacing:0}
+  .nav{margin-left:auto; display:flex; align-items:center; gap:2px}
+  .nav a{text-decoration:none; color:var(--ink-2); font-size:14px; font-weight:600; padding:8px 11px; border-radius:9px}
+  .nav a:hover{background:#f1f4f8; color:var(--ink)}
+  .hcta{margin-left:8px; text-decoration:none; background:var(--ink); color:#fff; font-size:13.5px; font-weight:700; padding:9px 14px; border-radius:10px}
+  .hcta:hover{background:#1a2b45}
+  @media (max-width:860px){ .nav{display:none} .hcta{margin-left:auto} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:40px; padding-bottom:4px}
+  .eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); border:1px solid var(--brand-line); padding:6px 11px; border-radius:999px}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  h1{font-size:clamp(28px,4.1vw,44px); line-height:1.16; font-weight:800; letter-spacing:-0.038em; margin:16px 0 12px}
+  h1 em{font-style:normal; color:var(--brand); }
+  .lede{color:var(--muted); font-size:clamp(15px,1.4vw,17px); max-width:660px}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .hchip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:650; color:var(--ink-2); background:#fff; border:1px solid var(--line); padding:7px 12px; border-radius:999px}
+  .hchip svg{width:13px; height:13px; color:var(--brand)}
+
+  /* ---------- ads ---------- */
+  .ad{margin:26px auto 0; max-width:1120px; padding:0 20px}
+  .ad-box{position:relative; border:1px dashed #cfd8e3; background:#fbfcfd; border-radius:14px; min-height:98px; display:grid; place-items:center; gap:2px; padding:16px; text-align:center}
+  .ad-box p{font-size:11.5px; font-weight:700; color:#93a0b1; letter-spacing:.04em}
+  .ad-box small{font-size:11px; color:#aab4c2}
+  .ad-tag{position:absolute; top:8px; left:10px; font-size:9.5px; font-weight:800; letter-spacing:.08em; color:#8d99a9; border:1px solid #dde3ea; background:#fff; padding:2px 6px; border-radius:5px}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 404px; gap:22px; align-items:start; margin-top:24px}
+  @media (max-width:1023px){ .layout{grid-template-columns:minmax(0,1fr)} }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .card-pad{padding:22px}
+  @media (max-width:520px){ .card-pad{padding:18px} }
+
+  /* ---------- form ---------- */
+  .fs + .fs{margin-top:22px; padding-top:22px; border-top:1px dashed var(--line)}
+  .fs-head{display:flex; align-items:center; gap:9px; margin-bottom:14px}
+  .step{width:22px; height:22px; flex:none; border-radius:7px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-ink); font-size:11.5px; font-weight:800}
+  .fs-head h3{font-size:14px; font-weight:800; letter-spacing:-0.01em}
+  .fs-head span.hint{margin-left:auto; font-size:11.5px; color:var(--faint); font-weight:600}
+
+  .seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:#f1f4f8; border:1px solid var(--line); padding:4px; border-radius:12px}
+  .seg-btn{appearance:none; border:0; background:transparent; padding:9px 6px; border-radius:9px; font-size:13.5px; font-weight:700; color:var(--muted); cursor:pointer; transition:background .15s, color .15s, box-shadow .15s; white-space:nowrap}
+  .seg-btn:hover{color:var(--ink)}
+  .seg-btn.is-active{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(16,24,40,.1), 0 0 0 1px rgba(16,24,40,.03)}
+
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+  .chip{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:11.5px; font-weight:700; padding:6px 9px; border-radius:999px; cursor:pointer; transition:.15s; white-space:nowrap}
+  .chip:hover{border-color:#c9d3e0; color:var(--ink)}
+  .chip.is-active{background:var(--brand-soft); border-color:var(--brand-line); color:var(--brand-ink)}
+  .chips-note{font-size:12.5px; color:var(--faint); margin-top:11px}
+
+  .frow{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .frow + .frow{margin-top:12px}
+  .field{display:block}
+  .field .lab{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:6px}
+  .inp{position:relative}
+  .inp input{width:100%; height:46px; border:1px solid var(--line); border-radius:11px; padding:0 40px 0 13px; font:inherit; font-size:16px; font-weight:650; color:var(--ink); background:#fff; font-variant-numeric:tabular-nums; transition:border-color .15s, box-shadow .15s}
+  .inp input:hover{border-color:#d3dbe6}
+  .inp input:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+  .inp input.plain{padding-right:13px}
+  .inp .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:var(--faint); pointer-events:none}
+  .field .sub{display:block; font-size:11.5px; color:var(--faint); margin-top:5px; font-weight:500}
+
+  .switch{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer; user-select:none; white-space:nowrap}
+  .switch input{appearance:none; -webkit-appearance:none; width:36px; height:21px; border-radius:999px; background:#d7dde6; position:relative; cursor:pointer; flex:none; transition:background .18s; margin:0}
+  .switch input::after{content:""; position:absolute; top:3px; left:3px; width:15px; height:15px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.18); transition:transform .18s}
+  .switch input:checked{background:var(--brand)}
+  .switch input:checked::after{transform:translateX(15px)}
+
+  .select{position:relative}
+  .select select{width:100%; height:46px; appearance:none; -webkit-appearance:none; border:1px solid var(--line); border-radius:11px; background:#fff; padding:0 36px 0 13px; font:inherit; font-size:15px; font-weight:650; color:var(--ink); cursor:pointer}
+  .select select:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+  .select svg{position:absolute; right:12px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--faint); pointer-events:none}
+  .tax-note{font-size:11.5px; color:var(--faint); margin-top:6px; line-height:1.5}
+
+  .checkline{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer}
+  .checkline input{appearance:none; -webkit-appearance:none; width:17px; height:17px; border:1px solid #cdd5df; border-radius:5px; background:#fff; position:relative; cursor:pointer; flex:none; margin:0}
+  .checkline input:checked{background:var(--brand); border-color:var(--brand)}
+  .checkline input:checked::after{content:""; position:absolute; left:4px; top:1px; width:6px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(42deg)}
+
+  @media (max-width:560px){ .frow.tax{grid-template-columns:1fr} }
+
+  .form-foot{display:flex; align-items:center; gap:10px; margin-top:20px; padding-top:18px; border-top:1px dashed var(--line); flex-wrap:wrap}
+  .btn-reset{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:13px; font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer}
+  .btn-reset:hover{background:#f7f9fb}
+  .form-foot .tiny{margin-left:auto; font-size:11.5px; color:var(--faint)}
+
+  /* ---------- results ---------- */
+  .results{position:sticky; top:76px}
+  @media (max-width:1023px){ .results{position:static} }
+  .res-head{display:flex; align-items:center; gap:8px; margin-bottom:14px}
+  .res-head h2{font-size:14px; font-weight:800}
+  .live{margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); padding:4px 9px; border-radius:999px}
+
+  .profit-block{border:1px solid #d9ece7; border-radius:14px; padding:16px 16px 14px; background:linear-gradient(180deg,#f6fbf9 0%, #ffffff 100%)}
+  .profit-block .lbl{font-size:12px; font-weight:700; color:var(--muted)}
+  .profit-line{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:2px}
+  #r-profit{font-size:clamp(30px,6.4vw,38px); font-weight:800; letter-spacing:-0.04em; line-height:1.1; font-variant-numeric:tabular-nums}
+  .pill{display:inline-flex; align-items:center; font-size:12.5px; font-weight:800; padding:4px 9px; border-radius:999px; background:var(--brand-soft); color:var(--brand-ink); white-space:nowrap}
+  .pill.mid{background:var(--amber-soft); color:var(--amber)}
+  .pill.bad{background:var(--warn-soft); color:var(--warn)}
+  .loss-note{display:none; margin-top:10px; font-size:12.5px; font-weight:650; color:var(--warn); background:var(--warn-soft); border-radius:9px; padding:8px 10px}
+  .is-loss .profit-block{background:linear-gradient(180deg,#fff7f6 0%, #fff 100%); border-color:#f6d7d3}
+  .is-loss #r-profit{color:var(--warn)}
+  .is-loss .loss-note{display:block}
+
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+  .stat{background:#f8fafc; border:1px solid var(--line-2); border-radius:12px; padding:11px 12px}
+  .stat .k{font-size:11.5px; font-weight:700; color:var(--muted)}
+  .stat .v{font-size:17px; font-weight:800; letter-spacing:-0.02em; margin-top:2px; font-variant-numeric:tabular-nums}
+  .stat .s{font-size:10.5px; color:var(--faint); font-weight:600; margin-top:1px}
+
+  .adlimit{display:flex; gap:8px; align-items:flex-start; margin-top:12px; padding:11px 12px; border-radius:12px; background:#f7f9fc; border:1px solid var(--line-2); font-size:12.5px; color:var(--ink-2); line-height:1.5}
+  .adlimit b{color:var(--ink); font-variant-numeric:tabular-nums}
+  .adlimit svg{width:15px; height:15px; flex:none; margin-top:2px; color:var(--brand)}
+
+  .target{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+  .target-row{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink-2); flex-wrap:wrap}
+  .target input{width:58px; height:34px; text-align:center; border:1px solid var(--line); border-radius:9px; font:inherit; font-size:14px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+  .target input:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+  .rec{margin-top:9px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .rec strong{font-size:22px; font-weight:800; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; color:var(--brand-ink)}
+  .rec small{font-size:11.5px; color:var(--faint); font-weight:600}
+
+  .bar{margin-top:16px; height:14px; display:flex; border-radius:7px; overflow:hidden; background:#eef1f5}
+  .bar span{height:100%; display:block; transition:width .2s ease}
+  .legend{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin-top:10px}
+  .lg{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2); font-weight:600; min-width:0}
+  .lg i{width:8px; height:8px; border-radius:3px; flex:none}
+  .lg b{margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  .res-actions{margin-top:16px; display:grid; gap:8px}
+  .btn-copy{appearance:none; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:14px; font-weight:750; padding:13px 14px; cursor:pointer; transition:transform .12s, background .15s}
+  .btn-copy:hover{background:#1a2b45}
+  .btn-copy:active{transform:translateY(1px)}
+  .btn-copy svg{width:16px; height:16px}
+  .preview{margin-top:2px; border:1px solid var(--line); border-radius:11px; background:#fff; overflow:hidden}
+  .preview summary{cursor:pointer; list-style:none; padding:10px 12px; font-size:12px; font-weight:700; color:var(--muted); display:flex; gap:6px; align-items:center}
+  .preview summary::-webkit-details-marker{display:none}
+  .preview summary::after{content:"▾"; margin-left:auto; font-size:11px; color:var(--faint)}
+  .preview[open] summary::after{content:"▴"}
+  .preview pre{margin:0; padding:0 12px 12px; font-family:var(--font); font-size:11.5px; line-height:1.65; color:var(--ink-2); white-space:pre-wrap; word-break:break-all}
+
+  /* ---------- sections ---------- */
+  .section{margin-top:44px}
+  .sec-head{display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+  .sec-head h2{font-size:clamp(21px,2.4vw,27px); font-weight:800; letter-spacing:-0.035em; line-height:1.25}
+  .sec-head p{font-size:13.5px; color:var(--muted)}
+
+  .guide{display:grid; grid-template-columns:1.12fr .88fr; gap:18px; align-items:start}
+  @media (max-width:900px){ .guide{grid-template-columns:1fr} }
+  .tblwrap{overflow-x:auto; border-radius:14px; border:1px solid var(--line); background:#fff}
+  table.tbl{width:100%; border-collapse:collapse; font-size:13px}
+  .tbl thead th{background:#fafbfc; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap}
+  .tbl td{padding:9px 12px; border-bottom:1px solid var(--line-2); color:var(--ink-2)}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:last-child{text-align:right; font-weight:750; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .tbl td.m{white-space:nowrap; vertical-align:top; padding-top:10px}
+  .tbl td.m span{font-weight:750; color:var(--ink)}
+  .tbl thead th:last-child{text-align:right}
+  .src-note{font-size:11.5px; color:var(--faint); margin-top:9px; line-height:1.6}
+
+  .formulas{display:grid; gap:10px}
+  .formula{background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px 15px}
+  .formula b{display:block; font-size:11.5px; font-weight:800; color:var(--brand-ink); letter-spacing:.02em}
+  .formula code{display:block; margin-top:3px; font-family:var(--font); font-size:13px; font-weight:650; color:var(--ink-2); line-height:1.5; word-break:normal; overflow-wrap:anywhere}
+
+  /* ---------- pro ---------- */
+  .pro{position:relative; overflow:hidden; border-radius:22px; padding:28px; color:#e9f0f8;
+    background:radial-gradient(120% 130% at 0% 0%, #123c38 0%, #0b1727 52%, #0a1423 100%);
+    display:grid; grid-template-columns:1.04fr .96fr; gap:26px; box-shadow:0 26px 60px -34px rgba(11,23,39,.75)}
+  @media (max-width:900px){ .pro{grid-template-columns:1fr; padding:24px; gap:20px} }
+  .pro .tag{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.09em; color:#5ee0c4; border:1px solid rgba(94,224,196,.32); background:rgba(94,224,196,.1); padding:5px 9px; border-radius:999px}
+  .pro h2{font-size:clamp(22px,2.6vw,30px); font-weight:800; letter-spacing:-0.035em; margin:13px 0 10px; line-height:1.25; color:#fff}
+  .pro p.body{font-size:13.5px; color:#a9bcd2; line-height:1.65}
+  .price{display:flex; align-items:baseline; gap:8px; margin:16px 0 14px}
+  .price strong{font-size:30px; font-weight:800; letter-spacing:-0.03em; color:#fff}
+  .price span{font-size:12px; color:#8ea3bd}
+  .pro-cta{display:flex; flex-wrap:wrap; gap:9px}
+  .btn-pro{display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none; background:#22c3a6; color:#04231f; font-size:13.5px; font-weight:800; padding:12px 17px; border-radius:11px; border:0; cursor:pointer}
+  .btn-pro:hover{background:#3ad3b7}
+  .btn-ghost{display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:rgba(255,255,255,.07); color:#e9f0f8; font-size:13px; font-weight:700; padding:12px 15px; border-radius:11px; border:1px solid rgba(255,255,255,.18); cursor:pointer}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .pro-note{font-size:11px; color:#7e93ac; margin-top:12px; line-height:1.55}
+  .pro-table{width:100%; border-collapse:collapse; font-size:12.5px; align-self:start}
+  .pro-table th{text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#8ea3bd; font-weight:800; padding:0 8px 9px; border-bottom:1px solid rgba(255,255,255,.13)}
+  .pro-table th.c, .pro-table td.c{text-align:center}
+  .pro-table td{padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.07); color:#c9d7e6}
+  .pro-table td:first-child{color:#9db1c8}
+  .pro-table tr:last-child td{border-bottom:0}
+  .pro-table .yes{color:#4fd6b9; font-weight:800}
+  .pro-table .no{color:#61748c}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid; gap:9px}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:13px; padding:0 16px}
+  .faq details[open]{border-color:var(--brand-line); box-shadow:0 10px 30px -24px rgba(15,118,110,.5)}
+  .faq summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:15px 0; font-size:14.5px; font-weight:700; color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; margin-left:auto; font-size:17px; font-weight:600; color:var(--faint); line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{padding:0 0 15px; font-size:13.5px; color:var(--ink-2); line-height:1.7; max-width:78ch}
+  .faq .a b{color:var(--ink)}
+
+  /* ---------- footer ---------- */
+  .site-footer{margin-top:52px; border-top:1px solid var(--line); background:#fff}
+  .frow2{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; padding-top:26px; padding-bottom:30px}
+  .frow2 .brand{font-size:15px}
+  .fnote{font-size:11.5px; color:var(--faint); line-height:1.7; max-width:620px}
+  .flinks{margin-left:auto; display:flex; gap:14px; font-size:12px; color:var(--muted); font-weight:600}
+  .flinks a{text-decoration:none}
+  .flinks a:hover{color:var(--ink)}
+  @media (max-width:640px){ .flinks{margin-left:0} }
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px); z-index:80; background:#0b1727; color:#fff; font-size:13px; font-weight:700; padding:12px 18px; border-radius:12px; box-shadow:0 18px 40px -18px rgba(11,23,39,.7); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
+  /* ================= 3호 해외 정산 계산기 추가분 ================= */
+  .notice{display:flex; gap:9px; align-items:flex-start; margin-top:11px; padding:11px 12px; border-radius:12px; font-size:12.5px; line-height:1.55; border:1px solid var(--line-2); background:#f7f9fc; color:var(--ink-2)}
+  .notice svg{width:15px; height:15px; flex:none; margin-top:2px}
+  .notice b{font-variant-numeric:tabular-nums; color:var(--ink)}
+  .notice.info{background:#f5f8fd; border-color:#e2e9f4}
+  .notice.info svg{color:#3b6fd4}
+  .notice.good{background:#f2fbf8; border-color:#cdeee4}
+  .notice.good svg{color:var(--brand)}
+  .notice.warn{background:var(--warn-soft); border-color:#f6d7d3; color:#7a1d15}
+  .notice.warn svg{color:var(--warn)}
+  .notice.amber{background:var(--amber-soft); border-color:#f7e2c4; color:#7a3c07}
+  .notice.amber svg{color:var(--amber)}
+
+  /* 플랫폼 판매량 입력 */
+  .prow{display:grid; grid-template-columns:1fr 96px; gap:9px; align-items:center; padding:10px 0; border-bottom:1px dashed var(--line)}
+  .prow:last-of-type{border-bottom:0}
+  .prow .pname{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:750; color:var(--ink)}
+  .prow .pname .pdot{width:9px; height:9px; border-radius:3px; flex:none}
+  .prow .pname small{display:block; font-size:10.5px; font-weight:600; color:var(--faint); margin-top:1px}
+  .prow .inp input{height:40px; font-size:14px; padding:0 8px; text-align:right}
+  .prow-opt{grid-column:1 / -1; margin-top:-2px}
+  .prow-opt .select select{height:38px; font-size:12.5px; border-radius:9px}
+  .prow-opt .select svg{width:13px; height:13px}
+  @media (max-width:520px){ .prow{grid-template-columns:1fr 84px} }
+
+  /* 결과 상단 */
+  .result-big{font-size:31px; font-weight:800; letter-spacing:-0.04em; line-height:1.1; font-variant-numeric:tabular-nums}
+  @media (max-width:520px){ .result-big{font-size:27px} }
+  .rate-line{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:7px; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .rate-line b{color:var(--brand-ink); font-variant-numeric:tabular-nums}
+
+  /* 비교표 */
+  .ptbl{width:100%; border-collapse:collapse; font-size:12.5px}
+  .ptbl thead th{background:#fafbfc; color:var(--muted); font-size:10.5px; font-weight:800; letter-spacing:.04em; padding:10px 10px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; text-transform:uppercase}
+  .ptbl thead th:first-child{text-align:left}
+  .ptbl td{padding:11px 10px; border-bottom:1px solid var(--line-2); text-align:right; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ptbl tr:last-child td{border-bottom:0}
+  .ptbl td:first-child{text-align:left; white-space:normal}
+  .ptbl td.big{font-weight:800; color:var(--ink); font-size:13.5px}
+  .ptbl tr.is-best{background:linear-gradient(90deg,#f4fbf8 0%, #ffffff 78%)}
+  .ptbl tr.is-best td.big{color:var(--brand-ink)}
+  .ptbl .pcell{display:flex; flex-direction:column; gap:1px}
+  .ptbl .pcell b{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-0.01em}
+  .ptbl .pcell i{width:8px; height:8px; border-radius:3px; flex:none}
+  .ptbl .pcell small{font-size:10.5px; color:var(--faint); font-weight:600; padding-left:14px}
+  .ptbl .pct{font-weight:800; color:var(--ink)}
+  .ptbl .pct.low{color:var(--warn)}
+  .ptbl .pct.high{color:var(--brand-ink)}
+  .bestflag{display:inline-block; margin-left:5px; font-size:9.5px; font-weight:800; padding:1px 5px; border-radius:999px; background:var(--brand-soft); color:var(--brand-ink); vertical-align:middle}
+  @media (max-width:760px){
+    .ptbl .hide-sm{display:none}
+    .ptbl thead th{font-size:9.5px; padding:9px 7px}
+    .ptbl td{padding:10px 7px; font-size:12px}
+    .ptbl td.big{font-size:12.5px}
+  }
+
+  .legendbar{margin-top:14px; padding-top:13px; border-top:1px dashed var(--line)}
+  .legendbar .row{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .legendbar .row + .row{margin-top:7px}
+  .legendbar .nm{width:104px; flex:none; font-weight:800; color:var(--ink-2)}
+  .legendbar .track{flex:1; height:10px; border-radius:6px; background:#eef1f5; overflow:hidden}
+  .legendbar .fill{display:block; height:100%; border-radius:6px}
+  .legendbar .amt{width:86px; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:800; flex:none}
+  @media (max-width:520px){ .legendbar .nm{width:78px; font-size:10.5px} .legendbar .amt{width:74px; font-size:11px} }
+
+  .kv{margin-top:12px; border-top:1px dashed var(--line); padding-top:11px}
+  .kv .r{display:flex; align-items:baseline; gap:8px; font-size:12px; color:var(--muted); font-weight:600; padding:3px 0}
+  .kv .r span:last-child{margin-left:auto; color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .kv .r.deduct span:last-child{color:var(--warn)}
+
+  /* 프로모션 배너 */
+  .promo{position:relative; overflow:hidden; border:1px solid #cfe9e2; border-radius:20px; background:
+      radial-gradient(120% 140% at 0% 0%, #eafaf5 0%, rgba(234,250,245,0) 58%),
+      radial-gradient(110% 130% at 100% 0%, #eef3fc 0%, rgba(238,243,252,0) 60%), #fff;
+    padding:22px 24px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center}
+  .promo .ptag{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--brand-ink); background:#fff; border:1px solid var(--brand-line); padding:4px 9px; border-radius:999px}
+  .promo h3{font-size:19px; font-weight:800; letter-spacing:-0.03em; margin:9px 0 5px; line-height:1.3}
+  .promo p{font-size:12.5px; color:var(--muted); line-height:1.6; max-width:58ch}
+  .promo ul{margin:9px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:5px 14px}
+  .promo li{font-size:11.5px; font-weight:650; color:var(--ink-2); display:flex; align-items:center; gap:5px}
+  .promo li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--brand); flex:none}
+  .promo .pact{display:flex; flex-direction:column; gap:7px; align-items:stretch; min-width:190px}
+  .promo .pprice{text-align:center; font-size:11.5px; font-weight:700; color:var(--faint)}
+  .promo .pprice b{display:block; font-size:22px; font-weight:800; color:var(--ink); letter-spacing:-0.03em}
+  .btn-buy{display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none; background:var(--brand); color:#fff; font-size:13.5px; font-weight:800; padding:12px 16px; border-radius:11px; border:0; cursor:pointer}
+  .btn-buy:hover{background:var(--brand-ink)}
+  .btn-buy.soon{background:#eef2f7; color:var(--muted); cursor:default}
+  .promo .pnote{font-size:10.5px; color:var(--faint); text-align:center; line-height:1.5}
+  @media (max-width:760px){ .promo{grid-template-columns:1fr; padding:19px} .promo .pact{min-width:0} }
+
+  .toolgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .toolcard{display:flex; flex-direction:column; gap:6px; border:1px solid var(--line); border-radius:15px; background:#fff; padding:17px 18px; text-decoration:none; transition:.15s}
+  .toolcard:hover{border-color:#c9d3e0; transform:translateY(-1px); box-shadow:0 12px 26px -22px rgba(11,23,39,.6)}
+  .toolcard .tag{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--brand-ink); text-transform:uppercase}
+  .toolcard h3{font-size:15.5px; font-weight:800; letter-spacing:-0.02em}
+  .toolcard p{font-size:12.5px; color:var(--muted); line-height:1.55}
+  .toolcard .go{margin-top:4px; font-size:12px; font-weight:800; color:var(--brand-ink)}
+  .toolcard.soon{opacity:.72}
+  .toolcard.soon .go{color:var(--faint)}
+  .badge-soft{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--faint); background:#f1f4f8; border-radius:999px; padding:2px 7px; margin-left:6px; vertical-align:middle}
+
+  .tbl.leftlast td:last-child{text-align:left; font-weight:600; color:var(--ink-2); white-space:normal}
+  .tbl.leftlast thead th:last-child{text-align:left}
+  .tbl.leftlast td:nth-child(2){font-weight:750; color:var(--ink); white-space:nowrap}
+  .tbl.tight td{padding:8px 10px; font-size:12px}
+  .tbl.tight thead th{padding:9px 10px}
+  .tbl td small{display:block; font-size:10.5px; color:var(--faint); font-weight:600; margin-top:2px}
+</style>
+</head>
+<body>
+<noscript><div style="background:#fef3f2;color:#b42318;padding:12px 20px;font-size:14px;font-weight:700;text-align:center">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap hrow">
+    <a class="brand" href="#top" aria-label="마진랩 해외 정산 계산기">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      마진랩 <small>해외 정산 계산</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc">실수령 계산</a>
+      <a href="#compare">플랫폼 비교</a>
+      <a href="#fees">수수료 기준</a>
+      <a href="#w8ben">W-8BEN</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="hcta" href="https://donlab.kr/tools/">무료 도구 모음</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>무료 · 회원가입 없이 바로 계산</span>
+    <h1>해외 정산 계산기<br><em>수수료·세금·환전 빼고 진짜 남는 돈</em></h1>
+    <p class="lede">같은 <b>$2.99</b>라도 Gumroad·아마존 KDP·Apple Books·구글 플레이 북스에서 손에 쥐는 원화는 다릅니다. 플랫폼 수수료, 배송료, W-8BEN 원천징수, PayPal 환전 손실까지 한 번에 빼고 <b>원화 실수령액과 실수령률</b>을 계산합니다.</p>
+    <div class="hero-chips">
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>4개 플랫폼 한 번에 비교</span>
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>W-8BEN 10% vs 30% 반영</span>
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>PayPal 환전 손실까지</span>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 A : 히어로 하단 -->
+  <aside class="ad" aria-label="광고">
+    <div class="ad-box">
+      <span class="ad-tag">AD</span>
+      <p>광고 영역 · 반응형 디스플레이</p>
+      <small>PC 728×90 / 모바일 320×100 · AdSense 자동 광고 단위</small>
+      <!--
+        AdSense 연결 방법
+        1) <head>에 스크립트 추가 (게시자 ID 교체)
+           <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+        2) 이 박스 안에 광고 단위 삽입
+           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+  </aside>
+
+  <div class="wrap layout" id="calc">
+    <!-- ================= 입력 ================= -->
+    <form class="card" id="calc-form" autocomplete="off" novalidate>
+      <div class="card-pad">
+        <div class="fs" style="margin-top:0">
+          <div class="fs-head">
+            <span class="step">1</span>
+            <h3>판매 조건</h3>
+            <span class="hint">달러 기준</span>
+          </div>
+          <div class="frow">
+            <label class="field">
+              <span class="lab">판매가 (1건)</span>
+              <span class="inp"><input id="price" type="text" inputmode="decimal" value="2.99" aria-describedby="price-help"><span class="unit">USD</span></span>
+              <span class="sub" id="price-help">모든 플랫폼에 같은 가격을 넣어 비교합니다</span>
+            </label>
+            <label class="field">
+              <span class="lab">원/달러 환율</span>
+              <span class="inp"><input id="fx" class="money" type="text" inputmode="numeric" value="1,325" aria-describedby="fx-help"><span class="unit">원</span></span>
+              <span class="sub" id="fx-help">2026-12-14 시장 환율 1,325원 (수정 가능)</span>
+            </label>
+          </div>
+          <div class="frow" style="margin-top:12px">
+            <label class="field">
+              <span class="lab">이번 달 판매량 <span class="hint" style="margin:0">비교표는 1건 기준</span></span>
+              <span class="inp"><input id="qty-all" class="money" type="text" inputmode="numeric" value="100"><span class="unit">건</span></span>
+              <span class="sub">아래 플랫폼별로 따로 조정할 수 있어요</span>
+            </label>
+            <label class="field">
+              <span class="lab">파일 용량 (KDP용)</span>
+              <span class="inp"><input id="mb" type="text" inputmode="decimal" value="2"><span class="unit">MB</span></span>
+              <span class="sub">70% 로열티에서 배송료 MB당 $0.15</span>
+            </label>
+          </div>
+          <div class="chips" role="group" aria-label="판매가 빠른 선택">
+            <button type="button" class="chip" data-price="0.99">$0.99</button>
+            <button type="button" class="chip" data-price="2.99">$2.99</button>
+            <button type="button" class="chip" data-price="4.99">$4.99</button>
+            <button type="button" class="chip" data-price="9.99">$9.99</button>
+            <button type="button" class="chip" data-price="19.00">$19 템플릿</button>
+          </div>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">2</span>
+            <h3>세금 · 정산 경로</h3>
+          </div>
+          <div class="seg" role="group" aria-label="W-8BEN 제출 여부">
+            <button type="button" class="seg-btn is-active" data-tax="treaty" aria-pressed="true">W-8BEN 제출 (10%)</button>
+            <button type="button" class="seg-btn" data-tax="none" aria-pressed="false">해당 없음 (0%)</button>
+            <button type="button" class="seg-btn" data-tax="noW8" aria-pressed="false">미제출 (30%)</button>
+          </div>
+          <p class="tax-note" id="tax-note">한국 거주자는 한미 조세조약으로 저작권 로열티 원천징수가 <b>10%</b>입니다. 아마존 KDP 로열티에 적용됩니다.</p>
+
+          <div class="frow" style="margin-top:12px">
+            <label class="field">
+              <span class="lab">조약 세율</span>
+              <span class="inp"><input id="treaty" type="text" inputmode="decimal" value="10"><span class="unit">%</span></span>
+              <span class="sub">국가별로 다름 · 한국 10%</span>
+            </label>
+            <label class="field">
+              <span class="lab">정산 경로</span>
+              <span class="select">
+                <select id="route">
+                  <option value="bank" selected>은행 계좌 입금</option>
+                  <option value="paypal">PayPal 경유</option>
+                </select>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="sub" id="route-help">Gumroad는 은행 정산 무료</span>
+            </label>
+          </div>
+          <div class="frow" style="margin-top:12px">
+            <label class="field">
+              <span class="lab">은행 환전 스프레드</span>
+              <span class="inp"><input id="spread-bank" type="text" inputmode="decimal" value="1.5"><span class="unit">%</span></span>
+              <span class="sub">KDP·Apple·Play 정산에 적용</span>
+            </label>
+            <label class="field">
+              <span class="lab">PayPal 환전 수수료</span>
+              <span class="inp"><input id="spread-paypal" type="text" inputmode="decimal" value="3"><span class="unit">%</span></span>
+              <span class="sub">PayPal 달러→원화 환전 기준</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="fs">
+          <div class="fs-head">
+            <span class="step">3</span>
+            <h3>플랫폼별 이번 달 판매량</h3>
+            <span class="hint">0이면 제외</span>
+          </div>
+
+          <div class="prow">
+            <div class="pname"><span class="pdot" style="background:#f472b6" aria-hidden="true"></span><span>Gumroad<small>템플릿·전자책 직접 판매</small></span></div>
+            <span class="inp"><input class="money qty" id="q-gumroad" type="text" inputmode="numeric" value="100" aria-label="Gumroad 판매량"></span>
+          </div>
+          <div class="prow">
+            <div class="pname"><span class="pdot" style="background:#f59e0b" aria-hidden="true"></span><span>Amazon KDP<small>킨들 전자책</small></span></div>
+            <span class="inp"><input class="money qty" id="q-kdp" type="text" inputmode="numeric" value="100" aria-label="KDP 판매량"></span>
+            <div class="prow-opt">
+              <span class="select">
+                <select id="kdp-plan" aria-label="KDP 로열티 요금제">
+                  <option value="auto" selected>로열티 자동 (가격·조건에 맞춰 70/35)</option>
+                  <option value="70">70% 고정</option>
+                  <option value="35">35% 고정</option>
+                </select>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <label class="checkline"><input type="checkbox" id="kdp-pd"> 공공도메인 원작 그대로 (70% 대상 아님)</label>
+            </div>
+          </div>
+          <div class="prow">
+            <div class="pname"><span class="pdot" style="background:#3b82f6" aria-hidden="true"></span><span>Apple Books<small>정가 무관 70%</small></span></div>
+            <span class="inp"><input class="money qty" id="q-apple" type="text" inputmode="numeric" value="100" aria-label="Apple Books 판매량"></span>
+          </div>
+          <div class="prow">
+            <div class="pname"><span class="pdot" style="background:#10b981" aria-hidden="true"></span><span>Google Play Books<small>전자책</small></span></div>
+            <span class="inp"><input class="money qty" id="q-play" type="text" inputmode="numeric" value="100" aria-label="Play Books 판매량"></span>
+            <div class="prow-opt">
+              <span class="select">
+                <select id="play-split" aria-label="구글 플레이 북스 수익 배분">
+                  <option value="70" selected>70% (미국·영국 등 60개국+)</option>
+                  <option value="52">52% (한국·일본·인도 등 11개국)</option>
+                </select>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn-reset" type="button" id="reset">초기화</button>
+            <span class="tiny">입력값은 전송되지 않아요</span>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ================= 결과 ================= -->
+    <section class="card results" id="results-card" aria-label="계산 결과">
+      <div class="card-pad">
+        <div class="res-head">
+          <h2>이번 달 원화 실수령</h2>
+          <span class="live"><span class="dot" aria-hidden="true"></span>실시간 계산</span>
+        </div>
+
+        <div class="profit-block">
+          <span class="lbl">모든 차감 후 통장에 들어오는 돈</span>
+          <div class="result-big" id="r-total">—</div>
+          <div class="rate-line">
+            <span class="pill" id="r-rate-pill">실수령률 —</span>
+            <span id="r-total-sub">매출 대비</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="k">총 매출</div>
+            <div class="v" id="r-gross">$0</div>
+            <div class="s" id="r-gross-sub">0건 · 원화 환산</div>
+          </div>
+          <div class="stat">
+            <div class="k">플랫폼 수수료·세금</div>
+            <div class="v" id="r-fees">0원</div>
+            <div class="s" id="r-fees-sub">로열티·원천징수 포함</div>
+          </div>
+          <div class="stat">
+            <div class="k">환전·출금 손실</div>
+            <div class="v" id="r-fx">0원</div>
+            <div class="s" id="r-fx-sub">스프레드·수수료</div>
+          </div>
+          <div class="stat">
+            <div class="k">1건 최고 실수령</div>
+            <div class="v" id="r-best">—</div>
+            <div class="s" id="r-best-sub">플랫폼</div>
+          </div>
+        </div>
+
+        <div class="legendbar" id="r-bars" aria-hidden="true"></div>
+
+        <div class="kv" id="r-kv"></div>
+
+        <div class="notice info" id="r-notice">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.4v4.4M10 13.6h.01" stroke-linecap="round"/></svg>
+          <span id="r-notice-text">플랫폼별 차감 항목이 달라 같은 가격이라도 실수령액이 갈립니다.</span>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn-copy" type="button" id="copy-btn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 5.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h.5" stroke-linecap="round"/></svg>
+            계산 결과 텍스트 복사
+          </button>
+          <details class="preview">
+            <summary>복사될 내용 미리보기</summary>
+            <pre id="copy-text"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 플랫폼 비교표 ================= -->
+  <section class="wrap section" id="compare">
+    <div class="sec-head">
+      <h2>같은 가격, 플랫폼별 1건 실수령 비교</h2>
+      <p id="cmp-sub">판매가 $2.99 · 환율 1,325원 기준</p>
+    </div>
+    <div class="tblwrap">
+      <table class="ptbl" id="cmp-table">
+        <thead>
+          <tr>
+            <th>플랫폼</th>
+            <th>1건 실수령</th>
+            <th>실수령률</th>
+            <th class="hide-sm">1건 차감액</th>
+            <th class="hide-sm">이번 달 판매</th>
+            <th>이번 달 원화</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-body">
+          <tr><td colspan="6">계산 중…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note" id="cmp-note">실수령률 = 1건 실수령 ÷ (판매가 × 환율). KDP는 70% 로열티일 때 파일 배송료를 먼저 빼고 원천징수합니다. Apple·Play는 미국 원천징수가 없고, Gumroad는 세금 대신 플랫폼·카드 수수료를 냅니다.</p>
+  </section>
+
+  <!-- 광고 슬롯 B : 비교표 아래 -->
+  <aside class="ad" aria-label="광고">
+    <div class="ad-box">
+      <span class="ad-tag">AD</span>
+      <p>광고 영역 · 본문 중간 반응형</p>
+      <small>PC 336×280 / 모바일 300×250 · 콘텐츠 사이 인피드</small>
+    </div>
+  </aside>
+
+  <!-- ================= 유료 패키지 프로모션 (필수) ================= -->
+  <section class="wrap section" id="package">
+    <div class="promo">
+      <div>
+        <span class="ptag">📦 연계 패키지 · 정산 자동화</span>
+        <h3>매달 엑셀로 다시 계산하지 마세요<br>글로벌 셀러 정산·환율·W-8BEN 통합 엑셀 &amp; 가이드</h3>
+        <p>위 계산기는 한 달·한 조건만 봅니다. 이 패키지는 <b>건별 매출을 붙여 넣으면</b> 플랫폼 6곳(Gumroad·KDP·Apple·Play·Stipop·LINE)의 수수료·원천징수·환전 손실을 자동으로 계산해 원화 실수령 대시보드를 만듭니다. W-8BEN 작성 순서와 PayPal 환전 손실을 줄이는 인출 타이밍까지 PDF로 정리했습니다.</p>
+        <ul>
+          <li>월별·플랫폼별 자동 정산 대시보드 (엑셀 수식)</li>
+          <li>W-8BEN·조약 세율 10% 체크리스트</li>
+          <li>PayPal·은행 정산 주기와 최소 출금 기준표</li>
+        </ul>
+      </div>
+      <div class="pact">
+        <div class="pprice"><b>9,900원</b>1회 결제 · 평생 사용</div>
+        <a class="btn-buy soon" id="promo-cta" href="#" data-product-url="" role="button">출시 준비 중 · 알림 받기</a>
+        <span class="pnote" id="promo-note">판매처 연결 전입니다. 버튼을 누르면 안내만 표시됩니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 수수료 기준 ================= -->
+  <section class="wrap section" id="fees">
+    <div class="sec-head">
+      <h2>플랫폼별 수수료·세금 기준</h2>
+      <p>2026-12-15 확인 · 한국 거주자 개인 판매자 기준</p>
+    </div>
+    <div class="guide">
+      <div>
+        <div class="tblwrap">
+          <table class="tbl tight leftlast">
+            <thead>
+              <tr><th>플랫폼</th><th>가져가는 몫</th><th>세금·기타 차감</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gumroad</td>
+                <td>10% + $0.50</td>
+                <td>직접 링크 판매 기준. 카드 처리 2.9% + $0.30이 별도로 붙고, Discover(마켓 발견) 판매는 30% 일괄. 월 $20,000 초과분은 10%→5%.</td>
+              </tr>
+              <tr>
+                <td>Amazon KDP</td>
+                <td>70% 또는 35%</td>
+                <td>70%는 정가 $2.99~$9.99 + 70% 지역 + 저작권 보유작일 때만. 파일 배송료 MB당 $0.15를 먼저 빼고, 미국 원천징수 10%(W-8BEN) 또는 30%(미제출).</td>
+              </tr>
+              <tr>
+                <td>Apple Books</td>
+                <td>30%</td>
+                <td>정가와 무관하게 70% 수령, 배송료 없음. 아일랜드 법인 지급이라 미국 원천징수 없음. 각국 부가세는 가격에서 선차감.</td>
+              </tr>
+              <tr>
+                <td>Google Play Books</td>
+                <td>30% 또는 48%</td>
+                <td>60개국+ 판매는 70%(약관 수락 필요). 한국·일본·인도·인도네시아·대만 등 11개국은 기존 요율(52%). 미국 판매분은 세금 정보 입력 필요.</td>
+              </tr>
+              <tr>
+                <td>PayPal (정산 경유)</td>
+                <td>4.40% + $0.30</td>
+                <td>해외 결제대금 수취 기준. 달러 잔액을 원화로 출금할 때 환전 3%, 15만 원 미만 출금 시 1,500원.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src-note">출처: Gumroad Help Center·Pricing(2026-12-15 확인), Amazon KDP eBook Royalties·Tax Withholding·Payment Thresholds·When will I get paid, Apple Books for Authors(70%, 45일 내 지급), Google Play Books Partner Center Revenue Split FAQ·Get paid with your earnings, PayPal KR 수수료 안내(2026-05-28 갱신). 요율은 각 사가 예고 없이 바꿀 수 있으니 정산 직전에 한 번 더 확인하세요.</p>
+      </div>
+      <div class="formulas">
+        <div class="formula">
+          <b>1. 70% 로열티 (KDP)</b>
+          <code>로열티 = 0.70 × (정가 − 파일용량 × $0.15) × 판매량</code>
+          <code style="font-size:12px;color:#66748a">배송료는 최소 $0.01. 35%는 배송료 없이 정가 × 0.35</code>
+        </div>
+        <div class="formula">
+          <b>2. 원천징수</b>
+          <code>세금 = 로열티 × 조약세율 (10% 또는 30%)</code>
+          <code style="font-size:12px;color:#66748a">Apple·Play·Gumroad는 이 계산기에서 0%로 봅니다</code>
+        </div>
+        <div class="formula">
+          <b>3. 환전 손실</b>
+          <code>원화 = 순수령 달러 × 환율 × (1 − 스프레드)</code>
+          <code style="font-size:12px;color:#66748a">PayPal은 환전 수수료 3%가 적용 환율에 포함</code>
+        </div>
+        <div class="formula">
+          <b>4. 실수령률</b>
+          <code>실수령률 = 원화 실수령 ÷ (매출 달러 × 환율)</code>
+          <code style="font-size:12px;color:#66748a">이 값이 낮을수록 플랫폼·정산 경로가 비싸다는 뜻</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= W-8BEN ================= -->
+  <section class="wrap section" id="w8ben">
+    <div class="sec-head">
+      <h2>W-8BEN 한 장이 만드는 차이</h2>
+      <p>미국 원천징수 30% → 10%</p>
+    </div>
+    <div class="guide">
+      <div class="tblwrap">
+        <table class="tbl leftlast">
+          <thead><tr><th>구분</th><th>세율</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td>W-8BEN 미제출</td><td>30%</td><td>미국 외 거주자의 기본 원천징수율. 세금 인터뷰를 끝내지 않으면 이율이 적용됩니다.</td></tr>
+            <tr><td>W-8BEN + 조약</td><td>10%</td><td>한미 조세조약상 저작권(도서) 로열티 상한. 미국 납세자번호(ITIN)가 없으면 주민등록번호를 외국 납세자번호로 입력합니다.</td></tr>
+            <tr><td>유효 기간</td><td>3년</td><td>서명일이 속한 해부터 3년째 12월 31일까지. 만료되면 30%로 되돌아가니 갱신 알림을 걸어 두세요.</td></tr>
+            <tr><td>대상 플랫폼</td><td>KDP 등</td><td>미국 법인이 로열티를 지급하는 곳. Apple(아일랜드)·구글 정산은 미국 원천징수 대상이 아닙니다.</td></tr>
+          </tbody>
+        </table>
+        <p class="src-note">출처: Amazon KDP Tax Withholding·Tax Information, IRS Tax Treaty Table 1(한국 저작권 로열티 10%). 세무 판단은 개인 상황에 따라 달라지므로 신고 전 세무 전문가 확인을 권합니다.</p>
+      </div>
+      <div class="formulas">
+        <div class="formula">
+          <b>PayPal 손실을 줄이는 순서</b>
+          <code>① 달러 잔액은 원화로 바꾸지 말고 그대로 모읍니다</code>
+          <code>② 15만 원(약 $110)을 넘긴 뒤 한 번에 출금 → 출금 수수료 0원</code>
+          <code>③ 환전은 은행 계좌 입금 시점의 적용 환율로 한 번만</code>
+        </div>
+        <div class="formula">
+          <b>정산 주기 메모</b>
+          <code>Gumroad 주 1회(최소 $100) · KDP 매월 말 마감 후 약 60일</code>
+          <code>Apple 매월 말 마감 후 45일 이내 · Play 매월 15일 전월분</code>
+        </div>
+        <div class="formula">
+          <b>저가 상품의 함정</b>
+          <code>Gumroad는 건당 $0.50 + $0.30 고정 수수료가 붙어 $3 미만 상품에서는 실수령률이 60% 아래로 떨어집니다.</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="wrap section" id="faq">
+    <div class="sec-head">
+      <h2>자주 묻는 질문</h2>
+      <p>해외 정산에서 가장 많이 막히는 지점만 모았습니다</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>해외 플랫폼에서 전자책을 팔면 실제로 얼마를 받나요?</summary>
+        <div class="a">정가 <b>$4.99</b>, 환율 1,300원, 파일 2MB, W-8BEN 제출(10%) 조건이면 <b>Apple Books 3.49달러(약 4,541원)</b>, <b>KDP 70% 2.95달러(약 3,841원)</b>, <b>Gumroad 직접 판매 3.55달러(약 4,610원)</b>입니다. Apple과 KDP는 30%를 플랫폼이 가져가고, KDP는 배송료와 세금이 한 번 더 빠지며, Gumroad는 비율 수수료에 건당 고정 수수료가 붙습니다. 위 계산기에 조건을 넣으면 원화까지 바로 나옵니다.</div>
+      </details>
+      <details>
+        <summary>W-8BEN을 안 내면 세금을 얼마나 떼나요?</summary>
+        <div class="a">미국 원천징수 기본 세율은 <b>30%</b>입니다. 한국 거주자가 W-8BEN(세금 정보)을 제출하고 한미 조세조약을 적용받으면 저작권 로열티 세율이 <b>10%</b>로 내려갑니다. 1,000달러를 벌면 300달러를 떼는 것과 100달러를 떼는 것의 차이, 즉 서류 한 장으로 200달러가 달라집니다. W-8BEN은 3년마다 만료되므로 갱신하지 않으면 다시 30%가 적용됩니다.</div>
+      </details>
+      <details>
+        <summary>KDP 70% 로열티를 못 받는 경우가 있나요?</summary>
+        <div class="a">있습니다. 정가가 <b>2.99~9.99달러</b>를 벗어나면 자동으로 35%가 되고, 70% 대상 지역이 아닌 곳에서 팔린 책도 35%입니다. <b>공공도메인 원작을 그대로 올린 책</b>도 35%만 받을 수 있어, 번역·각색 같은 실질적 창작이 더해져야 70% 대상이 됩니다. 70%를 고르면 파일 배송료(미국 기준 MB당 0.15달러)가 로열티에서 빠집니다.</div>
+      </details>
+      <details>
+        <summary>KDP 파일 배송료는 얼마인가요?</summary>
+        <div class="a">아마존닷컴 기준 70% 로열티에서 <b>MB당 0.15달러</b>, 최소 0.01달러입니다. 그림이 많은 그림책은 파일이 커서 배송료가 빠르게 늘어납니다(2MB면 0.30달러, 20MB면 3달러). 나라마다 단가가 다르고, 가장 정확한 값은 KDP 가격 책정 화면에 표시됩니다.</div>
+      </details>
+      <details>
+        <summary>Apple Books는 왜 원천징수가 없나요?</summary>
+        <div class="a">Apple Books 전자책 대금은 미국 법인이 아니라 <b>아일랜드 법인(Apple Distribution International)</b>이 지급하기 때문입니다. 그래서 미국 원천징수 대상이 아니고, 각국 부가세만 가격에서 빠진 뒤 70%를 받습니다. 정산은 매달 말 마감 후 <b>45일 이내</b>이고 최소 금액 기준이 없습니다.</div>
+      </details>
+      <details>
+        <summary>구글 플레이 북스 70%와 52%는 무엇이 다른가요?</summary>
+        <div class="a">구글은 <b>60개국 이상</b>에서 팔린 전자책에 정가의 70%를 줍니다. 다만 <b>한국·일본·인도·인도네시아·대만 등 11개국</b>은 70% 목록에 없어 기존 요율(52%)이 적용됩니다. 70%를 받으려면 파트너 센터에서 새 이용약관을 직접 수락해야 하고(대행 불가), 미국 판매분은 세금 정보를 넣어야 정산됩니다.</div>
+      </details>
+      <details>
+        <summary>PayPal로 받으면 수수료를 얼마나 더 떼나요?</summary>
+        <div class="a">한국 계정이 해외 결제대금을 받으면 <b>4.40% + 0.30달러</b>가 붙습니다. 달러 잔액을 원화로 출금할 때 <b>환전 3%</b>가 적용 환율에 포함되고, <b>15만 원 미만</b> 출금이면 1,500원이 더 붙습니다. 15만 원 이상 모아서 한 번에 빼면 출금 수수료는 없으니, 잔액을 모아 인출하는 쪽이 유리합니다.</div>
+      </details>
+      <details>
+        <summary>환율과 환전 스프레드는 어떻게 넣어야 하나요?</summary>
+        <div class="a">기준 환율에는 매매기준율을 넣고, 은행이 붙이는 <b>환전 스프레드(보통 1~2%)</b>를 따로 입력하세요. PayPal 경유라면 환전 수수료가 3%이므로 스프레드를 3%로 맞춰야 실제 입금액과 가까워집니다. 계산기는 은행용과 PayPal용 스프레드를 따로 두고 각 정산 경로에 맞게 적용합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 함께 쓰는 도구 ================= -->
+  <section class="wrap section" id="tools">
+    <div class="sec-head">
+      <h2>함께 쓰는 도구·콘텐츠</h2>
+      <p>돈랩에서 함께 운영하는 계산기와 콘텐츠</p>
+    </div>
+    <div class="toolgrid">
+      <a class="toolcard" href="https://donlab.kr/tools/">
+        <span class="tag">1호 · 계산기</span>
+        <h3>스마트스토어·쿠팡 마진 계산기</h3>
+        <p>판매가·원가·수수료·광고비로 순이익, 순마진율, 손익분기 ROAS를 계산합니다.</p>
+        <span class="go">donlab.kr/tools</span>
+      </a>
+      <a class="toolcard" href="https://donlab.kr/tools/vat/">
+        <span class="tag">2호 · 계산기</span>
+        <h3>부가세 계산기</h3>
+        <p>부가세 포함 금액을 공급가액·세액으로 역산하고 간이·일반과세를 비교합니다.</p>
+        <span class="go">donlab.kr/tools/vat</span>
+      </a>
+      <a class="toolcard" href="https://rbghd81.gumroad.com/l/kgeaz">
+        <span class="tag">엑셀 상품</span>
+        <h3>크리에이터 매출·정산 통합 대시보드</h3>
+        <p>플랫폼별 매출·수수료·정산을 한 시트에서 정리하는 실무 자동화 템플릿입니다.</p>
+        <span class="go">Gumroad에서 보기</span>
+      </a>
+      <a class="toolcard" href="https://blog.donlab.kr">
+        <span class="tag">블로그</span>
+        <h3>AI·SaaS 툴 비교 노트</h3>
+        <p>요금과 기능을 실제 숫자로 비교한 AI·SaaS 툴 리뷰를 평일마다 올립니다.</p>
+        <span class="go">blog.donlab.kr</span>
+      </a>
+      <a class="toolcard" href="https://donlab.kr/3/">
+        <span class="tag">뉴스레터</span>
+        <h3>돈 되는 3분</h3>
+        <p>공모주·청약·정부지원금을 평일 아침 6시에 3분 분량으로 정리해 보냅니다.</p>
+        <span class="go">donlab.kr/3</span>
+      </a>
+      <div class="toolcard soon">
+        <span class="tag">다음 도구</span>
+        <h3>프리랜서 3.3% 실수령 계산기 <span class="badge-soft">준비 중</span></h3>
+        <p>원천징수 3.3%를 뺀 실수령액과 사업소득 신고 기준을 계산할 예정입니다.</p>
+        <span class="go">곧 공개</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 C : 하단 -->
+  <aside class="ad" aria-label="광고">
+    <div class="ad-box" style="min-height:112px">
+      <span class="ad-tag">AD</span>
+      <p>광고 영역 · 하단 반응형</p>
+      <small>PC 970×90 / 모바일 320×100</small>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap frow2">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">M</span>마진랩</a>
+      <p class="fnote" style="margin-top:10px">마진랩은 온라인 셀러와 소규모 사업자를 위한 무료 계산 도구를 만듭니다. 이 계산기는 각 플랫폼이 공개한 요율을 기준으로 한 참고용 계산이며, 실제 정산액은 판매 지역·부가세·환율 적용 시점·계정 조건에 따라 달라질 수 있습니다. 세금과 신고는 세무 전문가의 안내를 기준으로 하세요.</p>
+      <p class="fnote" style="margin-top:8px; color:#a3adba">© 2026 마진랩 · 해외 정산 계산기 · 요율 확인일 2026-12-15</p>
+    </div>
+    <div class="flinks">
+      <a href="#calc">계산기</a>
+      <a href="#compare">비교표</a>
+      <a href="#fees">수수료</a>
+      <a href="#w8ben">W-8BEN</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://donlab.kr/">돈랩 홈</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ▼▼ 유료 상품 링크 교체 지점 — 판매처가 열리면 url만 채우면 배너·버튼이 자동 전환됩니다 ▼▼ */
+  var PRODUCT = {
+    url: "",                       // 예: "https://rbghd81.gumroad.com/l/global-payout"
+    price: "9,900원",
+    labelReady: "패키지 자세히 보기",
+    labelSoon: "출시 준비 중 · 알림 받기"
+  };
+  /* ▲▲ 유료 상품 링크 교체 지점 ▲▲ */
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  var PLAT = [
+    { key: "gumroad", name: "Gumroad", color: "#f472b6", tag: "직접 판매" },
+    { key: "kdp", name: "Amazon KDP", color: "#f59e0b", tag: "킨들" },
+    { key: "apple", name: "Apple Books", color: "#3b82f6", tag: "애플" },
+    { key: "play", name: "Google Play Books", color: "#10b981", tag: "구글" }
+  ];
+
+  var DEFAULTS = {
+    price: 2.99, fx: 1325, mb: 2, tax: "treaty", treaty: 10,
+    route: "bank", spreadBank: 1.5, spreadPaypal: 3,
+    kdpPlan: "auto", kdpPD: false, playSplit: "70",
+    qty: { gumroad: 100, kdp: 100, apple: 100, play: 100 }
+  };
+
+  var el = {
+    price: $("#price"), fx: $("#fx"), mb: $("#mb"), qtyAll: $("#qty-all"),
+    treaty: $("#treaty"), route: $("#route"), spreadBank: $("#spread-bank"), spreadPaypal: $("#spread-paypal"),
+    kdpPlan: $("#kdp-plan"), kdpPD: $("#kdp-pd"), playSplit: $("#play-split"),
+    taxNote: $("#tax-note"), routeHelp: $("#route-help"),
+    rTotal: $("#r-total"), rRatePill: $("#r-rate-pill"), rTotalSub: $("#r-total-sub"),
+    rGross: $("#r-gross"), rGrossSub: $("#r-gross-sub"),
+    rFees: $("#r-fees"), rFeesSub: $("#r-fees-sub"),
+    rFx: $("#r-fx"), rFxSub: $("#r-fx-sub"),
+    rBest: $("#r-best"), rBestSub: $("#r-best-sub"),
+    bars: $("#r-bars"), kv: $("#r-kv"),
+    notice: $("#r-notice"), noticeText: $("#r-notice-text"),
+    copyText: $("#copy-text"), toast: $("#toast"),
+    cmpBody: $("#cmp-body"), cmpSub: $("#cmp-sub"), cmpNote: $("#cmp-note"),
+    promo: $("#promo-cta"), promoNote: $("#promo-note"),
+    resCard: $("#results-card")
+  };
+
+  var state = {
+    price: DEFAULTS.price, fx: DEFAULTS.fx, mb: DEFAULTS.mb,
+    tax: DEFAULTS.tax, treaty: DEFAULTS.treaty, route: DEFAULTS.route,
+    spreadBank: DEFAULTS.spreadBank, spreadPaypal: DEFAULTS.spreadPaypal,
+    kdpPlan: DEFAULTS.kdpPlan, kdpPD: DEFAULTS.kdpPD, playSplit: DEFAULTS.playSplit,
+    qty: { gumroad: 100, kdp: 100, apple: 100, play: 100 }
+  };
+
+  /* ---------- 숫자 도우미 ---------- */
+  function fmt(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function won(n) { return fmt(n) + "원"; }
+  function usd(n) { return "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function usd2(n) { return "$" + (Math.round(n * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function digits(v) { return String(v == null ? "" : v).replace(/[^\d]/g, ""); }
+  function toNum(v) { var d = digits(v); return d ? parseInt(d, 10) : 0; }
+  function toFloat(v) { var s = String(v == null ? "" : v).replace(/[^\d.]/g, ""); var f = parseFloat(s); return isFinite(f) ? f : 0; }
+  function pctText(n) { var r = Math.round(n * 10) / 10; return (Math.abs(r - Math.round(r)) < 0.001 ? String(Math.round(r)) : r.toFixed(1)) + "%"; }
+
+  /* ---------- 세율 ---------- */
+  function taxRate() {
+    if (state.tax === "treaty") return Math.max(0, Math.min(100, state.treaty)) / 100;
+    if (state.tax === "noW8") return 0.30;
+    return 0;
+  }
+
+  /* ---------- 플랫폼 1건 계산 ---------- */
+  function calcUnit(key, qty) {
+    var P = state.price, q = Math.max(0, qty || 0);
+    var gross = P * q;
+    var platformFee = 0, delivery = 0, royalty = gross, tax = 0, warn = "";
+
+    if (key === "gumroad") {
+      var feePer = (0.10 * P + 0.50) + (0.029 * P + 0.30);
+      platformFee = feePer * q;
+      royalty = gross - platformFee;
+      if (P > 0 && feePer / P > 0.30) {
+        warn = "건당 고정 수수료($0.80)가 판매가의 " + pctText(feePer / P * 100) + "입니다. 저가 상품은 다른 플랫폼이 유리합니다.";
+      }
+    } else if (key === "kdp") {
+      var plan = state.kdpPlan;
+      if (plan === "70" && (P < 2.99 || P > 9.99 || state.kdpPD)) plan = "35";
+      if (plan === "auto") plan = (!state.kdpPD && P >= 2.99 && P <= 9.99) ? "70" : "35";
+      var rate = plan === "70" ? 0.70 : 0.35;
+      if (plan === "70") delivery = Math.max(0.01, state.mb * 0.15) * q;
+      royalty = rate * (gross - delivery);
+      tax = royalty * taxRate();
+      platformFee = gross - royalty;
+      if (state.kdpPlan === "70" && plan === "35") {
+        warn = state.kdpPD ? "공공도메인 원작은 35%만 가능해 35%로 계산했습니다."
+                           : "정가 $" + P + "는 70% 구간($2.99~$9.99) 밖이라 35%로 계산했습니다.";
+      }
+    } else if (key === "apple") {
+      platformFee = 0.30 * gross;
+      royalty = gross - platformFee;
+    } else if (key === "play") {
+      var split = (parseFloat(state.playSplit) || 70) / 100;
+      platformFee = (1 - split) * gross;
+      royalty = gross - platformFee;
+      if (state.playSplit === "70") warn = "한국 판매분은 70% 목록에 없어 52%가 적용됩니다.";
+    }
+
+    var netUsd = royalty - tax;
+
+    /* 정산 경로 */
+    var usePaypal = (state.route === "paypal" && key === "gumroad");
+    var spread = usePaypal ? state.spreadPaypal : state.spreadBank;
+    var payoutFee = 0;
+    if (usePaypal) payoutFee = netUsd * 0.02;   /* Gumroad PayPal 정산 2% */
+    var afterPayout = netUsd - payoutFee;
+    var krwGross = afterPayout * state.fx;
+    var krwBeforeWithdraw = krwGross * (1 - spread / 100);
+    var withdrawFee = 0;
+    if (usePaypal && q > 0 && krwBeforeWithdraw < 150000) withdrawFee = 1500;
+    var krw = Math.max(0, krwBeforeWithdraw - withdrawFee);
+
+    var unit = q > 0 ? krw / q : 0;
+    return {
+      key: key, qty: q, gross: gross, platformFee: platformFee, delivery: delivery,
+      royalty: royalty, tax: tax, payoutFee: payoutFee, spread: spread,
+      withdrawFee: withdrawFee, netUsd: netUsd, krw: krw, unit: unit,
+      krwGross: gross * state.fx, usePaypal: usePaypal, warn: warn
+    };
+  }
+
+  function calcAll() {
+    var rows = PLAT.map(function (p) { return calcUnit(p.key, state.qty[p.key]); });
+    var sum = { gross: 0, fees: 0, fxLoss: 0, krw: 0, netUsd: 0, qty: 0 };
+    rows.forEach(function (r) {
+      sum.gross += r.gross;
+      sum.fees += (r.platformFee + r.tax);
+      sum.krw += r.krw;
+      sum.netUsd += r.netUsd;
+      sum.qty += r.qty;
+    });
+    /* 환전·출금 손실 = (순수령 달러 × 환율) − 원화 실수령 */
+    rows.forEach(function (r) { sum.fxLoss += r.netUsd * state.fx - r.krw; });
+    return { rows: rows, sum: sum };
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var res = calcAll(), rows = res.rows, s = res.sum;
+    var grossKrw = s.gross * state.fx;
+    var rate = grossKrw > 0 ? (s.krw / grossKrw * 100) : 0;
+
+    el.rTotal.textContent = won(s.krw);
+    el.rRatePill.textContent = "실수령률 " + pctText(rate);
+    el.rRatePill.className = "pill" + (rate && rate < 50 ? " bad" : rate < 65 ? " mid" : "");
+    el.rTotalSub.textContent = s.qty > 0 ? (fmt(s.qty) + "건 · 매출 " + won(grossKrw) + " 대비") : "판매량을 넣어 주세요";
+
+    el.rGross.textContent = usd(s.gross);
+    el.rGrossSub.textContent = fmt(s.qty) + "건 · " + won(grossKrw);
+    el.rFees.textContent = won(s.fees * state.fx);
+    el.rFeesSub.textContent = "매출의 " + pctText(grossKrw > 0 ? s.fees * state.fx / grossKrw * 100 : 0);
+    el.rFx.textContent = won(s.fxLoss);
+    el.rFxSub.textContent = "순수령 " + usd(s.netUsd) + " 환전 기준";
+
+    /* 1건 최고 */
+    var best = null;
+    rows.forEach(function (r) {
+      var u = calcUnit(r.key, 1);
+      if (!best || u.krw > best.krw) best = { key: r.key, krw: u.krw, rate: u.krwGross > 0 ? u.krw / u.krwGross * 100 : 0 };
+    });
+    var bestName = "";
+    PLAT.forEach(function (p) { if (best && p.key === best.key) bestName = p.name; });
+    el.rBest.textContent = best ? won(best.krw) : "—";
+    el.rBestSub.textContent = best ? (bestName + " · " + pctText(best.rate)) : "플랫폼";
+
+    /* 막대 */
+    var maxKrw = 1;
+    rows.forEach(function (r) { if (r.krw > maxKrw) maxKrw = r.krw; });
+    var barsHtml = "";
+    rows.forEach(function (r) {
+      var p = PLAT.filter(function (x) { return x.key === r.key; })[0];
+      var w = Math.max(r.krw > 0 ? 4 : 0, Math.round(r.krw * 100 / maxKrw));
+      barsHtml += '<div class="row"><span class="nm">' + p.name.replace("Amazon ", "").replace("Google ", "") + '</span>' +
+        '<span class="track"><span class="fill" style="width:' + w + '%; background:' + p.color + '"></span></span>' +
+        '<span class="amt">' + won(r.krw) + '</span></div>';
+    });
+    el.bars.innerHTML = barsHtml;
+
+    /* 상세 kv */
+    var kv = "";
+    kv += '<div class="r"><span>플랫폼 수수료·로열티 차감</span><span>−' + won(s.fees * state.fx) + '</span></div>';
+    kv += '<div class="r"><span>환전·출금 손실</span><span>−' + won(s.fxLoss) + '</span></div>';
+    if (state.tax === "noW8") {
+      var kdp = rows.filter(function (r) { return r.key === "kdp"; })[0];
+      if (kdp && kdp.royalty > 0) {
+        var save = kdp.royalty * (0.30 - Math.max(0, Math.min(100, state.treaty)) / 100);
+        kv += '<div class="r deduct"><span>W-8BEN 제출로 아낄 수 있는 금액 (KDP)</span><span>+' + won(save * state.fx * (1 - state.spreadBank / 100)) + '</span></div>';
+      }
+    }
+    if (state.route === "paypal") {
+      var gr = rows.filter(function (r) { return r.key === "gumroad"; })[0];
+      if (gr) kv += '<div class="r deduct"><span>Gumroad PayPal 정산 수수료 (2%)</span><span>−' + won(gr.payoutFee * state.fx * (1 - state.spreadPaypal / 100)) + '</span></div>';
+    }
+    kv += '<div class="r"><span>통장 도착 예정</span><span>' + won(s.krw) + '</span></div>';
+    el.kv.innerHTML = kv;
+
+    /* 안내문 */
+    var msgs = [];
+    var warnRow = rows.filter(function (r) { return r.warn && r.qty > 0; })[0];
+    if (warnRow) msgs.push(warnRow.warn);
+    if (state.route === "paypal") msgs.push("PayPal 경유는 Gumroad 정산에만 적용됩니다. KDP·Apple·Play는 은행 입금(스프레드 " + pctText(state.spreadBank) + ")으로 계산했습니다.");
+    if (state.tax === "noW8") msgs.push("W-8BEN을 제출하면 KDP 원천징수가 30%에서 " + pctText(Math.max(0, Math.min(100, state.treaty))) + "%로 내려갑니다.");
+    if (state.mb >= 10) msgs.push("파일이 " + state.mb + "MB로 커서 KDP 배송료가 1건당 " + usd(Math.max(0.01, state.mb * 0.15)) + "입니다. 이미지를 줄이면 로열티가 늘어납니다.");
+    if (!msgs.length) msgs.push("플랫폼별 차감 항목이 달라 같은 가격이라도 실수령액이 갈립니다. 판매가를 바꿔 보면 유리한 플랫폼이 달라집니다.");
+    el.noticeText.textContent = msgs.join(" ");
+    el.notice.className = "notice " + (warnRow || state.tax === "noW8" ? "amber" : "info");
+
+    /* 비교표 */
+    var cmp = "";
+    var bestKey = best ? best.key : "";
+    rows.forEach(function (r) {
+      var u = calcUnit(r.key, 1);
+      var p = PLAT.filter(function (x) { return x.key === r.key; })[0];
+      var rRate = u.krwGross > 0 ? u.krw / u.krwGross * 100 : 0;
+      var cls = (r.key === bestKey) ? " class=\"is-best\"" : "";
+      var flag = (r.key === bestKey) ? '<span class="bestflag">1건 최고</span>' : "";
+      var pctCls = rRate >= 65 ? " high" : (rRate < 55 ? " low" : "");
+      var sub = r.key === "gumroad" ? (state.route === "paypal" ? "PayPal 경유" : "직접 링크·은행")
+        : r.key === "kdp" ? ("배송료 " + usd(Math.max(0, u.delivery)) + (state.kdpPD ? " · 35%" : ""))
+        : r.key === "apple" ? "원천징수 없음"
+        : ("배분 " + state.playSplit + "%");
+      cmp += "<tr" + cls + ">" +
+        '<td><span class="pcell"><b><i style="background:' + p.color + '"></i>' + p.name + flag + '</b><small>' + sub + '</small></span></td>' +
+        '<td class="big">' + won(u.krw) + '</td>' +
+        '<td class="pct' + pctCls + '">' + pctText(rRate) + '</td>' +
+        '<td class="hide-sm">' + won(u.krwGross - u.krw) + '</td>' +
+        '<td class="hide-sm">' + fmt(r.qty) + '건</td>' +
+        '<td class="big">' + won(r.krw) + '</td>' +
+        "</tr>";
+    });
+    el.cmpBody.innerHTML = cmp;
+    el.cmpSub.textContent = "판매가 $" + state.price + " · 환율 " + fmt(state.fx) + "원 · " +
+      (state.tax === "treaty" ? "W-8BEN " + pctText(state.treaty) : state.tax === "noW8" ? "W-8BEN 미제출 30%" : "원천징수 없음") + " 기준";
+
+    /* 복사 텍스트 */
+    var lines = [];
+    lines.push("[해외 플랫폼 실수령 정산]");
+    lines.push("판매가 " + usd(state.price) + " · 환율 " + fmt(state.fx) + "원 · 파일 " + state.mb + "MB");
+    lines.push("세금: " + (state.tax === "treaty" ? "W-8BEN 조약 " + pctText(state.treaty) : state.tax === "noW8" ? "W-8BEN 미제출 30%" : "해당 없음"));
+    lines.push("정산 경로: " + (state.route === "paypal" ? "PayPal 경유 (Gumroad 2% + 환전 " + pctText(state.spreadPaypal) + ")" : "은행 입금 (스프레드 " + pctText(state.spreadBank) + ")"));
+    lines.push("");
+    rows.forEach(function (r) {
+      var u = calcUnit(r.key, 1);
+      var p = PLAT.filter(function (x) { return x.key === r.key; })[0];
+      lines.push("· " + p.name + ": 1건 " + won(u.krw) + " (" + pctText(u.krwGross > 0 ? u.krw / u.krwGross * 100 : 0) + ") · " + fmt(r.qty) + "건 " + won(r.krw));
+    });
+    lines.push("");
+    lines.push("이번 달 총 매출: " + usd(s.gross) + " (" + won(grossKrw) + ")");
+    lines.push("플랫폼 수수료·세금: −" + won(s.fees * state.fx));
+    lines.push("환전·출금 손실: −" + won(s.fxLoss));
+    lines.push("원화 실수령: " + won(s.krw) + " (실수령률 " + pctText(rate) + ")");
+    lines.push("출처: 마진랩 해외 정산 계산기");
+    el.copyText.textContent = lines.join("\n");
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindMoney(input, apply) {
+    input.addEventListener("input", function () {
+      var n = toNum(input.value);
+      var atEnd = input.selectionStart === input.value.length;
+      input.value = fmt(n);
+      if (atEnd) { try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {} }
+      apply(n);
+      render();
+    });
+    input.addEventListener("focus", function () { input.select(); });
+  }
+
+  el.price.addEventListener("input", function () {
+    state.price = Math.max(0, toFloat(el.price.value));
+    render();
+  });
+  el.price.addEventListener("blur", function () {
+    el.price.value = state.price.toFixed(2);
+    render();
+  });
+  el.mb.addEventListener("input", function () { state.mb = Math.max(0, toFloat(el.mb.value)); render(); });
+  el.spreadBank.addEventListener("input", function () { state.spreadBank = Math.max(0, toFloat(el.spreadBank.value)); render(); });
+  el.spreadPaypal.addEventListener("input", function () { state.spreadPaypal = Math.max(0, toFloat(el.spreadPaypal.value)); render(); });
+
+  bindMoney(el.fx, function (n) { state.fx = n || 1; });
+  bindMoney(el.qtyAll, function (n) {
+    PLAT.forEach(function (p) {
+      state.qty[p.key] = n;
+      var inp = $("#q-" + p.key);
+      if (inp) inp.value = fmt(n);
+    });
+  });
+  ["gumroad", "kdp", "apple", "play"].forEach(function (k) {
+    bindMoney($("#q-" + k), function (n) { state.qty[k] = n; });
+  });
+
+  el.treaty.addEventListener("input", function () { state.treaty = Math.max(0, toFloat(el.treaty.value)); render(); });
+  el.kdpPlan.addEventListener("change", function () { state.kdpPlan = el.kdpPlan.value; render(); });
+  el.kdpPD.addEventListener("change", function () { state.kdpPD = el.kdpPD.checked; render(); });
+  el.playSplit.addEventListener("change", function () { state.playSplit = el.playSplit.value; render(); });
+  el.route.addEventListener("change", function () {
+    state.route = el.route.value;
+    el.routeHelp.textContent = state.route === "paypal" ? "Gumroad 정산 2% + 환전 3%" : "Gumroad는 은행 정산 무료";
+    render();
+  });
+
+  $$("[data-tax]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.tax = b.getAttribute("data-tax");
+      $$("[data-tax]").forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("is-active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      el.taxNote.innerHTML = state.tax === "treaty"
+        ? "한국 거주자는 한미 조세조약으로 저작권 로열티 원천징수가 <b>10%</b>입니다. 아마존 KDP 로열티에 적용됩니다."
+        : state.tax === "noW8"
+        ? "세금 정보를 내지 않으면 미국 원천징수 <b>30%</b>가 적용됩니다. KDP에서만 차감됩니다."
+        : "미국 원천징수 대상이 아닌 경우(국내 정산·아일랜드 법인 지급 등)는 0%로 계산합니다.";
+      render();
+    });
+  });
+
+  $$("[data-price]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.price = parseFloat(b.getAttribute("data-price"));
+      el.price.value = state.price.toFixed(2);
+      render();
+    });
+  });
+
+  $("#reset").addEventListener("click", function () {
+    state.price = DEFAULTS.price; state.fx = DEFAULTS.fx; state.mb = DEFAULTS.mb;
+    state.tax = DEFAULTS.tax; state.treaty = DEFAULTS.treaty; state.route = DEFAULTS.route;
+    state.spreadBank = DEFAULTS.spreadBank; state.spreadPaypal = DEFAULTS.spreadPaypal;
+    state.kdpPlan = DEFAULTS.kdpPlan; state.kdpPD = DEFAULTS.kdpPD; state.playSplit = DEFAULTS.playSplit;
+    state.qty = { gumroad: 100, kdp: 100, apple: 100, play: 100 };
+    el.price.value = "2.99"; el.fx.value = fmt(DEFAULTS.fx); el.mb.value = "2";
+    el.treaty.value = "10"; el.spreadBank.value = "1.5"; el.spreadPaypal.value = "3";
+    el.kdpPlan.value = "auto"; el.kdpPD.checked = false; el.playSplit.value = "70";
+    el.route.value = "bank"; el.routeHelp.textContent = "Gumroad는 은행 정산 무료";
+    PLAT.forEach(function (p) { $("#q-" + p.key).value = "100"; });
+    el.qtyAll.value = "100";
+    $$("[data-tax]").forEach(function (x) {
+      var on = x.getAttribute("data-tax") === DEFAULTS.tax;
+      x.classList.toggle("is-active", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    el.taxNote.innerHTML = "한국 거주자는 한미 조세조약으로 저작권 로열티 원천징수가 <b>10%</b>입니다. 아마존 KDP 로열티에 적용됩니다.";
+    render();
+    toast("초기값으로 되돌렸어요");
+  });
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.classList.remove("show"); }, 2400);
+  }
+
+  function copy(text, okMsg) {
+    var done = function () { toast(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("복사가 차단되었습니다. 미리보기에서 직접 선택해 주세요."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $("#copy-btn").addEventListener("click", function () {
+    copy(el.copyText.textContent, "정산 결과를 복사했어요");
+  });
+
+  /* 유료 상품 버튼 */
+  if (PRODUCT.url) {
+    el.promo.href = PRODUCT.url;
+    el.promo.target = "_blank";
+    el.promo.rel = "noopener";
+    el.promo.className = "btn-buy";
+    el.promo.textContent = PRODUCT.labelReady;
+    el.promo.removeAttribute("role");
+    el.promoNote.textContent = "구매 페이지로 이동합니다 · " + PRODUCT.price;
+  } else {
+    el.promo.addEventListener("click", function (e) {
+      e.preventDefault();
+      toast("패키지는 준비 중이에요. 판매처가 열리면 이 자리에서 바로 안내드릴게요.");
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
