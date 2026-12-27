@@ -394,6 +394,20 @@
   .tbl.leftlast td:nth-child(2){font-weight:750; color:var(--ink); white-space:nowrap}
 
   .badge-soft{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--faint); background:#f1f4f8; border-radius:999px; padding:2px 7px; margin-left:6px; vertical-align:middle}
+
+  /* ---------- 실전 계산 예시 · 유의사항 (2026-12-28 보강) ---------- */
+  .cases{display:grid; gap:14px}
+  .case{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px}
+  .case h3{font-size:16.5px; font-weight:800; letter-spacing:-.02em; margin:0 0 8px; color:var(--ink)}
+  .case > p{font-size:13.5px; color:var(--ink-2); line-height:1.7; margin:0 0 10px}
+  .case > p:last-child{margin-bottom:0}
+  .case .cond{font-size:12px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); border:1px solid var(--brand-line); border-radius:999px; padding:4px 10px; display:inline-block; margin-bottom:10px; line-height:1.5}
+  .case .tblwrap{margin:0 0 10px}
+  .case .tbl td:last-child{white-space:nowrap}
+  .notes{display:grid; gap:10px}
+  .notes .formula code{font-size:12.5px}
+  .updline{font-size:12px; color:var(--muted); font-weight:650; margin-top:10px}
+  @media (max-width:520px){ .case{padding:15px 14px} }
 </style>
 <!-- Google AdSense (게시자 ID ca-pub-1515042591595507) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1515042591595507" crossorigin="anonymous"></script>
@@ -412,6 +426,7 @@
       <a href="#calc">부가세 역산</a>
       <a href="#calc" data-goto="compare">간이·일반 비교</a>
       <a href="#rates">부가가치율</a>
+      <a href="#cases">계산 예시</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
     <a class="hcta" href="https://donlab.kr/tools/">마진 계산기</a>
@@ -841,6 +856,129 @@
         <summary>계산 결과를 세금계산서에 그대로 써도 되나요?</summary>
         <div class="a">공급가액과 세액은 원 단위에서 반올림해 계산합니다. 실제 세금계산서는 공급가액과 세액을 따로 기재하고, 합계가 청구금액과 맞아야 합니다. 1원 차이가 나면 세액을 조정해 합계를 맞추는 방식이 일반적입니다.</div>
       </details>
+      <details>
+        <summary>부가세 10%와 ‘합계 ÷ 11’은 무엇이 다른가요?</summary>
+        <div class="a">부가세 10%는 <b>공급가액</b>에 붙는 세율입니다. 공급가액 1,000,000원이면 세액은 100,000원이고 합계는 1,100,000원입니다. 합계(1,100,000원)를 기준으로 보면 세액이 그 1/11인 100,000원이므로, 합계만 알고 있을 때는 <b>합계 ÷ 11</b>로 세액을, <b>합계 ÷ 1.1</b>로 공급가액을 구합니다.</div>
+      </details>
+      <details>
+        <summary>매입세액 공제를 받으려면 무엇이 필요한가요?</summary>
+        <div class="a">일반과세자가 매입세액을 돌려받으려면 사업용으로 샀다는 사실을 증명하는 <b>적격증빙</b>(세금계산서·신용카드매출전표·현금영수증 등)이 있어야 합니다. 간이과세자가 매입액의 0.5%를 공제받으려면 세금계산서 등 받은 매입액을 홈택스에 <b>매입처별 세금계산서 합계표</b>로 제출해야 합니다. 면세로 산 물건이나 개인 생활용품은 공제되지 않습니다.</div>
+      </details>
+      <details>
+        <summary>매입이 많은데도 간이과세가 유리한가요?</summary>
+        <div class="a">업종별 부가가치율에 따라 다릅니다. 간이는 <b>매출 × 부가가치율 × 10% − 매입 × 0.5%</b>, 일반은 <b>(매출 − 매입) × 10/110</b>이므로, 매입 비중이 커지면 일반과세가 유리해집니다. 어림하면 소매·음식점업(15%)은 매입이 매출의 약 88%, 30% 업종은 약 71%, 40% 업종은 약 59%를 넘을 때 일반과세가 더 낮아집니다. 아래 <a href="#cases" style="color:var(--brand-ink);font-weight:700">실전 계산 예시</a>에서 숫자로 비교해 보세요.</div>
+      </details>
+      <details>
+        <summary>신용카드 매출 세액공제 같은 혜택도 반영되나요?</summary>
+        <div class="a">이 계산기는 반영하지 않습니다. 카드·현금영수증 매출 세액공제, 의제매입세액 공제, 감면·가산세는 홈택스 신고서와 세무 전문가의 안내를 기준으로 확인하세요. 계산기 결과는 그런 혜택을 빼기 전의 기본 납부세액으로 보시면 됩니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 실전 계산 예시 ================= -->
+  <section class="wrap section" id="cases">
+    <div class="sec-head">
+      <h2>실전 계산 예시</h2>
+      <p>아래 값을 계산기에 그대로 넣으면 같은 숫자가 나옵니다 · 2026-12-28 확인</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <h3>예시 1 · 부가세 포함 금액에서 공급가액과 세액 역산</h3>
+        <span class="cond">부가세율 10% · 포함 금액 → 역산 모드</span>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead><tr><th>합계 (부가세 포함)</th><th>공급가액 (합계 ÷ 1.1)</th><th>부가세 (합계 − 공급가액)</th><th>검산 (합계 ÷ 11)</th></tr></thead>
+            <tbody>
+              <tr><td>1,100,000원</td><td>1,000,000원</td><td>100,000원</td><td>100,000원</td></tr>
+              <tr><td>3,300,000원</td><td>3,000,000원</td><td>300,000원</td><td>300,000원</td></tr>
+              <tr><td>33,000원</td><td>30,000원</td><td>3,000원</td><td>3,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>반대 방향도 같습니다. 공급가액 2,500,000원에 부가세 10%를 더하면 세액 250,000원, 청구 합계는 2,750,000원입니다. 세금계산서에는 공급가액과 세액을 따로 적고, 두 금액의 합이 청구금액과 일치해야 합니다.</p>
+      </article>
+
+      <article class="case">
+        <h3>예시 2 · 소매업 연 매출 6,000만 원, 매입 2,000만 원</h3>
+        <span class="cond">소매·음식점업 부가가치율 15% · 간이과세 대상 구간(4,800만~1억 400만 원) · 금액은 모두 공급대가(부가세 포함)</span>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead><tr><th>구분</th><th>계산 과정</th><th>납부세액</th></tr></thead>
+            <tbody>
+              <tr><td>일반과세 매출세액</td><td>60,000,000 × 10/110</td><td>5,454,545원</td></tr>
+              <tr><td>일반과세 매입세액</td><td>20,000,000 × 10/110</td><td>1,818,182원</td></tr>
+              <tr><td>일반과세 납부세액</td><td>5,454,545 − 1,818,182</td><td>3,636,363원</td></tr>
+              <tr><td>간이과세 기준세액</td><td>60,000,000 × 15% × 10%</td><td>900,000원</td></tr>
+              <tr><td>간이과세 매입 공제</td><td>20,000,000 × 0.5%</td><td>−100,000원</td></tr>
+              <tr><td>간이과세 납부세액</td><td>900,000 − 100,000</td><td>800,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이 조건에서는 <b>간이과세가 2,836,363원 유리</b>합니다. 간이과세의 실효세율은 1.5%(부가가치율 15% × 10%)이지만, 매입 공제 100,000원을 빼면 매출 대비 실제 부담률은 1.33%까지 내려갑니다. 연 매출 6,000만 원은 4,800만~1억 400만 원 구간이라 간이과세 대상 구간이며, 간이과세자도 세금계산서를 발급해야 합니다.</p>
+      </article>
+
+      <article class="case">
+        <h3>예시 3 · 매입이 큰 사업자는 일반과세가 유리할 수 있다</h3>
+        <span class="cond">그 밖의 서비스업(부가가치율 30%) · 연 매출 6,000만 원 · 매입 4,500만 원</span>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead><tr><th>구분</th><th>계산 과정</th><th>납부세액</th></tr></thead>
+            <tbody>
+              <tr><td>일반과세 납부세액</td><td>5,454,545 − (45,000,000 × 10/110 = 4,090,909)</td><td>1,363,636원</td></tr>
+              <tr><td>간이과세 기준세액</td><td>60,000,000 × 30% × 10%</td><td>2,400,000원</td></tr>
+              <tr><td>간이과세 매입 공제</td><td>45,000,000 × 0.5%</td><td>−225,000원</td></tr>
+              <tr><td>간이과세 납부세액</td><td>2,400,000 − 225,000</td><td>2,175,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>매입이 매출의 75%에 달하니 <b>일반과세가 811,364원 유리</b>합니다. 예시 2처럼 매입 비중이 작으면 간이가, 매입 비중이 매출의 70%를 넘으면 일반이 유리해지는 식입니다. 업종별로 대략적인 전환점은 소매·음식점업(15%) 약 88%, 제조·농림어업(20%) 약 83%, 숙박업(25%) 약 77%, 30% 업종 약 71%, 40% 업종 약 59%입니다(원 단위 반올림과 매입 부가세 포함을 단순화한 어림값).</p>
+      </article>
+
+      <article class="case">
+        <h3>예시 4 · 연 매출 4,800만 원 미만이면 간이과세자는 납부의무 면제</h3>
+        <span class="cond">소매업(15%) · 연 매출 3,600만 원 · 매입 1,000만 원</span>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead><tr><th>구분</th><th>계산 과정</th><th>금액</th></tr></thead>
+            <tbody>
+              <tr><td>일반과세 납부세액</td><td>3,272,727 − 909,091</td><td>2,363,636원</td></tr>
+              <tr><td>간이과세 계산상 납부세액</td><td>540,000 − 50,000</td><td>490,000원</td></tr>
+              <tr><td>간이과세 실제 납부액</td><td>연 매출 4,800만 원 미만으로 납부의무 면제(신고는 필요)</td><td>0원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>계산기에 연 매출 3,600만 원을 넣으면 간이과세 490,000원이 표시되지만, 매출이 <b>4,800만 원 미만</b>이라 간이과세자라면 실제 납부액은 0원입니다. 다만 신고는 해야 하고, 세금계산서 발급 의무도 없습니다. 일반과세자라면 이 면제가 적용되지 않아 계산된 2,363,636원을 냅니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 유의사항 및 출처 ================= -->
+  <section class="wrap section" id="notes">
+    <div class="sec-head">
+      <h2>이용 전에 알아두실 점</h2>
+      <p>면책 고지 · 반영하지 않은 항목 · 근거 자료 · 최종 업데이트 2026-12-28</p>
+    </div>
+    <div class="notes">
+      <div class="notice info">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.4v4.4M10 13.6h.01" stroke-linecap="round"/></svg>
+        <span><b>참고용 계산입니다.</b> 실제 부가세 신고·납부는 홈택스 신고서와 세무 전문가의 안내를 기준으로 하세요. 업종 판정과 간이과세 대상 여부는 사업자등록의 업종코드와 직전 연도 매출로 정해집니다.</span>
+      </div>
+      <div class="notice amber">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3.2l7 12.6H3L10 3.2z" stroke-linejoin="round"/><path d="M10 8v3.4M10 13.6h.01" stroke-linecap="round"/></svg>
+        <span><b>반영하지 않은 항목:</b> 신용카드 매출 세액공제, 의제매입세액 공제, 감면·가산세, 업종 배제 기준(전문직·도매업 등), 법인 여부, 예정고지·예정신고 구조, 간이과세자 매입 공제를 위한 매입처별 세금계산서 합계표 제출 요건.</span>
+      </div>
+      <div class="formulas">
+        <div class="formula">
+          <b>근거 자료</b>
+          <code>부가가치세법 시행령 제111조 제2항(업종별 부가가치율, 2021년 7월 1일 이후 적용) · 부가가치세법상 간이과세·납부의무 면제·세금계산서 발급 의무 기준(2026년 적용: 1억 400만 원 / 4,800만 원) · 국세청·홈택스 안내</code>
+        </div>
+        <div class="formula">
+          <b>기준 확인일 · 업데이트</b>
+          <code>세율·기준 금액 확인 2026-12-08 · 최초 공개 2026-12-08 · 실전 예시·유의사항 보강 2026-12-28</code>
+        </div>
+      </div>
+      <p class="src-note">세율과 기준 금액은 법령 개정에 따라 달라질 수 있습니다. 신고 전 홈택스 또는 세무 전문가에게 확인하세요. 문의·오류 제보: <a href="mailto:contact@donlab.kr" style="color:var(--brand-ink);font-weight:700">contact@donlab.kr</a> · <a href="/about/" style="color:var(--brand-ink);font-weight:700">돈랩 이용안내</a> · <a href="/privacy/" style="color:var(--brand-ink);font-weight:700">개인정보처리방침</a></p>
+      <p class="updline">최종 업데이트: 2026-12-28</p>
     </div>
   </section>
 
@@ -875,7 +1013,7 @@
         <p>공모주·청약·정부지원금을 평일 아침 6시에 3분 분량으로 정리해 보냅니다.</p>
         <span class="go">donlab.kr/3</span>
       </a>
-      <a class="toolcard" href="https://rbghd81.gumroad.com/l/kgeaz">
+      <a class="toolcard" href="https://9804128265825.gumroad.com/l/creator-revenue-tax-dashboard">
         <span class="tag">엑셀 상품</span>
         <h3>크리에이터 매출·정산 통합 대시보드</h3>
         <p>플랫폼별 매출·수수료·정산을 한 시트에서 정리하는 실무 자동화 템플릿입니다.</p>
@@ -905,14 +1043,16 @@
     <div>
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">M</span>마진랩</a>
       <p class="fnote" style="margin-top:10px">마진랩은 온라인 셀러와 소규모 사업자를 위한 무료 계산 도구를 만듭니다. 이 계산기는 참고용이며, 실제 부가세 신고·납부는 홈택스 신고서와 세무 전문가의 안내를 기준으로 하세요. 세율과 기준 금액은 법령 개정에 따라 달라질 수 있습니다.</p>
-      <p class="fnote" style="margin-top:8px; color:#a3adba">© 2026 마진랩 · 부가세 계산기</p>
+      <p class="fnote" style="margin-top:8px; color:#a3adba">© 2026 마진랩 · 부가세 계산기 · 최종 업데이트 2026-12-28</p>
     </div>
     <div class="flinks">
       <a href="#calc">계산기</a>
       <a href="#rates">부가가치율</a>
+      <a href="#cases">계산 예시</a>
       <a href="#criteria">기준</a>
       <a href="#faq">FAQ</a>
       <a href="https://donlab.kr/">돈랩 홈</a>
+      <a href="/about/">이용안내</a>
       <a href="/privacy/">개인정보처리방침</a>
     </div>
   </div>
