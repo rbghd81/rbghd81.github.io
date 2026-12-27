@@ -396,8 +396,9 @@
   .badge-soft{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--faint); background:#f1f4f8; border-radius:999px; padding:2px 7px; margin-left:6px; vertical-align:middle}
 
   /* ---------- 실전 계산 예시 · 유의사항 (2026-12-28 보강) ---------- */
-  .cases{display:grid; gap:14px}
-  .case{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px}
+  .cases{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+  .case{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; min-width:0}
+  .site-footer .flinks{flex-wrap:wrap; row-gap:6px}
   .case h3{font-size:16.5px; font-weight:800; letter-spacing:-.02em; margin:0 0 8px; color:var(--ink)}
   .case > p{font-size:13.5px; color:var(--ink-2); line-height:1.7; margin:0 0 10px}
   .case > p:last-child{margin-bottom:0}
